@@ -1,0 +1,265 @@
+{
+  "id": "quijano-colonialidad",
+  "type": "conceptual-map",
+  "title": "Colonialidad del poder",
+  "subtitle": "Aníbal Quijano, 2000",
+  "lang": "es",
+  "theme": "editorial",
+  "canvas": {
+    "aspect": "16:9",
+    "margin": 96
+  },
+  "nodes": [
+    {
+      "id": "colonialidad",
+      "label": "Colonialidad del poder",
+      "level": 0,
+      "kind": "root",
+      "details": {
+        "definition": "Patrón de poder mundial que nace con la conquista de América: clasifica a la población según la idea de raza y articula todas las formas de control del trabajo bajo el capital. No es el colonialismo formal, sino la lógica que le sobrevive.",
+        "citation": "Quijano 2000, pp. 122-123",
+        "quote": "América se constituyó como el primer espacio/tiempo de un nuevo patrón de poder de vocación mundial."
+      }
+    },
+    {
+      "id": "patron",
+      "label": "Patrón de poder",
+      "level": 1,
+      "kind": "concept",
+      "details": {
+        "definition": "Celosía de poder de alcance mundial: articula raza, trabajo, Estado y conocimiento en un solo orden. Nace con América y se vuelve el patrón dominante del capitalismo global.",
+        "citation": "Quijano 2000, p. 122",
+        "quote": ""
+      }
+    },
+    {
+      "id": "clasificacion",
+      "label": "Clasificación racial",
+      "level": 1,
+      "kind": "concept",
+      "details": {
+        "definition": "Eje del patrón: convierte la diferencia en jerarquía. La raza no es un dato biológico, sino una clasificación social que distribuye trabajo, autoridad y saber.",
+        "citation": "Quijano 2000, pp. 122, 144",
+        "quote": "La idea de raza, en su sentido moderno, no tiene historia conocida antes de América."
+      }
+    },
+    {
+      "id": "eurocentrismo",
+      "label": "Eurocentrismo",
+      "level": 1,
+      "kind": "concept",
+      "details": {
+        "definition": "Forma cognitiva del patrón: presenta la experiencia europea como universal y la mide como norma. Distorsiona lo que refleja y naturaliza el orden colonial.",
+        "citation": "Quijano 2000, p. 136",
+        "quote": "La perspectiva eurocéntrica de conocimiento opera como un espejo que distorsiona lo que refleja."
+      }
+    },
+    {
+      "id": "persistencia",
+      "label": "Persistencia",
+      "level": 1,
+      "kind": "concept",
+      "details": {
+        "definition": "La colonialidad sobrevive al fin del colonialismo. Las reglas de clasificación y jerarquía siguen operando en el Estado, el trabajo y el conocimiento.",
+        "citation": "Quijano 2000, pp. 122, 144",
+        "quote": ""
+      }
+    },
+    {
+      "id": "america",
+      "label": "América, su origen",
+      "level": 2,
+      "kind": "attribute",
+      "details": {
+        "definition": "Origen histórico del patrón. América se constituye como el primer espacio/tiempo del nuevo orden mundial y como la primera identidad de la modernidad.",
+        "citation": "Quijano 2000, p. 122",
+        "quote": "América se constituyó como el primer espacio/tiempo de un nuevo patrón de poder de vocación mundial."
+      }
+    },
+    {
+      "id": "capitalismo",
+      "label": "Capitalismo mundial",
+      "level": 2,
+      "kind": "attribute",
+      "details": {
+        "definition": "El patrón articula todas las formas de control del trabajo bajo el capital: esclavitud, servidumbre y trabajo asalariado conviven y se subordinan al mercado mundial.",
+        "citation": "Quijano 2000, pp. 122-123",
+        "quote": ""
+      }
+    },
+    {
+      "id": "raza",
+      "label": "Raza",
+      "level": 2,
+      "kind": "concept",
+      "details": {
+        "definition": "Categoría inventada en la conquista para justificar la dominación. No describe una biología: la fabrica y la presenta como natural.",
+        "citation": "Quijano 2000, p. 122",
+        "quote": "La idea de raza, en su sentido moderno, no tiene historia conocida antes de América."
+      }
+    },
+    {
+      "id": "trabajo",
+      "label": "División del trabajo",
+      "level": 2,
+      "kind": "concept",
+      "details": {
+        "definition": "La clasificación racial ordena la división del trabajo: a cada categoría le corresponde una forma de labor y un lugar en la jerarquía.",
+        "citation": "Quijano 2000, pp. 122-123",
+        "quote": ""
+      }
+    },
+    {
+      "id": "estado",
+      "label": "Estado-nación",
+      "level": 2,
+      "kind": "concept",
+      "details": {
+        "definition": "El Estado-nación moderno se organiza sobre la clasificación racial. La ciudadanía convive con la exclusión de la mayoría indígena y negra.",
+        "citation": "Quijano 2000, pp. 142-145",
+        "quote": "La colonialidad del poder establecida sobre la idea de raza debe ser admitida como un factor básico en la cuestión nacional y del Estado-nación."
+      }
+    },
+    {
+      "id": "saber",
+      "label": "Saber universal",
+      "level": 2,
+      "kind": "attribute",
+      "details": {
+        "definition": "El eurocentrismo presenta la experiencia europea como universal: el saber del conquistador se vuelve ciencia y el de los conquistados, costumbre local.",
+        "citation": "Quijano 2000, p. 136",
+        "quote": ""
+      }
+    },
+    {
+      "id": "espejo",
+      "label": "Espejo distorsionado",
+      "level": 2,
+      "kind": "attribute",
+      "details": {
+        "definition": "Metáfora de Quijano: la perspectiva eurocéntrica refleja la realidad latinoamericana deformada, y por eso no permite identificar sus problemas.",
+        "citation": "Quijano 2000, p. 136",
+        "quote": "La perspectiva eurocéntrica de conocimiento opera como un espejo que distorsiona lo que refleja."
+      }
+    },
+    {
+      "id": "independencia",
+      "label": "Independencia formal",
+      "level": 2,
+      "kind": "attribute",
+      "details": {
+        "definition": "El fin de la dominación política formal no termina con la colonialidad: la lógica de clasificación y jerarquía permanece.",
+        "citation": "Quijano 2000, pp. 122, 144",
+        "quote": ""
+      }
+    },
+    {
+      "id": "ciudadania",
+      "label": "Ciudadanía desigual",
+      "level": 2,
+      "kind": "concept",
+      "details": {
+        "definition": "La igualdad formal de la ciudadanía convivió con la exclusión de la mayoría indígena y negra. El Estado heredó la categoría y la llamó ciudadanía.",
+        "citation": "Quijano 2000, pp. 142-145",
+        "quote": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "colonialidad",
+      "to": "patron",
+      "label": "es un",
+      "relation": "is-a"
+    },
+    {
+      "id": "e2",
+      "from": "colonialidad",
+      "to": "clasificacion",
+      "label": "se organiza por",
+      "relation": "depends-on"
+    },
+    {
+      "id": "e3",
+      "from": "colonialidad",
+      "to": "eurocentrismo",
+      "label": "se conoce como",
+      "relation": "includes"
+    },
+    {
+      "id": "e4",
+      "from": "colonialidad",
+      "to": "persistencia",
+      "label": "sobrevive como",
+      "relation": "precedes"
+    },
+    {
+      "id": "e5",
+      "from": "patron",
+      "to": "america",
+      "label": "nace con",
+      "relation": "depends-on"
+    },
+    {
+      "id": "e6",
+      "from": "patron",
+      "to": "capitalismo",
+      "label": "articula",
+      "relation": "includes"
+    },
+    {
+      "id": "e7",
+      "from": "clasificacion",
+      "to": "raza",
+      "label": "inventa",
+      "relation": "causes"
+    },
+    {
+      "id": "e8",
+      "from": "clasificacion",
+      "to": "trabajo",
+      "label": "ordena",
+      "relation": "causes"
+    },
+    {
+      "id": "e9",
+      "from": "clasificacion",
+      "to": "estado",
+      "label": "legitima",
+      "relation": "causes"
+    },
+    {
+      "id": "e10",
+      "from": "eurocentrismo",
+      "to": "saber",
+      "label": "se presenta como",
+      "relation": "includes"
+    },
+    {
+      "id": "e11",
+      "from": "eurocentrismo",
+      "to": "espejo",
+      "label": "opera como",
+      "relation": "correlates"
+    },
+    {
+      "id": "e12",
+      "from": "persistencia",
+      "to": "independencia",
+      "label": "sobrevive a",
+      "relation": "precedes"
+    },
+    {
+      "id": "e13",
+      "from": "persistencia",
+      "to": "ciudadania",
+      "label": "produce",
+      "relation": "causes"
+    }
+  ],
+  "source": {
+    "citation": "Quijano, A. (2000). Colonialidad del poder, eurocentrismo y América Latina. En E. Lander (comp.), La colonialidad del saber (pp. 122-146). CLACSO.",
+    "url": ""
+  }
+}

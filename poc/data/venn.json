@@ -1,0 +1,47 @@
+{
+  "id": "lecturas-venn",
+  "type": "venn",
+  "title": "Tres lecturas de la colonialidad",
+  "subtitle": "Quijano, Lugones y Mignolo",
+  "lang": "es",
+  "theme": "editorial",
+  "sets": [
+    {
+      "id": "a",
+      "label": "Colonialidad del poder",
+      "note": "Quijano"
+    },
+    {
+      "id": "b",
+      "label": "Colonialidad del género",
+      "note": "Lugones"
+    },
+    {
+      "id": "c",
+      "label": "Diferencia colonial",
+      "note": "Mignolo"
+    }
+  ],
+  "intersections": [
+    {
+      "region": "ab",
+      "label": "Patrón de poder y género"
+    },
+    {
+      "region": "ac",
+      "label": "Clasificación y diferencia"
+    },
+    {
+      "region": "bc",
+      "label": "Género y frontera"
+    },
+    {
+      "region": "abc",
+      "label": "Crítica a la modernidad"
+    }
+  ],
+  "source": {
+    "citation": "Elaborado a partir de Quijano (2000), Lugones (2008) y Mignolo (2000).",
+    "url": ""
+  }
+}

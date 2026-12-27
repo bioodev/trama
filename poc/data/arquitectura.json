@@ -1,0 +1,198 @@
+{
+  "id": "lexico-arquitectura",
+  "type": "architecture",
+  "title": "lexico",
+  "lang": "es",
+  "zones": [
+    {
+      "id": "clientes",
+      "label": "QUIÉN PREGUNTA",
+      "color": 1,
+      "icon": "account-group"
+    },
+    {
+      "id": "binario",
+      "label": "BINARIO lexico · un solo ejecutable",
+      "color": 2,
+      "icon": "package-variant-closed",
+      "border": "punteado"
+    },
+    {
+      "id": "datos",
+      "label": "DATOS",
+      "color": 3,
+      "icon": "database"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "persona",
+      "zone": "clientes",
+      "label": "Persona",
+      "detail": "terminal",
+      "icon": "account"
+    },
+    {
+      "id": "agente",
+      "zone": "clientes",
+      "label": "Agente",
+      "detail": "cliente MCP",
+      "icon": "robot-outline"
+    },
+    {
+      "id": "programa",
+      "zone": "clientes",
+      "label": "Programa",
+      "detail": "cliente HTTP",
+      "icon": "application-brackets-outline"
+    },
+    {
+      "id": "cli",
+      "zone": "binario",
+      "label": "CLI",
+      "detail": "lookup · expand · suggest",
+      "icon": "console"
+    },
+    {
+      "id": "mcp",
+      "zone": "binario",
+      "label": "Servidor MCP",
+      "detail": "stdio · POST /mcp",
+      "icon": "modelcontextprotocol"
+    },
+    {
+      "id": "http",
+      "zone": "binario",
+      "label": "API HTTP",
+      "detail": "GET /v1/* · loopback",
+      "icon": "api"
+    },
+    {
+      "id": "servicio",
+      "zone": "binario",
+      "label": "internal/service",
+      "detail": "normaliza · resuelve · ordena",
+      "icon": "go",
+      "column": 2
+    },
+    {
+      "id": "sqlite",
+      "zone": "datos",
+      "label": "SQLite",
+      "detail": "solo lectura · 4,3 MB",
+      "icon": "sqlite"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "persona",
+      "to": "cli",
+      "step": "1",
+      "route": 1
+    },
+    {
+      "id": "e2",
+      "from": "agente",
+      "to": "mcp",
+      "step": "2",
+      "route": 2
+    },
+    {
+      "id": "e3",
+      "from": "programa",
+      "to": "http",
+      "step": "3",
+      "route": 3
+    },
+    {
+      "id": "e4",
+      "from": "cli",
+      "to": "servicio",
+      "route": 1
+    },
+    {
+      "id": "e5",
+      "from": "mcp",
+      "to": "servicio",
+      "route": 2
+    },
+    {
+      "id": "e6",
+      "from": "http",
+      "to": "servicio",
+      "route": 3
+    },
+    {
+      "id": "e7",
+      "from": "servicio",
+      "to": "sqlite"
+    }
+  ],
+  "subtitle": "Un binario, tres formas de consultar sinónimos en español",
+  "source": {
+    "citation": "README de lexico v0.1.0"
+  },
+  "icon": "book-alphabet",
+  "author": "bioodev",
+  "date": "dic 2026",
+  "badges": [
+    {
+      "label": "v0.1.0",
+      "icon": "tag-outline"
+    },
+    {
+      "label": "hecho en Go",
+      "icon": "go"
+    },
+    {
+      "label": "Linux · macOS · Windows",
+      "icon": "monitor"
+    }
+  ],
+  "legend": [
+    {
+      "route": 1,
+      "label": "consulta por CLI"
+    },
+    {
+      "route": 2,
+      "label": "consulta por MCP"
+    },
+    {
+      "route": 3,
+      "label": "consulta por HTTP"
+    }
+  ],
+  "figures": [
+    {
+      "value": "8.056",
+      "label": "grupos",
+      "icon": "book-open-variant"
+    },
+    {
+      "value": "21.893",
+      "label": "términos",
+      "icon": "text-box-outline"
+    },
+    {
+      "value": "5",
+      "label": "tools MCP",
+      "icon": "tools"
+    }
+  ],
+  "limits": [
+    {
+      "label": "Solo sinónimos en esta versión",
+      "icon": "book-open-variant"
+    },
+    {
+      "label": "API HTTP sin autenticación: solo loopback",
+      "icon": "lock-open-outline"
+    },
+    {
+      "label": "Licencia del corpus por aclarar",
+      "icon": "license"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+trama 1
+id: genealogia-decolonial
+tipo: linea-de-tiempo
+titulo: Genealogía del pensamiento decolonial
+fuente: Elaborado a partir de Fanon (1961), Cardoso y Faletto (1969), Quijano (1992, 2000) y Lugones (2008).
+rango: 1950-2020
+
+evento 1961 Frantz Fanon
+  obra: Los condenados de la tierra
+evento 1969 Cardoso y Faletto
+  obra: Dependencia y desarrollo en América Latina
+evento 1992 Aníbal Quijano
+  obra: Colonialidad y modernidad/racionalidad
+evento 2000 Aníbal Quijano
+  obra: Colonialidad del poder, eurocentrismo y América Latina
+evento 2008 María Lugones
+  obra: Colonialidad y género

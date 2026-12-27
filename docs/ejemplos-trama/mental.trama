@@ -1,0 +1,24 @@
+trama 1
+id: colonialidad-mental
+tipo: mapa-mental
+titulo: Colonialidad del poder
+subtitulo: Mapa mental · ideas asociadas
+fuente: Elaborado a partir de Quijano, A. (2000). Colonialidad del poder, eurocentrismo y América Latina. CLACSO.
+
+raiz Colonialidad del poder
+rama raza Raza
+rama trabajo Trabajo
+rama conocimiento Conocimiento
+rama estado Estado
+hoja idea-de-raza Idea de raza -> raza
+hoja clasificacion-social Clasificación social -> raza
+hoja ciudadania-desigual Ciudadanía desigual -> raza
+hoja division-racial División racial -> trabajo
+hoja mercado-mundial Mercado mundial -> trabajo
+hoja capitalismo Capitalismo -> trabajo
+hoja eurocentrismo Eurocentrismo -> conocimiento
+hoja saber-universal Saber universal -> conocimiento
+hoja espejo-distorsionado Espejo distorsionado -> conocimiento
+hoja estado-nacion Estado-nación -> estado
+hoja independencia-formal Independencia formal -> estado
+hoja legitimidad Legitimidad -> estado

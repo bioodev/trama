@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trama: organizadores gráficos editoriales generados a partir de conceptos.">
+  <link rel="icon" href="data:,">
+  <title>Trama · Organizadores editoriales</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#mapa" aria-label="Trama, ir al mapa conceptual">Trama</a>
+    <nav class="view-nav" aria-label="Vistas del organizador">
+      <label class="view-picker">
+        <span>Vista</span>
+        <select id="view-select" aria-label="Vista del organizador">
+          <option value="mapa">Mapa</option>
+          <option value="mental">Mental</option>
+          <option value="tiempo">Tiempo</option>
+          <option value="comparar">Comparar</option>
+          <option value="tresd">Mapa 3D</option>
+          <option value="sinoptico">Sinóptico</option>
+          <option value="flujo">Flujo</option>
+          <option value="venn">Venn</option>
+          <option value="espina">Espina</option>
+          <option value="arquitectura">Arquitectura</option>
+        </select>
+      </label>
+    </nav>
+    <div class="export-actions">
+      <label class="export-picker">
+        <span>Relación</span>
+        <select id="export-aspect" aria-label="Relación de aspecto">
+          <option value="16:9">16:9</option>
+          <option value="4:3">4:3</option>
+          <option value="3:2">3:2</option>
+          <option value="1:1">1:1</option>
+          <option value="9:16">9:16</option>
+        </select>
+      </label>
+      <label class="format-picker">
+        <span>Formato</span>
+        <select id="export-format" aria-label="Formato de exportación">
+          <option value="png">PNG</option>
+          <option value="svg">SVG</option>
+          <option value="webp">WebP</option>
+          <option value="html">HTML</option>
+        </select>
+      </label>
+      <button type="button" id="share-button" class="share-button" aria-label="Copiar enlace del mapa" title="Copiar enlace del mapa">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <span class="share-label">Compartir</span>
+      </button>
+      <button type="button" id="export-button" class="export-button"><span class="export-verb">Exportar</span> <span id="export-format-label">PNG</span></button>
+      <div class="theme-control" id="theme-control">
+        <button type="button" class="theme-button" id="theme-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-menu">
+          <span class="theme-dots" id="theme-dots" aria-hidden="true"></span>
+          <span id="theme-label">Papel</span>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="listbox" aria-label="Plantilla de colores" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="theme-scrim" id="theme-scrim" hidden></div>
+
+  <main id="stage-viewport" aria-label="Lienzo del organizador">
+    <div id="stage-frame">
+      <div id="stage" role="region" aria-label="Vista actual">
+        <div class="loading-message" role="status" aria-live="polite">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span>Cargando organizador…</span>
+        </div>
+      </div>
+      <div class="canvas-tools" id="canvas-tools" role="group" aria-label="Zoom del lienzo" hidden>
+        <button type="button" id="zoom-out" class="canvas-tool" aria-label="Alejar" title="Alejar">−</button>
+        <button type="button" id="zoom-reset" class="canvas-tool canvas-tool-reset" aria-label="Ajustar zoom al 100%" title="Ajustar">Ajustar</button>
+        <button type="button" id="zoom-in" class="canvas-tool" aria-label="Acercar" title="Acercar">+</button>
+      </div>
+      <div class="canvas-hint" id="canvas-hint" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M18 11V6a2 2 0 0 0-4 0v5"/>
+          <path d="M14 10V4a2 2 0 0 0-4 0v6"/>
+          <path d="M10 10.5V6a2 2 0 0 0-4 0v8"/>
+          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+        </svg>
+        <span>Arrastrá para recorrer</span>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="depth-modal" id="detail-modal" aria-labelledby="detail-modal-title" closedby="any">
+    <form method="dialog">
+      <button type="submit" class="depth-modal-close" aria-label="Cerrar" autofocus>×</button>
+    </form>
+    <p class="depth-modal-kicker" id="detail-modal-kicker">Definición</p>
+    <h2 id="detail-modal-title"></h2>
+    <p class="depth-modal-def" id="detail-modal-definition"></p>
+    <blockquote class="depth-modal-quote" id="detail-modal-quote" hidden></blockquote>
+    <p class="depth-modal-cite" id="detail-modal-citation"></p>
+  </dialog>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

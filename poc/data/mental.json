@@ -1,0 +1,47 @@
+{
+  "id": "colonialidad-mental",
+  "type": "mind-map",
+  "title": "Colonialidad del poder",
+  "subtitle": "Mapa mental · ideas asociadas",
+  "lang": "es",
+  "theme": "editorial",
+  "root": "Colonialidad del poder",
+  "branches": [
+    {
+      "label": "Raza",
+      "children": [
+        "Idea de raza",
+        "Clasificación social",
+        "Ciudadanía desigual"
+      ]
+    },
+    {
+      "label": "Trabajo",
+      "children": [
+        "División racial",
+        "Mercado mundial",
+        "Capitalismo"
+      ]
+    },
+    {
+      "label": "Conocimiento",
+      "children": [
+        "Eurocentrismo",
+        "Saber universal",
+        "Espejo distorsionado"
+      ]
+    },
+    {
+      "label": "Estado",
+      "children": [
+        "Estado-nación",
+        "Independencia formal",
+        "Legitimidad"
+      ]
+    }
+  ],
+  "source": {
+    "citation": "Elaborado a partir de Quijano, A. (2000). Colonialidad del poder, eurocentrismo y América Latina. CLACSO.",
+    "url": ""
+  }
+}

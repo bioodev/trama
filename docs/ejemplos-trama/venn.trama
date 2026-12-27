@@ -1,0 +1,18 @@
+trama 1
+id: lecturas-venn
+tipo: venn
+titulo: Tres lecturas de la colonialidad
+subtitulo: Quijano, Lugones y Mignolo
+fuente: Elaborado a partir de Quijano (2000), Lugones (2008) y Mignolo (2000).
+
+conjunto a Colonialidad del poder
+  nota: Quijano
+conjunto b Colonialidad del género
+  nota: Lugones
+conjunto c Diferencia colonial
+  nota: Mignolo
+
+cruce a,b Patrón de poder y género
+cruce a,c Clasificación y diferencia
+cruce b,c Género y frontera
+cruce a,b,c Crítica a la modernidad

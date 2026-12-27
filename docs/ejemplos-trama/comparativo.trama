@@ -1,0 +1,27 @@
+trama 1
+id: tres-criticas-patron-colonial
+tipo: comparativo
+titulo: Tres críticas al patrón colonial
+fuente: Elaborado a partir de Quijano (2000), Lugones (2008) y Mignolo (2000).
+
+elemento quijano Quijano
+elemento lugones Lugones
+elemento mignolo Mignolo
+
+criterio aporte Aporte
+criterio concepto Concepto clave
+criterio escala Escala
+criterio pregunta Pregunta
+
+valor quijano aporte Raza, trabajo y saber en un solo patrón
+valor lugones aporte Género y heterosexualidad coloniales
+valor mignolo aporte Geopolítica del conocimiento
+valor quijano concepto Colonialidad del poder
+valor lugones concepto Colonialidad del género
+valor mignolo concepto Diferencia colonial
+valor quijano escala Sistema-mundo
+valor lugones escala Cuerpo y vida cotidiana
+valor mignolo escala Epistemología y frontera
+valor quijano pregunta ¿Cómo sobrevive el patrón?
+valor lugones pregunta ¿Cómo se impone el género?
+valor mignolo pregunta ¿Desde dónde se conoce?

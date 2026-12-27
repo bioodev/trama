@@ -1,0 +1,43 @@
+{
+  "id": "colonialidad-espina",
+  "type": "fishbone",
+  "title": "¿Por qué persiste la colonialidad?",
+  "subtitle": "Causas del patrón de poder",
+  "lang": "es",
+  "theme": "editorial",
+  "problem": "Persistencia de la colonialidad del poder",
+  "categories": [
+    {
+      "name": "Raza y clasificación",
+      "causes": [
+        "Idea de raza",
+        "Ciudadanía desigual"
+      ]
+    },
+    {
+      "name": "Trabajo y capital",
+      "causes": [
+        "División racial del trabajo",
+        "Capitalismo mundial"
+      ]
+    },
+    {
+      "name": "Conocimiento",
+      "causes": [
+        "Eurocentrismo",
+        "Saber universal"
+      ]
+    },
+    {
+      "name": "Estado",
+      "causes": [
+        "Estado-nación",
+        "Independencia formal"
+      ]
+    }
+  ],
+  "source": {
+    "citation": "Elaborado a partir de Quijano, A. (2000). Colonialidad del poder, eurocentrismo y América Latina. CLACSO.",
+    "url": ""
+  }
+}

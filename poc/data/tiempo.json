@@ -1,0 +1,44 @@
+{
+  "id": "genealogia-decolonial",
+  "type": "timeline",
+  "title": "Genealogía del pensamiento decolonial",
+  "subtitle": "",
+  "lang": "es",
+  "theme": "editorial",
+  "range": {
+    "start": 1950,
+    "end": 2020,
+    "step": 10
+  },
+  "events": [
+    {
+      "year": 1961,
+      "author": "Frantz Fanon",
+      "work": "Los condenados de la tierra"
+    },
+    {
+      "year": 1969,
+      "author": "Cardoso y Faletto",
+      "work": "Dependencia y desarrollo en América Latina"
+    },
+    {
+      "year": 1992,
+      "author": "Aníbal Quijano",
+      "work": "Colonialidad y modernidad/racionalidad"
+    },
+    {
+      "year": 2000,
+      "author": "Aníbal Quijano",
+      "work": "Colonialidad del poder, eurocentrismo y América Latina"
+    },
+    {
+      "year": 2008,
+      "author": "María Lugones",
+      "work": "Colonialidad y género"
+    }
+  ],
+  "source": {
+    "citation": "Elaborado a partir de Fanon (1961), Cardoso y Faletto (1969), Quijano (1992, 2000) y Lugones (2008).",
+    "url": ""
+  }
+}

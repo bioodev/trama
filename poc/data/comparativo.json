@@ -1,0 +1,51 @@
+{
+  "id": "tres-criticas-patron-colonial",
+  "type": "comparison",
+  "title": "Tres críticas al patrón colonial",
+  "subtitle": "",
+  "lang": "es",
+  "theme": "editorial",
+  "columns": [
+    "Quijano",
+    "Lugones",
+    "Mignolo"
+  ],
+  "rows": [
+    {
+      "criterion": "Aporte",
+      "cells": [
+        "Raza, trabajo y saber en un solo patrón",
+        "Género y heterosexualidad coloniales",
+        "Geopolítica del conocimiento"
+      ]
+    },
+    {
+      "criterion": "Concepto clave",
+      "cells": [
+        "Colonialidad del poder",
+        "Colonialidad del género",
+        "Diferencia colonial"
+      ]
+    },
+    {
+      "criterion": "Escala",
+      "cells": [
+        "Sistema-mundo",
+        "Cuerpo y vida cotidiana",
+        "Epistemología y frontera"
+      ]
+    },
+    {
+      "criterion": "Pregunta",
+      "cells": [
+        "¿Cómo sobrevive el patrón?",
+        "¿Cómo se impone el género?",
+        "¿Desde dónde se conoce?"
+      ]
+    }
+  ],
+  "source": {
+    "citation": "Elaborado a partir de Quijano (2000), Lugones (2008) y Mignolo (2000).",
+    "url": ""
+  }
+}

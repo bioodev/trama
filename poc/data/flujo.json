@@ -1,0 +1,83 @@
+{
+  "id": "colonialidad-flujo",
+  "type": "flow",
+  "title": "Del colonialismo a la colonialidad",
+  "subtitle": "Un proceso que no termina con la independencia",
+  "lang": "es",
+  "theme": "editorial",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Conquista de América (1492)",
+      "kind": "start"
+    },
+    {
+      "id": "raza",
+      "label": "Clasificación racial de la población",
+      "kind": "process"
+    },
+    {
+      "id": "trabajo",
+      "label": "División racial del trabajo",
+      "kind": "process"
+    },
+    {
+      "id": "capital",
+      "label": "Capitalismo mundial",
+      "kind": "process"
+    },
+    {
+      "id": "decision",
+      "label": "¿La independencia termina la colonialidad?",
+      "kind": "decision"
+    },
+    {
+      "id": "si",
+      "label": "Termina el colonialismo formal",
+      "kind": "end"
+    },
+    {
+      "id": "no",
+      "label": "Persiste la colonialidad del poder",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "raza"
+    },
+    {
+      "id": "e2",
+      "from": "raza",
+      "to": "trabajo"
+    },
+    {
+      "id": "e3",
+      "from": "trabajo",
+      "to": "capital"
+    },
+    {
+      "id": "e4",
+      "from": "capital",
+      "to": "decision"
+    },
+    {
+      "id": "e5",
+      "from": "decision",
+      "to": "si",
+      "label": "sí"
+    },
+    {
+      "id": "e6",
+      "from": "decision",
+      "to": "no",
+      "label": "no"
+    }
+  ],
+  "source": {
+    "citation": "Elaborado a partir de Quijano, A. (2000). Colonialidad del poder, eurocentrismo y América Latina. CLACSO.",
+    "url": ""
+  }
+}
