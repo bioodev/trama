@@ -12,6 +12,7 @@ import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseTrama } from '../web/core/trama.mjs';
+import { TYPE_VIEW } from '../web/editor/logic.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = path.join(ROOT, 'web');
@@ -22,17 +23,6 @@ const ASPECTS = {
   '3:2': { width: 1620, height: 1080 },
   '1:1': { width: 1080, height: 1080 },
   '9:16': { width: 1080, height: 1920 }
-};
-const TYPE_VIEW = {
-  'conceptual-map': 'mapa',
-  'mind-map': 'mental',
-  synoptic: 'sinoptico',
-  flow: 'flujo',
-  venn: 'venn',
-  fishbone: 'espina',
-  architecture: 'arquitectura',
-  timeline: 'tiempo',
-  comparison: 'comparar'
 };
 const ROUTE_SLUG = {
   mapa: 'colonialidad', mental: 'mental', tiempo: 'tiempo', comparar: 'comparativo',

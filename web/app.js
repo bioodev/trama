@@ -55,6 +55,8 @@ const exportFormat = document.querySelector('#export-format');
 const exportFormatLabel = document.querySelector('#export-format-label');
 const shareButton = document.querySelector('#share-button');
 const viewSelect = document.querySelector('#view-select');
+const editorButton = document.querySelector('#editor-button');
+const editorPanel = document.querySelector('#editor-panel');
 const canvasTools = document.querySelector('#canvas-tools');
 const canvasHint = document.querySelector('#canvas-hint');
 const zoomOut = document.querySelector('#zoom-out');
@@ -82,6 +84,10 @@ let themeName = 'p3';
 let activeStyle = resolveStyle();
 let activeStyleName = 'normal';
 let currentData = null;
+// Editor en vivo: mientras está abierto, su diagrama reemplaza al del archivo o enlace.
+let editorOverride = null;
+let editorSession = null;
+let editorLoading = null;
 const ZOOM_MIN = 1;
 const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.25;
@@ -1258,7 +1264,7 @@ async function renderRoute() {
   stage.setAttribute('aria-busy', 'true');
 
   try {
-    const data = await loadRouteData(view);
+    const data = editorOverride ? editorOverride.data : await loadRouteData(view);
     if (sequence !== renderSequence) return;
     currentData = data;
     detailRegistry.clear();
@@ -1614,8 +1620,49 @@ async function shareCurrentView() {
   }
 }
 
+// Abre o cierra el editor. Se carga solo la primera vez.
+async function openEditorPanel() {
+  // La promesa se guarda para que dos clics seguidos no creen dos editores.
+  editorLoading ??= import('./editor/editor.js').then(({ createEditor }) => createEditor({
+    panel: editorPanel,
+    onDiagram: applyEditorDiagram,
+    onClose: () => closeEditorPanel(),
+    onStatus: (message) => { status.textContent = message; }
+  }));
+  editorSession = await editorLoading;
+  editorButton.setAttribute('aria-expanded', 'true');
+  editorSession.open();
+}
+
+// Diagrama válido del editor: se muestra en su vista; si la vista cambia, se navega a ella.
+function applyEditorDiagram(data, view) {
+  editorOverride = { data, view };
+  if (currentRoute() === view) renderRoute();
+  else location.hash = view;
+}
+
+function closeEditorPanel({ render = true } = {}) {
+  if (!editorSession?.isOpen()) return;
+  editorSession.close();
+  editorOverride = null;
+  editorButton.setAttribute('aria-expanded', 'false');
+  if (render) renderRoute();
+}
+
+// Un cambio de vista desde el menú o la barra del navegador cierra el editor.
+function onHashChange() {
+  if (editorOverride && currentRoute() !== editorOverride.view) closeEditorPanel({ render: false });
+  renderRoute();
+}
+
+editorButton.addEventListener('click', () => {
+  if (editorSession?.isOpen()) closeEditorPanel();
+  else openEditorPanel();
+});
+
 viewSelect.addEventListener('change', () => {
   const route = viewSelect.value;
+  closeEditorPanel();
   if (currentRoute() === route) {
     updateActiveButton(route);
   } else {
@@ -1678,7 +1725,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeThemeMenu();
 });
 themeScrim.addEventListener('click', closeThemeMenu);
-window.addEventListener('hashchange', renderRoute);
+window.addEventListener('hashchange', onHashChange);
 window.addEventListener('resize', fitStage);
 new ResizeObserver(fitStage).observe(viewport);
 

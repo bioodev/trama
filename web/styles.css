@@ -827,3 +827,184 @@ dialog::backdrop {
   .depth-modal-def { font-size: 17px; }
   .depth-modal-quote { font-size: 16px; }
 }
+
+/* Editor en vivo (.trama). Cerrado no ocupa espacio: el visor queda como antes. */
+.editor-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.editor-button[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.editor-panel {
+  display: flex;
+  flex: 0 0 38%;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 340px;
+  min-height: 0;
+  padding-right: 10px;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.editor-panel[hidden],
+.editor-icon-field[hidden] {
+  display: none;
+}
+
+.editor-head,
+.editor-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-example {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.editor-example select,
+.editor-icon-field select {
+  min-height: 36px;
+  padding: 6px 28px 6px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.editor-status {
+  flex: 1 1 auto;
+  color: var(--grey);
+  font-size: 13px;
+}
+
+.editor-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.editor-emoji {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.editor-emoji:hover,
+.editor-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.editor-icon-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.editor-body {
+  flex: 1 1 0;
+  min-height: 160px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.editor-body .cm-editor {
+  height: 100%;
+}
+
+.editor-body .cm-scroller {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+
+.editor-messages {
+  flex: 0 1 auto;
+  max-height: 18vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  font-size: 13px;
+  list-style: none;
+}
+
+.editor-messages li {
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--line);
+  overflow-wrap: anywhere;
+}
+
+.editor-messages .is-error {
+  color: var(--accent);
+}
+
+.editor-messages .is-warning {
+  color: var(--grey);
+}
+
+@media (max-width: 760px) {
+  /* Editor arriba y diagrama abajo; el visor hace scroll para llegar a ambos. */
+  #stage-viewport {
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .editor-panel {
+    flex: 0 0 45vh;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .editor-tools {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .editor-body {
+    min-height: 120px;
+  }
+
+  #stage-frame {
+    flex: 0 0 auto;
+    min-height: 100%;
+  }
+}

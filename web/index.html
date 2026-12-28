@@ -27,6 +27,7 @@
           <option value="arquitectura">Arquitectura</option>
         </select>
       </label>
+      <button type="button" id="editor-button" class="editor-button" aria-expanded="false" aria-controls="editor-panel">Editor</button>
     </nav>
     <div class="export-actions">
       <label class="export-picker">
@@ -69,6 +70,7 @@
   <div class="theme-scrim" id="theme-scrim" hidden></div>
 
   <main id="stage-viewport" aria-label="Lienzo del organizador">
+    <section id="editor-panel" class="editor-panel" aria-label="Editor del texto .trama" hidden></section>
     <div id="stage-frame">
       <div id="stage" role="region" aria-label="Vista actual">
         <div class="loading-message" role="status" aria-live="polite">
