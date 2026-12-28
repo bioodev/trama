@@ -1,9 +1,9 @@
-import { THEMES, applyTheme } from './themes.js';
-import { STYLES, resolveStyle } from './styles.js';
-import { DETAIL_OVERLAYS } from './details.js';
-import { encodeSharePayload, decodeSharePayload } from './share.js';
-import { renderSynoptic, renderFlow, renderVenn, renderFishbone, renderMindMap } from './types.js';
-import { renderArchitecture } from './arquitectura.js';
+import { THEMES, applyTheme } from './core/themes.js';
+import { STYLES, resolveStyle } from './core/styles.js';
+import { DETAIL_OVERLAYS } from './views/details.js';
+import { encodeSharePayload, decodeSharePayload } from './editor/share.js';
+import { renderSynoptic, renderFlow, renderVenn, renderFishbone, renderMindMap } from './views/types.js';
+import { renderArchitecture } from './views/arquitectura.js';
 
 let WIDTH = 1920;
 let HEIGHT = 1080;
@@ -78,7 +78,7 @@ let activeView = 'mapa';
 let activeThree = null;
 let disposeActiveView = null;
 let renderSequence = 0;
-let themeName = 'papel';
+let themeName = 'p3';
 let activeStyle = resolveStyle();
 let activeStyleName = 'normal';
 let currentData = null;
@@ -177,7 +177,7 @@ function closeThemeMenu() {
 }
 
 function setThemeState(name) {
-  const key = name in THEMES ? name : 'papel';
+  const key = name in THEMES ? name : 'p3';
   const theme = THEMES[key];
   themeName = key;
   applyTheme(theme);
@@ -1266,7 +1266,7 @@ async function renderRoute() {
     // Sin un tema elegido a mano, arquitectura usa el del archivo o P3; el resto, papel.
     let chosen = null;
     try { chosen = localStorage.getItem('trama-theme'); } catch (error) { /* sin almacenamiento */ }
-    if (!chosen) setThemeState(view === 'arquitectura' ? data.theme || 'p3' : 'papel');
+    if (!chosen) setThemeState(view === 'arquitectura' && data.theme ? data.theme : 'p3');
 
     if (view !== 'tresd') {
       const { style } = shareParams();
@@ -1294,7 +1294,7 @@ async function renderRoute() {
     } else if (view === 'mental') {
       stage.replaceChildren(renderMindMap(data, renderContext()));
     } else {
-      const { createDepthView, setDepthTheme } = await import('./depth-view.js');
+      const { createDepthView, setDepthTheme } = await import('./views/depth-view.js');
       if (sequence !== renderSequence) return;
       setDepthTheme(THEMES[themeName]);
       activeThree = createDepthView(stage, data);
@@ -1686,8 +1686,8 @@ if (!ROUTES.has(location.hash.slice(1).split('?')[0])) {
   history.replaceState(null, '', '#mapa');
 }
 buildThemeMenu();
-let storedTheme = 'papel';
-try { storedTheme = localStorage.getItem('trama-theme') || 'papel'; } catch (error) { storedTheme = 'papel'; }
+let storedTheme = 'p3';
+try { storedTheme = localStorage.getItem('trama-theme') || 'p3'; } catch (error) { storedTheme = 'p3'; }
 setThemeState(storedTheme);
 updateExportFormatUI();
 fitStage();

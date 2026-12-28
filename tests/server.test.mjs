@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { parseTrama } from '../trama.mjs';
+import { parseTrama } from '../web/core/trama.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const MCP = path.resolve(HERE, '..');
-const DATA = path.resolve(MCP, '..', 'poc', 'data');
+const MCP = path.resolve(HERE, '..', 'mcp');
+const DATA = path.resolve(MCP, '..', 'web', 'data');
 
 function rpc(messages) {
   const result = spawnSync('node', ['server.mjs'], {

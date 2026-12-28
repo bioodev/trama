@@ -1,7 +1,7 @@
 // Dibujo SVG del diagrama de arquitectura. Todos los colores salen del tema.
 
-import { layout } from './arquitectura-layout.js';
-import { ICONS } from './icons.js';
+import { layout } from '../core/arquitectura-layout.js';
+import { ICONS } from '../core/icons.js';
 
 const SANS = 'Ubuntu, system-ui, "Helvetica Neue", Arial, sans-serif';
 const MONO = '"JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace';

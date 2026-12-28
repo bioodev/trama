@@ -9,10 +9,10 @@ import {
   validateData,
   tramaFromJson,
   summarize
-} from '../trama.mjs';
+} from '../web/core/trama.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const DATA = path.join(ROOT, 'poc', 'data');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = path.join(ROOT, 'web', 'data');
 const EXAMPLES = path.join(ROOT, 'docs', 'ejemplos-trama');
 
 const PAIRS = [

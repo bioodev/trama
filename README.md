@@ -18,18 +18,26 @@ Necesitas Node 22 o superior y, para exportar imágenes, Chrome o Chromium. No t
 
 ```bash
 # En el navegador
-cd poc && python3 -m http.server 8099    # abre http://localhost:8099/#arquitectura
+cd web && python3 -m http.server 8099    # abre http://localhost:8099/#arquitectura
 
 # Desde un archivo .trama
-node scripts/trama-render.mjs --trama docs/ejemplos-trama/arquitectura.trama \
+node cli/trama-render.mjs --trama docs/ejemplos-trama/arquitectura.trama \
   --view arquitectura --aspect 16:9 --format png --out salida
 
 # Pruebas
-cd mcp && npm test
+npm test
 ```
 
 Para agentes de IA incluye un servidor MCP en `mcp/server.mjs`.
 La sintaxis y el ciclo de trabajo están en [`docs/guia.md`](docs/guia.md).
+
+## Estructura
+
+- `web/`: el visor estático, lo que se publica. Dentro están `core/` (núcleo y temas), `views/` (vistas de cada tipo de diagrama), `editor/` (compartir), `data/` (mapas de ejemplo) y `vendor/` (dependencias incluidas).
+- `mcp/`: servidor MCP para agentes (`server.mjs`).
+- `cli/`: exportador de imágenes y HTML (`trama-render.mjs`).
+- `tests/`: pruebas, con `npm test` desde la raíz.
+- `docs/`: guía de sintaxis, ejemplos `.trama` e imágenes.
 
 ## Límites
 
@@ -42,5 +50,5 @@ La sintaxis y el ciclo de trabajo están en [`docs/guia.md`](docs/guia.md).
 
 Enrique Fernández Mora ([@bioodev](https://github.com/bioodev)), construido con agentes de IA.
 
-Licencia MIT. Three.js y pako (en `poc/vendor/`) conservan sus licencias; los íconos, las suyas en
-`poc/vendor/icons.LICENSE`. Los logotipos son marcas de sus dueños.
+Licencia MIT. Three.js y pako (en `web/vendor/`) conservan sus licencias; los íconos, las suyas en
+`web/vendor/icons.LICENSE`. Los logotipos son marcas de sus dueños.

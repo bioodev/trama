@@ -13,10 +13,10 @@ import {
   tramaFromJson,
   summarize,
   slugify
-} from './trama.mjs';
+} from '../web/core/trama.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA_DIR = path.join(ROOT, 'poc', 'data');
+const DATA_DIR = path.join(ROOT, 'web', 'data');
 const SERVER_VERSION = '0.3.0';
 
 const MINIMAL_EXAMPLES = {
@@ -51,7 +51,7 @@ const TOOLS = [
       type: 'object',
       properties: {
         data: { type: 'object', description: 'JSON completo.' },
-        slug: { type: 'string', description: 'Nombre de archivo sin .json en poc/data.' }
+        slug: { type: 'string', description: 'Nombre de archivo sin .json en web/data.' }
       }
     }
   },
@@ -75,13 +75,13 @@ const TOOLS = [
       type: 'object',
       properties: {
         data: { type: 'object', description: 'Objeto JSON completo a validar.' },
-        slug: { type: 'string', description: 'Nombre de archivo sin .json en poc/data.' }
+        slug: { type: 'string', description: 'Nombre de archivo sin .json en web/data.' }
       }
     }
   },
   {
     name: 'trama_save',
-    description: 'Convierte .trama (o outline/JSON legacy), valida y guarda en poc/data/<slug>.json.',
+    description: 'Convierte .trama (o outline/JSON legacy), valida y guarda en web/data/<slug>.json.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -97,7 +97,7 @@ const TOOLS = [
   },
   {
     name: 'trama_list',
-    description: 'Lista los organizadores guardados en poc/data con su título, tipo y número de nodos.',
+    description: 'Lista los organizadores guardados en web/data con su título, tipo y número de nodos.',
     inputSchema: { type: 'object', properties: {} }
   },
   {

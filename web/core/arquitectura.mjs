@@ -1,8 +1,8 @@
 // Tipo `arquitectura`: lectura, validación y escritura en formato .trama.
 
-import { layout } from '../poc/arquitectura-layout.js';
-import { ICONS } from '../poc/icons.js';
-import { THEMES } from '../poc/themes.js';
+import { layout } from './arquitectura-layout.js';
+import { ICONS } from './icons.js';
+import { THEMES } from './themes.js';
 
 const ID_RE = /^[a-z0-9-]+$/;
 const ROUTES = [1, 2, 3];

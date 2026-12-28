@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { parseTrama, validateData, tramaFromJson } from '../trama.mjs';
+import { parseTrama, validateData, tramaFromJson } from '../web/core/trama.mjs';
 
-const EXAMPLE = fs.readFileSync(new URL('../../docs/ejemplos-trama/arquitectura.trama', import.meta.url), 'utf8');
-const load = () => JSON.parse(fs.readFileSync(new URL('../../poc/data/arquitectura.json', import.meta.url), 'utf8'));
+const EXAMPLE = fs.readFileSync(new URL('../docs/ejemplos-trama/arquitectura.trama', import.meta.url), 'utf8');
+const load = () => JSON.parse(fs.readFileSync(new URL('../web/data/arquitectura.json', import.meta.url), 'utf8'));
 const errorsWith = (change) => {
   const data = load();
   change(data);

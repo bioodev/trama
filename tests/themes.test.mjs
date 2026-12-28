@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { THEMES } from '../../poc/themes.js';
-import { ICONS } from '../../poc/icons.js';
+import { THEMES } from '../web/core/themes.js';
+import { ICONS } from '../web/core/icons.js';
 
 test('todo tema tiene tres colores de ruta y tres de zona', () => {
   for (const [name, theme] of Object.entries(THEMES)) {

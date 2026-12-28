@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // trama-render: capa de render/QA local usando Chromium ya instalado (CDP, sin Playwright).
-// Uso: node scripts/trama-render.mjs --slug colonialidad --view mapa --format png --aspect 16:9
+// Uso: node cli/trama-render.mjs --slug colonialidad --view mapa --format png --aspect 16:9
 // Requiere Node >=22 (WebSocket global) y un Chromium/Chrome existente; no instala dependencias.
 
 import fs from 'node:fs';
@@ -11,11 +11,11 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parseTrama } from '../mcp/trama.mjs';
+import { parseTrama } from '../web/core/trama.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const POC = path.join(ROOT, 'poc');
-const DATA_DIR = path.join(POC, 'data');
+const WEB = path.join(ROOT, 'web');
+const DATA_DIR = path.join(WEB, 'data');
 const ASPECTS = {
   '16:9': { width: 1920, height: 1080 },
   '4:3': { width: 1440, height: 1080 },
@@ -66,11 +66,11 @@ function parseArgs(argv) {
 }
 
 function usage() {
-  return `Uso: node scripts/trama-render.mjs [opciones]
+  return `Uso: node cli/trama-render.mjs [opciones]
 
 Opciones:
-  --slug <slug>       Mapa en poc/data/<slug>.json (por defecto: según la vista)
-  --trama <ruta>      Fuente editable .trama; se parsea con parseTrama y no toca poc/data
+  --slug <slug>       Mapa en web/data/<slug>.json (por defecto: según la vista)
+  --trama <ruta>      Fuente editable .trama; se parsea con parseTrama y no toca web/data
   --json <ruta>       JSON canónico alternativo a --slug/--trama
   --name <prefijo>    Nombre base de salida: <prefijo>-<aspecto>.<ext>
   --view <vista>      mapa|mental|tiempo|comparar|tresd|sinoptico|flujo|venn|espina|arquitectura
@@ -132,8 +132,8 @@ function startStaticServer(overrides = new Map()) {
           res.end(overrides.get(`${overrideMatch[1]}.json`));
           return;
         }
-        const file = path.resolve(POC, `.${rel}`);
-        if (file !== POC && !file.startsWith(POC + path.sep)) {
+        const file = path.resolve(WEB, `.${rel}`);
+        if (file !== WEB && !file.startsWith(WEB + path.sep)) {
           res.writeHead(403); res.end('Forbidden'); return;
         }
         if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
@@ -223,8 +223,8 @@ function imageDimensions(buffer, format) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) { console.log(usage()); return; }
-  const { THEMES } = await import(pathToFileURL(path.join(POC, 'themes.js')).href);
-  const { STYLES } = await import(pathToFileURL(path.join(POC, 'styles.js')).href);
+  const { THEMES } = await import(pathToFileURL(path.join(WEB, 'core/themes.js')).href);
+  const { STYLES } = await import(pathToFileURL(path.join(WEB, 'core/styles.js')).href);
 
   const view = opts.view || null;
   if (view && !ROUTES.has(view)) throw new Error(`Vista desconocida: ${view}. Válidas: ${[...ROUTES].join(', ')}.`);

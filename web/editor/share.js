@@ -1,7 +1,7 @@
 // Enlaces compartibles: el mapa viaja comprimido en el hash de la URL (#vista?d=v1.<...>).
-// Pako va vendorizado en ./vendor/pako.esm.mjs; no hay red ni servidor.
-import { deflateRaw, inflateRaw } from './vendor/pako.esm.mjs';
-import { STYLES } from './styles.js';
+// Pako va vendorizado en ../vendor/pako.esm.mjs; no hay red ni servidor.
+import { deflateRaw, inflateRaw } from '../vendor/pako.esm.mjs';
+import { STYLES } from '../core/styles.js';
 
 const SHARE_VERSION = 'v1';
 const MAX_ENCODED_LENGTH = 50000;

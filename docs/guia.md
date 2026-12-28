@@ -6,8 +6,8 @@ Cómo escribir, validar y exportar un diagrama, a mano o con un agente de IA.
 
 1. **Escribir** un `.trama` (autoría humana) o un JSON con `details` cuando el tipo lo necesite.
 2. **Convertir y validar** con MCP: `trama_to_json` y `trama_validate`; corregir errores.
-3. **Guardar** con `trama_save` en `poc/data/<slug>.json`.
-4. **Renderizar** un borrador local con `scripts/trama-render.mjs --slug <slug> ...`.
+3. **Guardar** con `trama_save` en `web/data/<slug>.json`.
+4. **Renderizar** un borrador local con `cli/trama-render.mjs --slug <slug> ...`.
 5. **Revisar** el archivo y el manifiesto: `ok`, errores, dimensiones, cantidad de ítems.
 6. **Entregar** el borrador con sus rutas, para que una persona lo revise antes de publicarlo.
 
@@ -16,7 +16,7 @@ Cómo escribir, validar y exportar un diagrama, a mano o con un agente de IA.
 Servidor `trama` (stdio, 8 tools, sin dependencias):
 
 ```bash
-cd mcp && npm test
+npm test
 ```
 
 Herramientas: `trama_to_json`, `trama_from_json`, `trama_validate`, `trama_save`, `trama_list`,
@@ -30,7 +30,7 @@ El visor acepta `?slug=<slug>` localmente:
 http://127.0.0.1:8099/index.html?slug=mi-mapa#mapa
 ```
 
-El slug se valida como `[a-z0-9-]` y carga `poc/data/<slug>.json`. Si la URL lleva `d=` (enlace
+El slug se valida como `[a-z0-9-]` y carga `web/data/<slug>.json`. Si la URL lleva `d=` (enlace
 compartido), ese payload tiene prioridad sobre `slug`.
 
 ## Render con Chromium existente
@@ -42,13 +42,13 @@ CDP nativo y no lo instala.
 
 ```bash
 # desde la raíz del repositorio
-node scripts/trama-render.mjs --slug colonialidad --view mapa --format png --aspect 16:9 --theme dracula --out /tmp/renders
+node cli/trama-render.mjs --slug colonialidad --view mapa --format png --aspect 16:9 --theme dracula --out /tmp/renders
 ```
 
 Opciones:
 
 - `--trama`: archivo `.trama` de origen; `--json`, un JSON ya armado.
-- `--slug`: mapa en `poc/data/<slug>.json`; si se omite, se infiere de la vista.
+- `--slug`: mapa en `web/data/<slug>.json`; si se omite, se infiere de la vista.
 - `--view`: `mapa`, `mental`, `tiempo`, `comparar`, `tresd`, `sinoptico`, `flujo`, `venn`, `espina`,
   `arquitectura`. Si se omite, se infiere de `data.type`.
 - `--format`: `png`, `svg`, `webp`, `html`; en `tresd` no se permite `svg`.
@@ -64,13 +64,13 @@ Ejemplos:
 
 ```bash
 # Mapa mental con definiciones, HTML
-node scripts/trama-render.mjs --slug mental --format html --theme papel --out /tmp/renders
+node cli/trama-render.mjs --slug mental --format html --theme papel --out /tmp/renders
 
 # Mapa 3D con captura PNG embebida en HTML
-node scripts/trama-render.mjs --slug colonialidad --view tresd --format html --theme pizarra --out /tmp/renders
+node cli/trama-render.mjs --slug colonialidad --view tresd --format html --theme pizarra --out /tmp/renders
 
 # Cuadro comparativo en SVG
-node scripts/trama-render.mjs --slug comparativo --format svg --out /tmp/renders
+node cli/trama-render.mjs --slug comparativo --format svg --out /tmp/renders
 ```
 
 El CLI levanta un servidor estático local, abre Chromium headless por CDP, aplica el tema en
@@ -91,7 +91,7 @@ hay que revisar; no es un render aprobado.
   no inventar.
 - En `.trama` v1, `def:`, `cita:` y `frase:` se admiten solo en algunos tipos. Para los demás, guardar
   `details` en el JSON con `trama_save { slug, data }`.
-- `poc/details.js` solo aporta overlays para los datos demo; no es fuente para mapas nuevos.
+- `web/views/details.js` solo aporta overlays para los datos demo; no es fuente para mapas nuevos.
 - Revisar en el modal que el ítem muestre definición y cita; si no aparece, corregir el dato antes
   de entregar una pieza educativa.
 
@@ -117,7 +117,7 @@ Ejemplo completo: `docs/ejemplos-trama/arquitectura.trama`. Las posiciones se ca
 | `limite: texto \| icono` | Pie: límites conocidos |
 | `tema` | Tema del diagrama; por defecto `p3`. `--theme` o el selector mandan sobre él |
 
-Render: `node scripts/trama-render.mjs --trama <archivo.trama> --view arquitectura --aspect 16:9` (añadir `--theme <tema>` para otro)
+Render: `node cli/trama-render.mjs --trama <archivo.trama> --view arquitectura --aspect 16:9` (añadir `--theme <tema>` para otro)
 
 ### Límites
 
@@ -125,7 +125,7 @@ Render: `node scripts/trama-render.mjs --trama <archivo.trama> --view arquitectu
 - Solo 16:9 está comprobado.
 - Máximo 5 cajas por columna, 3 rutas, 4 insignias, 4 entradas de leyenda, 3 cifras y 4 límites.
 - El ancho del texto se estima sin medir la fuente; con otra tipografía conviene mirar el resultado.
-- Los íconos son los de `poc/icons.js`; no se descargan otros.
+- Los íconos son los de `web/core/icons.js`; no se descargan otros.
 - Los textos no pueden contener `|` en insignias, leyenda, cifras ni límites.
 - Secuencia y modelo de datos no existen todavía.
 

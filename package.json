@@ -1,0 +1,11 @@
+{
+  "name": "trama-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/trama.test.mjs tests/server.test.mjs tests/arquitectura.test.mjs tests/arquitectura-layout.test.mjs tests/themes.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

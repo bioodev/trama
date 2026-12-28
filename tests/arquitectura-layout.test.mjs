@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { layout, estimate } from '../../poc/arquitectura-layout.js';
-import { validateData } from '../trama.mjs';
+import { layout, estimate } from '../web/core/arquitectura-layout.js';
+import { validateData } from '../web/core/trama.mjs';
 
-const load = () => JSON.parse(fs.readFileSync(new URL('../../poc/data/arquitectura.json', import.meta.url), 'utf8'));
+const load = () => JSON.parse(fs.readFileSync(new URL('../web/data/arquitectura.json', import.meta.url), 'utf8'));
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 const errors = (change) => {
   const data = load();
