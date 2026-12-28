@@ -2,6 +2,7 @@
 // Pako va vendorizado en ../vendor/pako.esm.mjs; no hay red ni servidor.
 import { deflateRaw, inflateRaw } from '../vendor/pako.esm.mjs';
 import { STYLES } from '../core/styles.js';
+import { validateData } from '../core/trama.mjs';
 
 const SHARE_VERSION = 'v1';
 const MAX_ENCODED_LENGTH = 50000;
@@ -14,7 +15,8 @@ const TYPES = new Set([
   'venn',
   'fishbone',
   'timeline',
-  'comparison'
+  'comparison',
+  'architecture'
 ]);
 
 function bytesToBase64Url(bytes) {
@@ -53,6 +55,13 @@ function assertShareData(data) {
   if (data.style !== undefined && !STYLES[data.style]) {
     throw new Error('El enlace contiene un estilo desconocido.');
   }
+  // Los diagramas de arquitectura se dibujan desde el enlace: se validan antes, porque el enlace no es confiable.
+  if (data.type === 'architecture') {
+    const { errors } = validateData(data);
+    if (errors.length) {
+      throw new Error(`El enlace contiene un diagrama de arquitectura no válido: ${errors.join(' ')}`);
+    }
+  }
   return data;
 }
 
@@ -78,6 +87,10 @@ export function decodeSharePayload(encoded) {
   try {
     bytes = inflateRaw(compressed);
   } catch (error) {
+    throw new Error('No se pudo descomprimir el mapa del enlace.');
+  }
+  // Pako puede devolver undefined con datos corruptos en lugar de lanzar error.
+  if (!(bytes instanceof Uint8Array)) {
     throw new Error('No se pudo descomprimir el mapa del enlace.');
   }
   if (bytes.length > MAX_JSON_LENGTH) {

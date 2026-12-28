@@ -828,6 +828,213 @@ dialog::backdrop {
   .depth-modal-quote { font-size: 16px; }
 }
 
+/* Enlace a la FAQ en la cabecera, con el mismo aspecto que los botones. */
+.faq-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.faq-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Diálogo de compartir: enlace, copia y código QR. */
+.share-modal {
+  z-index: var(--z-dialog);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 28px 32px 24px;
+  width: min(480px, calc(100vw - 32px));
+  max-height: 88dvh;
+  overflow: auto;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+
+.share-modal::backdrop {
+  background: rgba(23, 23, 23, 0.52);
+  -webkit-backdrop-filter: blur(8px) saturate(0.9);
+  backdrop-filter: blur(8px) saturate(0.9);
+}
+
+.share-modal form { margin: 0; }
+
+.share-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--grey);
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.share-modal h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.share-modal label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.share-row {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.share-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.share-copy {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.share-qr {
+  display: grid;
+  place-items: center;
+  width: min(280px, 100%);
+  aspect-ratio: 1;
+  margin: 20px auto 0;
+  background: #ffffff;
+  color: var(--grey);
+  font-size: 14px;
+  text-align: center;
+}
+
+.share-qr[hidden] { display: none; }
+
+.share-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.share-note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--grey);
+}
+
+.share-note[hidden] { display: none; }
+
+/* Página de preguntas frecuentes: el documento hace scroll; el visor no. */
+html.faq-page,
+html.faq-page body {
+  height: auto;
+  overflow: visible;
+}
+
+html.faq-page body {
+  display: block;
+  min-height: 100%;
+}
+
+.faq-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.faq-main h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.faq-main h2 {
+  margin: 36px 0 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.faq-main p,
+.faq-main ul {
+  margin: 0 0 12px;
+}
+
+.faq-main ul { padding-left: 22px; }
+
+.faq-main li + li { margin-top: 4px; }
+
+.faq-main code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.faq-example {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.faq-lede {
+  margin: 0 0 8px;
+  color: var(--grey);
+}
+
+@media (max-width: 760px) {
+  .faq-main { padding: 24px 16px 48px; }
+  .faq-main h1 { font-size: 32px; }
+  .share-modal { padding: 24px 20px 20px; }
+  .share-modal h2 { font-size: 24px; }
+}
+
 /* Editor en vivo (.trama). Cerrado no ocupa espacio: el visor queda como antes. */
 .editor-button {
   min-height: 40px;

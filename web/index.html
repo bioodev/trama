@@ -28,6 +28,7 @@
         </select>
       </label>
       <button type="button" id="editor-button" class="editor-button" aria-expanded="false" aria-controls="editor-panel">Editor</button>
+      <a class="faq-link" href="./faq.html">FAQ</a>
     </nav>
     <div class="export-actions">
       <label class="export-picker">
@@ -104,6 +105,20 @@
     <p class="depth-modal-def" id="detail-modal-definition"></p>
     <blockquote class="depth-modal-quote" id="detail-modal-quote" hidden></blockquote>
     <p class="depth-modal-cite" id="detail-modal-citation"></p>
+  </dialog>
+
+  <dialog class="share-modal" id="share-modal" aria-labelledby="share-modal-title" closedby="any">
+    <form method="dialog">
+      <button type="submit" class="share-modal-close" aria-label="Cerrar">×</button>
+    </form>
+    <h2 id="share-modal-title">Compartir mapa</h2>
+    <label for="share-link">Enlace del mapa</label>
+    <div class="share-row">
+      <input type="text" id="share-link" class="share-link" readonly aria-describedby="share-note">
+      <button type="button" id="share-copy" class="share-copy">Copiar</button>
+    </div>
+    <div class="share-qr" id="share-qr" aria-live="polite"></div>
+    <p class="share-note" id="share-note" hidden></p>
   </dialog>
 
   <p id="status" class="sr-only" role="status" aria-live="polite"></p>

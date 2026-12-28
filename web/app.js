@@ -2,6 +2,7 @@ import { THEMES, applyTheme } from './core/themes.js';
 import { STYLES, resolveStyle } from './core/styles.js';
 import { DETAIL_OVERLAYS } from './views/details.js';
 import { encodeSharePayload, decodeSharePayload } from './editor/share.js';
+import { buildQrSvg } from './editor/share-qr.js';
 import { renderSynoptic, renderFlow, renderVenn, renderFishbone, renderMindMap } from './views/types.js';
 import { renderArchitecture } from './views/arquitectura.js';
 
@@ -54,6 +55,11 @@ const exportAspect = document.querySelector('#export-aspect');
 const exportFormat = document.querySelector('#export-format');
 const exportFormatLabel = document.querySelector('#export-format-label');
 const shareButton = document.querySelector('#share-button');
+const shareModal = document.querySelector('#share-modal');
+const shareLink = document.querySelector('#share-link');
+const shareCopy = document.querySelector('#share-copy');
+const shareQr = document.querySelector('#share-qr');
+const shareNote = document.querySelector('#share-note');
 const viewSelect = document.querySelector('#view-select');
 const editorButton = document.querySelector('#editor-button');
 const editorPanel = document.querySelector('#editor-panel');
@@ -1609,14 +1615,55 @@ async function shareCurrentView() {
         copied = false;
       }
     }
-    if (!copied) window.prompt('Copia el enlace del mapa:', url);
+    // Si el portapapeles no está disponible, el campo del diálogo sirve para copiar a mano.
     status.textContent = copied
       ? `Enlace copiado (${url.length} caracteres).`
       : 'Enlace listo para copiar.';
+    await openShareDialog(url);
   } catch (error) {
     status.textContent = `No se pudo compartir: ${error.message}`;
   } finally {
     shareButton.disabled = false;
+  }
+}
+
+// Muestra el enlace, su código QR y un botón para copiarlo. Escape y el botón lo cierran.
+async function openShareDialog(url) {
+  shareLink.value = url;
+  shareNote.hidden = true;
+  shareQr.hidden = false;
+  shareQr.textContent = 'Generando código QR…';
+  shareCopy.textContent = 'Copiar';
+  if (!shareModal.open) shareModal.showModal();
+
+  try {
+    const qr = await buildQrSvg(url);
+    // Si mientras tanto se compartió otro mapa, este código ya no corresponde al diálogo.
+    if (shareLink.value !== url) return;
+    if (qr) {
+      shareQr.replaceChildren(qr);
+    } else {
+      shareQr.hidden = true;
+      shareQr.replaceChildren();
+      shareNote.textContent = 'Este mapa es demasiado grande para un código QR. Copia el enlace directamente.';
+      shareNote.hidden = false;
+    }
+  } catch (error) {
+    shareQr.hidden = true;
+    shareQr.replaceChildren();
+    shareNote.textContent = 'No se pudo cargar el código QR. El enlace sigue disponible para copiar.';
+    shareNote.hidden = false;
+  }
+}
+
+async function copyShareLink() {
+  try {
+    await navigator.clipboard.writeText(shareLink.value);
+    shareCopy.textContent = 'Copiado';
+  } catch (error) {
+    shareLink.select();
+    shareNote.textContent = 'Selecciona el enlace y cópialo con Ctrl+C.';
+    shareNote.hidden = false;
   }
 }
 
@@ -1714,6 +1761,7 @@ detailModal.addEventListener('click', (event) => {
 exportButton.addEventListener('click', exportCurrentView);
 exportFormat.addEventListener('change', updateExportFormatUI);
 shareButton.addEventListener('click', shareCurrentView);
+shareCopy.addEventListener('click', copyShareLink);
 themeButton.addEventListener('click', () => {
   if (themeMenu.hidden) openThemeMenu();
   else closeThemeMenu();

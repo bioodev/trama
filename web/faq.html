@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="faq-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preguntas frecuentes sobre Trama: qué es, qué dibuja, cómo se escribe y dónde se guarda lo que escribes.">
+  <link rel="icon" href="data:,">
+  <title>Preguntas frecuentes · Trama</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./index.html" aria-label="Trama, volver al organizador">Trama</a>
+    <nav class="view-nav" aria-label="Navegación de la página">
+      <a class="faq-link" href="./index.html">Organizador</a>
+    </nav>
+  </header>
+
+  <main class="faq-main">
+    <h1>Preguntas frecuentes</h1>
+    <p class="faq-lede">Respuestas breves sobre qué es Trama, cómo se usa y qué no hace.</p>
+
+    <h2>¿Qué es Trama?</h2>
+    <p>Trama convierte un texto en un organizador gráfico editorial: mapas conceptuales, mapas mentales, cuadros sinópticos, comparativos y más. Escribes el contenido en un archivo <code>.trama</code> o en el editor de la página, y Trama dibuja el organizador para exportarlo a PNG, SVG, WebP o HTML.</p>
+
+    <h2>¿Qué tipos de organizador dibuja?</h2>
+    <p>Dibuja nueve tipos:</p>
+    <ul>
+      <li>Mapa conceptual: conceptos unidos por relaciones con etiqueta.</li>
+      <li>Mapa mental: una idea central con sus ramas.</li>
+      <li>Sinóptico: ideas organizadas en niveles.</li>
+      <li>Comparativo: elementos contrastados según varios criterios.</li>
+      <li>Línea de tiempo: hechos ordenados por fecha.</li>
+      <li>Flujo: pasos conectados en orden.</li>
+      <li>Venn: conjuntos y sus intersecciones.</li>
+      <li>Espina de pescado: causas y efecto de un problema.</li>
+      <li>Arquitectura: componentes de un sistema, agrupados en zonas.</li>
+    </ul>
+
+    <h2>¿Cómo se escribe un organizador?</h2>
+    <p>Un archivo <code>.trama</code> empieza con una cabecera y sigue con los nodos. Este es un mapa conceptual completo y válido:</p>
+    <pre class="faq-example">trama 1
+id: ejemplo-faq
+tipo: mapa-conceptual
+titulo: Mi primer mapa
+fuente: Notas propias
+
+nodo tema Ecosistemas
+  def: Conjunto de seres vivos y su entorno, que interactúan entre sí.
+nodo flora Flora
+  def: Plantas que producen su alimento con la luz del sol.
+nodo fauna Fauna
+  def: Animales que dependen de otros seres vivos para comer.
+
+tema -> flora : incluye
+  relacion: includes
+tema -> fauna : incluye
+  relacion: includes</pre>
+    <p>Cada línea <code>nodo</code> crea un concepto. La línea con <code>-&gt;</code> une dos conceptos, y el texto después de los dos puntos es la etiqueta de la relación. Las líneas con sangría, como <code>def:</code>, dan detalle al concepto anterior. El editor de la página marca los errores en la línea donde ocurren.</p>
+
+    <h2>¿Puedo usar emojis?</h2>
+    <p>Sí. Puedes ponerlos en los conceptos y en los textos, por ejemplo 🎯 o 💡.</p>
+
+    <h2>¿Puedo usar íconos?</h2>
+    <p>Solo en los diagramas de arquitectura, con la línea <code>icono:</code> debajo de una zona o de un nodo. Los demás tipos dibujan texto y emojis.</p>
+
+    <h2>¿Dónde se guarda lo que escribo?</h2>
+    <ul>
+      <li>El texto del editor se guarda como borrador en el almacenamiento local de tu navegador. Trama no envía lo que escribes a ningún servidor.</li>
+      <li>Un enlace compartido lleva el diagrama dentro de la dirección de la página, después del signo <code>#</code>. Quien tenga el enlace puede ver el diagrama completo, así que no compartas datos que no quieras mostrar.</li>
+    </ul>
+
+    <h2>¿Cuáles son los límites?</h2>
+    <ul>
+      <li>No es un editor visual: escribes el texto y Trama lo dibuja. No hay arrastrar y soltar.</li>
+      <li>El tipo arquitectura solo se ha probado en formato 16:9.</li>
+      <li>No dibuja diagramas de secuencia ni de modelo de datos.</li>
+    </ul>
+
+    <h2>¿Cómo se usa con agentes de IA?</h2>
+    <p>Trama incluye un servidor MCP en <code>mcp/server.mjs</code>. Se ejecuta por entrada y salida estándar (stdio), no tiene dependencias de npm y permite que un agente de IA cree, valide y guarde organizadores.</p>
+
+    <h2>¿Quién hizo Trama?</h2>
+    <p>Trama la hizo Enrique Fernández Mora (@bioodev). Se construyó con agentes de IA y se publica con licencia MIT.</p>
+  </main>
+</body>
+</html>
