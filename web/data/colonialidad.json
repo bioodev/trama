@@ -12,7 +12,7 @@
   "nodes": [
     {
       "id": "colonialidad",
-      "label": "Colonialidad del poder",
+      "label": "👑 Colonialidad del poder",
       "level": 0,
       "kind": "root",
       "details": {
@@ -23,7 +23,7 @@
     },
     {
       "id": "patron",
-      "label": "Patrón de poder",
+      "label": "🌍 Patrón de poder",
       "level": 1,
       "kind": "concept",
       "details": {
@@ -34,7 +34,7 @@
     },
     {
       "id": "clasificacion",
-      "label": "Clasificación racial",
+      "label": "🏷️ Clasificación racial",
       "level": 1,
       "kind": "concept",
       "details": {
@@ -45,7 +45,7 @@
     },
     {
       "id": "eurocentrismo",
-      "label": "Eurocentrismo",
+      "label": "🔭 Eurocentrismo",
       "level": 1,
       "kind": "concept",
       "details": {
@@ -56,7 +56,7 @@
     },
     {
       "id": "persistencia",
-      "label": "Persistencia",
+      "label": "⏳ Persistencia",
       "level": 1,
       "kind": "concept",
       "details": {

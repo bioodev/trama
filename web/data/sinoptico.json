@@ -12,7 +12,7 @@
   "nodes": [
     {
       "id": "colonialidad",
-      "label": "Colonialidad del poder",
+      "label": "👑 Colonialidad del poder",
       "level": 0,
       "kind": "root",
       "details": {
@@ -23,7 +23,7 @@
     },
     {
       "id": "patron",
-      "label": "Patrón de poder",
+      "label": "🌍 Patrón de poder",
       "level": 1,
       "kind": "concept",
       "details": {
@@ -34,7 +34,7 @@
     },
     {
       "id": "clasificacion",
-      "label": "Clasificación racial",
+      "label": "🏷️ Clasificación racial",
       "level": 1,
       "kind": "concept",
       "details": {
@@ -45,7 +45,7 @@
     },
     {
       "id": "eurocentrismo",
-      "label": "Eurocentrismo",
+      "label": "🔭 Eurocentrismo",
       "level": 1,
       "kind": "concept",
       "details": {
@@ -56,7 +56,7 @@
     },
     {
       "id": "persistencia",
-      "label": "Persistencia",
+      "label": "⏳ Persistencia",
       "level": 1,
       "kind": "concept",
       "details": {
@@ -67,7 +67,7 @@
     },
     {
       "id": "america",
-      "label": "América, su origen",
+      "label": "🧭 América, su origen",
       "level": 2,
       "kind": "attribute",
       "details": {
@@ -78,7 +78,7 @@
     },
     {
       "id": "capitalismo",
-      "label": "Capitalismo mundial",
+      "label": "💰 Capitalismo mundial",
       "level": 2,
       "kind": "attribute",
       "details": {
@@ -89,7 +89,7 @@
     },
     {
       "id": "raza",
-      "label": "Raza",
+      "label": "🎭 Raza",
       "level": 2,
       "kind": "concept",
       "details": {
@@ -100,7 +100,7 @@
     },
     {
       "id": "trabajo",
-      "label": "División del trabajo",
+      "label": "⚒️ División del trabajo",
       "level": 2,
       "kind": "concept",
       "details": {
@@ -111,7 +111,7 @@
     },
     {
       "id": "estado",
-      "label": "Estado-nación",
+      "label": "🏛️ Estado-nación",
       "level": 2,
       "kind": "concept",
       "details": {
@@ -122,7 +122,7 @@
     },
     {
       "id": "saber",
-      "label": "Saber universal",
+      "label": "📚 Saber universal",
       "level": 2,
       "kind": "attribute",
       "details": {
@@ -133,7 +133,7 @@
     },
     {
       "id": "espejo",
-      "label": "Espejo distorsionado",
+      "label": "🪞 Espejo distorsionado",
       "level": 2,
       "kind": "attribute",
       "details": {
@@ -144,7 +144,7 @@
     },
     {
       "id": "independencia",
-      "label": "Independencia formal",
+      "label": "🕊️ Independencia formal",
       "level": 2,
       "kind": "attribute",
       "details": {
@@ -155,7 +155,7 @@
     },
     {
       "id": "ciudadania",
-      "label": "Ciudadanía desigual",
+      "label": "🗳️ Ciudadanía desigual",
       "level": 2,
       "kind": "concept",
       "details": {

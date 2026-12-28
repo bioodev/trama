@@ -23,29 +23,29 @@ zona salida : RESULTADO
   icono: monitor
   color: 3
 
-nodo persona [clientes] Persona
+nodo persona [clientes] 🧑 Persona
   detalle: escribe un .trama
   icono: account
-nodo agente [clientes] Agente de IA
+nodo agente [clientes] 🤖 Agente de IA
   detalle: cliente MCP
   icono: robot-outline
-nodo lector [clientes] Lector
+nodo lector [clientes] 📖 Lector
   detalle: recibe un enlace
   icono: account
-nodo cli [motor] Exportador
+nodo cli [motor] 📤 Exportador
   detalle: trama-render
   icono: console
-nodo mcp [motor] Servidor MCP
+nodo mcp [motor] 🔌 Servidor MCP
   detalle: stdio
   icono: modelcontextprotocol
-nodo enlace [motor] Enlace compartido
+nodo enlace [motor] 🔗 Enlace compartido
   detalle: viaja en la URL
   icono: api
-nodo modelo [motor] Modelo JSON
+nodo modelo [motor] 🧩 Modelo JSON
   detalle: el mismo para todo
   icono: text-box-outline
   columna: 2
-nodo visor [salida] Visor web
+nodo visor [salida] 🖥️ Visor web
   detalle: SVG · PNG · WebP · HTML
   icono: chart-box-outline
 

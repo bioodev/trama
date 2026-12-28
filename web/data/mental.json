@@ -5,10 +5,10 @@
   "subtitle": "Mapa mental · ideas asociadas",
   "lang": "es",
   "theme": "editorial",
-  "root": "Colonialidad del poder",
+  "root": "👑 Colonialidad del poder",
   "branches": [
     {
-      "label": "Raza",
+      "label": "🎭 Raza",
       "children": [
         "Idea de raza",
         "Clasificación social",
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "label": "Trabajo",
+      "label": "⚒️ Trabajo",
       "children": [
         "División racial",
         "Mercado mundial",
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "label": "Conocimiento",
+      "label": "📚 Conocimiento",
       "children": [
         "Eurocentrismo",
         "Saber universal",
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "label": "Estado",
+      "label": "🏛️ Estado",
       "children": [
         "Estado-nación",
         "Independencia formal",

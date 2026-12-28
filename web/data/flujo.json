@@ -8,37 +8,37 @@
   "nodes": [
     {
       "id": "start",
-      "label": "Conquista de América (1492)",
+      "label": "🚢 Conquista de América (1492)",
       "kind": "start"
     },
     {
       "id": "raza",
-      "label": "Clasificación racial de la población",
+      "label": "🎭 Clasificación racial de la población",
       "kind": "process"
     },
     {
       "id": "trabajo",
-      "label": "División racial del trabajo",
+      "label": "⚒️ División racial del trabajo",
       "kind": "process"
     },
     {
       "id": "capital",
-      "label": "Capitalismo mundial",
+      "label": "💰 Capitalismo mundial",
       "kind": "process"
     },
     {
       "id": "decision",
-      "label": "¿La independencia termina la colonialidad?",
+      "label": "❓ ¿La independencia termina la colonialidad?",
       "kind": "decision"
     },
     {
       "id": "si",
-      "label": "Termina el colonialismo formal",
+      "label": "✅ Termina el colonialismo formal",
       "kind": "end"
     },
     {
       "id": "no",
-      "label": "Persiste la colonialidad del poder",
+      "label": "⛓️ Persiste la colonialidad del poder",
       "kind": "end"
     }
   ],

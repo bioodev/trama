@@ -5,53 +5,53 @@ titulo: Colonialidad del poder
 subtitulo: Aníbal Quijano, 2000
 fuente: Quijano, A. (2000). Colonialidad del poder, eurocentrismo y América Latina. En E. Lander (comp.), La colonialidad del saber (pp. 122-146). CLACSO.
 
-nodo colonialidad Colonialidad del poder
+nodo colonialidad 👑 Colonialidad del poder
   def: Patrón de poder mundial que nace con la conquista de América: clasifica a la población según la idea de raza y articula todas las formas de control del trabajo bajo el capital. No es el colonialismo formal, sino la lógica que le sobrevive.
   cita: Quijano 2000, pp. 122-123
   frase: América se constituyó como el primer espacio/tiempo de un nuevo patrón de poder de vocación mundial.
-nodo patron Patrón de poder
+nodo patron 🌍 Patrón de poder
   def: Celosía de poder de alcance mundial: articula raza, trabajo, Estado y conocimiento en un solo orden. Nace con América y se vuelve el patrón dominante del capitalismo global.
   cita: Quijano 2000, p. 122
-nodo clasificacion Clasificación racial
+nodo clasificacion 🏷️ Clasificación racial
   def: Eje del patrón: convierte la diferencia en jerarquía. La raza no es un dato biológico, sino una clasificación social que distribuye trabajo, autoridad y saber.
   cita: Quijano 2000, pp. 122, 144
   frase: La idea de raza, en su sentido moderno, no tiene historia conocida antes de América.
-nodo eurocentrismo Eurocentrismo
+nodo eurocentrismo 🔭 Eurocentrismo
   def: Forma cognitiva del patrón: presenta la experiencia europea como universal y la mide como norma. Distorsiona lo que refleja y naturaliza el orden colonial.
   cita: Quijano 2000, p. 136
   frase: La perspectiva eurocéntrica de conocimiento opera como un espejo que distorsiona lo que refleja.
-nodo persistencia Persistencia
+nodo persistencia ⏳ Persistencia
   def: La colonialidad sobrevive al fin del colonialismo. Las reglas de clasificación y jerarquía siguen operando en el Estado, el trabajo y el conocimiento.
   cita: Quijano 2000, pp. 122, 144
-nodo america América, su origen
+nodo america 🧭 América, su origen
   def: Origen histórico del patrón. América se constituye como el primer espacio/tiempo del nuevo orden mundial y como la primera identidad de la modernidad.
   cita: Quijano 2000, p. 122
   frase: América se constituyó como el primer espacio/tiempo de un nuevo patrón de poder de vocación mundial.
-nodo capitalismo Capitalismo mundial
+nodo capitalismo 💰 Capitalismo mundial
   def: El patrón articula todas las formas de control del trabajo bajo el capital: esclavitud, servidumbre y trabajo asalariado conviven y se subordinan al mercado mundial.
   cita: Quijano 2000, pp. 122-123
-nodo raza [concepto] Raza
+nodo raza [concepto] 🎭 Raza
   def: Categoría inventada en la conquista para justificar la dominación. No describe una biología: la fabrica y la presenta como natural.
   cita: Quijano 2000, p. 122
   frase: La idea de raza, en su sentido moderno, no tiene historia conocida antes de América.
-nodo trabajo [concepto] División del trabajo
+nodo trabajo [concepto] ⚒️ División del trabajo
   def: La clasificación racial ordena la división del trabajo: a cada categoría le corresponde una forma de labor y un lugar en la jerarquía.
   cita: Quijano 2000, pp. 122-123
-nodo estado [concepto] Estado-nación
+nodo estado [concepto] 🏛️ Estado-nación
   def: El Estado-nación moderno se organiza sobre la clasificación racial. La ciudadanía convive con la exclusión de la mayoría indígena y negra.
   cita: Quijano 2000, pp. 142-145
   frase: La colonialidad del poder establecida sobre la idea de raza debe ser admitida como un factor básico en la cuestión nacional y del Estado-nación.
-nodo saber Saber universal
+nodo saber 📚 Saber universal
   def: El eurocentrismo presenta la experiencia europea como universal: el saber del conquistador se vuelve ciencia y el de los conquistados, costumbre local.
   cita: Quijano 2000, p. 136
-nodo espejo Espejo distorsionado
+nodo espejo 🪞 Espejo distorsionado
   def: Metáfora de Quijano: la perspectiva eurocéntrica refleja la realidad latinoamericana deformada, y por eso no permite identificar sus problemas.
   cita: Quijano 2000, p. 136
   frase: La perspectiva eurocéntrica de conocimiento opera como un espejo que distorsiona lo que refleja.
-nodo independencia Independencia formal
+nodo independencia 🕊️ Independencia formal
   def: El fin de la dominación política formal no termina con la colonialidad: la lógica de clasificación y jerarquía permanece.
   cita: Quijano 2000, pp. 122, 144
-nodo ciudadania [concepto] Ciudadanía desigual
+nodo ciudadania [concepto] 🗳️ Ciudadanía desigual
   def: La igualdad formal de la ciudadanía convivió con la exclusión de la mayoría indígena y negra. El Estado heredó la categoría y la llamó ciudadanía.
   cita: Quijano 2000, pp. 142-145
 

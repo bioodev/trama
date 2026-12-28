@@ -8,36 +8,36 @@
   "sets": [
     {
       "id": "a",
-      "label": "Colonialidad del poder",
+      "label": "👑 Colonialidad del poder",
       "note": "Quijano"
     },
     {
       "id": "b",
-      "label": "Colonialidad del género",
+      "label": "⚖️ Colonialidad del género",
       "note": "Lugones"
     },
     {
       "id": "c",
-      "label": "Diferencia colonial",
+      "label": "🌐 Diferencia colonial",
       "note": "Mignolo"
     }
   ],
   "intersections": [
     {
       "region": "ab",
-      "label": "Patrón de poder y género"
+      "label": "🔗 Patrón de poder y género"
     },
     {
       "region": "ac",
-      "label": "Clasificación y diferencia"
+      "label": "🏷️ Clasificación y diferencia"
     },
     {
       "region": "bc",
-      "label": "Género y frontera"
+      "label": "🚧 Género y frontera"
     },
     {
       "region": "abc",
-      "label": "Crítica a la modernidad"
+      "label": "💡 Crítica a la modernidad"
     }
   ],
   "source": {

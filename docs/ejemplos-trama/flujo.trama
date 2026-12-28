@@ -5,13 +5,13 @@ titulo: Del colonialismo a la colonialidad
 subtitulo: Un proceso que no termina con la independencia
 fuente: Elaborado a partir de Quijano, A. (2000). Colonialidad del poder, eurocentrismo y América Latina. CLACSO.
 
-nodo start [inicio] Conquista de América (1492)
-nodo raza [proceso] Clasificación racial de la población
-nodo trabajo [proceso] División racial del trabajo
-nodo capital [proceso] Capitalismo mundial
-nodo decision [decision] ¿La independencia termina la colonialidad?
-nodo si [fin] Termina el colonialismo formal
-nodo no [fin] Persiste la colonialidad del poder
+nodo start [inicio] 🚢 Conquista de América (1492)
+nodo raza [proceso] 🎭 Clasificación racial de la población
+nodo trabajo [proceso] ⚒️ División racial del trabajo
+nodo capital [proceso] 💰 Capitalismo mundial
+nodo decision [decision] ❓ ¿La independencia termina la colonialidad?
+nodo si [fin] ✅ Termina el colonialismo formal
+nodo no [fin] ⛓️ Persiste la colonialidad del poder
 
 start -> raza
 raza -> trabajo

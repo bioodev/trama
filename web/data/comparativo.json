@@ -12,7 +12,7 @@
   ],
   "rows": [
     {
-      "criterion": "Aporte",
+      "criterion": "🎯 Aporte",
       "cells": [
         "Raza, trabajo y saber en un solo patrón",
         "Género y heterosexualidad coloniales",
@@ -20,7 +20,7 @@
       ]
     },
     {
-      "criterion": "Concepto clave",
+      "criterion": "🔑 Concepto clave",
       "cells": [
         "Colonialidad del poder",
         "Colonialidad del género",
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "criterion": "Escala",
+      "criterion": "📏 Escala",
       "cells": [
         "Sistema-mundo",
         "Cuerpo y vida cotidiana",
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "criterion": "Pregunta",
+      "criterion": "❓ Pregunta",
       "cells": [
         "¿Cómo sobrevive el patrón?",
         "¿Cómo se impone el género?",

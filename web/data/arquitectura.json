@@ -28,49 +28,49 @@
     {
       "id": "persona",
       "zone": "clientes",
-      "label": "Persona",
+      "label": "🧑 Persona",
       "detail": "escribe un .trama",
       "icon": "account"
     },
     {
       "id": "agente",
       "zone": "clientes",
-      "label": "Agente de IA",
+      "label": "🤖 Agente de IA",
       "detail": "cliente MCP",
       "icon": "robot-outline"
     },
     {
       "id": "lector",
       "zone": "clientes",
-      "label": "Lector",
+      "label": "📖 Lector",
       "detail": "recibe un enlace",
       "icon": "account"
     },
     {
       "id": "cli",
       "zone": "motor",
-      "label": "Exportador",
+      "label": "📤 Exportador",
       "detail": "trama-render",
       "icon": "console"
     },
     {
       "id": "mcp",
       "zone": "motor",
-      "label": "Servidor MCP",
+      "label": "🔌 Servidor MCP",
       "detail": "stdio",
       "icon": "modelcontextprotocol"
     },
     {
       "id": "enlace",
       "zone": "motor",
-      "label": "Enlace compartido",
+      "label": "🔗 Enlace compartido",
       "detail": "viaja en la URL",
       "icon": "api"
     },
     {
       "id": "modelo",
       "zone": "motor",
-      "label": "Modelo JSON",
+      "label": "🧩 Modelo JSON",
       "detail": "el mismo para todo",
       "icon": "text-box-outline",
       "column": 2
@@ -78,7 +78,7 @@
     {
       "id": "visor",
       "zone": "salida",
-      "label": "Visor web",
+      "label": "🖥️ Visor web",
       "detail": "SVG · PNG · WebP · HTML",
       "icon": "chart-box-outline"
     }

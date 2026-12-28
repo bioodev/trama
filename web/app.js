@@ -253,6 +253,7 @@ function renderContext() {
     detailAttrs,
     activeStyle,
     COLORS,
+    routes: THEMES[themeName]?.routes,
     WIDTH,
     HEIGHT,
     MARGIN,

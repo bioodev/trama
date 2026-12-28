@@ -383,7 +383,12 @@ export function renderVenn(data, ctx) {
           { cx: 1250, cy: 560, r: radius }
         ]);
 
-  const fills = ['0.08', '0.11', '0.14'];
+  // Un color por conjunto, tomado del tema activo (routes); el relleno es translúcido
+  // para que las intersecciones se distingan.
+  const palette = Array.isArray(ctx.routes) && ctx.routes.length >= 2
+    ? ctx.routes
+    : [COLORS.accent, COLORS.grey, COLORS.ink];
+  const fills = ['0.2', '0.2', '0.2'];
   const setLabelPositions = square
     ? (three ? [[300, 300], [780, 300], [540, 800]] : [[300, 320], [780, 320]])
     : (three ? [[670, 265], [1250, 265], [960, 882]] : [[670, 300], [1250, 300]]);
@@ -395,10 +400,11 @@ export function renderVenn(data, ctx) {
       set.details,
       data
     ));
+    const color = palette[index % palette.length];
     group.append(svgElement('circle', {
       cx: circle.cx, cy: circle.cy, r: circle.r,
-      fill: COLORS.accent, 'fill-opacity': fills[index],
-      stroke: COLORS.ink, 'stroke-width': sw(2)
+      fill: color, 'fill-opacity': fills[index],
+      stroke: color, 'stroke-width': sw(2)
     }));
     const [x, y] = setLabelPositions[index];
     const size = fs(30);
@@ -414,11 +420,13 @@ export function renderVenn(data, ctx) {
     group.append(svgElement('rect', {
       x: x - cardWidth / 2, y: y - size - sp(8),
       width: cardWidth, height: cardHeight, rx: sp(4),
-      fill: COLORS.paper, stroke: COLORS.accent, 'stroke-width': sw(1.4)
+      fill: COLORS.paper, stroke: color, 'stroke-width': sw(1.4)
     }));
+    // El rótulo va sobre la tarjeta clara: si el color del conjunto no contrasta, usa COLORS.ink.
+    const labelFill = contrastRatio(color, COLORS.paper) >= 3 ? color : COLORS.ink;
     addLines(group, lines, {
       x, y,
-      'font-size': size, 'font-weight': 700, 'text-anchor': 'middle', fill: COLORS.ink
+      'font-size': size, 'font-weight': 700, 'text-anchor': 'middle', fill: labelFill
     }, lineHeight);
     if (set.note) {
       const noteY = y + lines.length * lineHeight + sp(4);
@@ -697,6 +705,20 @@ export function renderFishbone(data, ctx) {
   return svg;
 }
 
+
+// Razón de contraste WCAG entre dos colores #rgb o #rrggbb (1 a 21).
+function contrastRatio(first, second) {
+  const luminance = (hex) => {
+    let value = String(hex).replace('#', '');
+    if (value.length === 3) value = value.split('').map((c) => c + c).join('');
+    const channels = [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16) / 255);
+    const [r, g, b] = channels.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const a = luminance(first);
+  const b = luminance(second);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
 
 function mixHex(first, second, amount) {
   const parse = (hex) => {
