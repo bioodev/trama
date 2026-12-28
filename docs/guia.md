@@ -1,7 +1,6 @@
-# Guía para agentes: autoría y render en Trama
+# Guía de autoría y render
 
-Fecha: 2026-12-17. Esta guía asume el contrato de `docs/23-definicion-critica.md`: el agente es
-autor y asistente; Enrique es supervisor y decide publicación.
+Cómo escribir, validar y exportar un diagrama, a mano o con un agente de IA.
 
 ## Ciclo de trabajo
 
@@ -10,14 +9,13 @@ autor y asistente; Enrique es supervisor y decide publicación.
 3. **Guardar** con `trama_save` en `poc/data/<slug>.json`.
 4. **Renderizar** un borrador local con `scripts/trama-render.mjs --slug <slug> ...`.
 5. **Revisar** el archivo y el manifiesto: `ok`, errores, dimensiones, cantidad de ítems.
-6. **Devolver** el borrador a Enrique con las rutas; no publicar sin su OK.
+6. **Entregar** el borrador con sus rutas, para que una persona lo revise antes de publicarlo.
 
 ## MCP
 
 Servidor `trama` (stdio, 8 tools, sin dependencias):
 
 ```bash
-hermes mcp test trama
 cd mcp && npm test
 ```
 
@@ -49,13 +47,14 @@ node scripts/trama-render.mjs --slug colonialidad --view mapa --format png --asp
 
 Opciones:
 
+- `--trama`: archivo `.trama` de origen; `--json`, un JSON ya armado.
 - `--slug`: mapa en `poc/data/<slug>.json`; si se omite, se infiere de la vista.
-- `--view`: `mapa`, `mental`, `tiempo`, `comparar`, `tresd`, `sinoptico`, `flujo`, `venn`, `espina`. Si
-  se omite, se infiere de `data.type`.
+- `--view`: `mapa`, `mental`, `tiempo`, `comparar`, `tresd`, `sinoptico`, `flujo`, `venn`, `espina`,
+  `arquitectura`. Si se omite, se infiere de `data.type`.
 - `--format`: `png`, `svg`, `webp`, `html`; en `tresd` no se permite `svg`.
 - `--aspect`: `16:9`, `4:3`, `3:2`, `1:1`, `9:16`.
 - `--theme`: `papel`, `archivo`, `pizarra`, `dracula`, `noche`, `carbon`, `vino`, `plano`,
-  `terracota`, `bosque`.
+  `terracota`, `bosque`, `dracula-claro`, `p1`, `p2`, `p3`, `p4`.
 - `--style`: `compacta`, `normal`, `amplia`.
 - `--out`: directorio de salida; por defecto `./renders`.
 - `--chromium`: ruta al binario si el sistema no lo encuentra.
@@ -64,7 +63,7 @@ Opciones:
 Ejemplos:
 
 ```bash
-# Mapa mental con definiciones, HTML para wiki
+# Mapa mental con definiciones, HTML
 node scripts/trama-render.mjs --slug mental --format html --theme papel --out /tmp/renders
 
 # Mapa 3D con captura PNG embebida en HTML
@@ -86,33 +85,21 @@ estilo, navegador, `checks.items`, errores de consola, excepciones de página, r
 nombre generado por la app. Un `ok: false` significa que el archivo se generó pero hubo errores que
 hay que revisar; no es un render aprobado.
 
-## Lightpanda
-
-Lightpanda puede servir para lectura/extracción rápida de DOM o texto. Tiene una herramienta
-`screenshot`, pero no es un render gráfico fiel (no reproduce imágenes, fuentes ni colores CSS; su
-salida es de texto/layout). No sirve como capa de render de Trama: para verificar SVG, canvas,
-WebGL, proporciones o exportar PNG/WebP se usa Chromium.
-
 ## Definiciones y citas
 
 - Incluir definición y cita cuando la fuente las sostiene; si no, dejar la referencia general y
   no inventar.
-- En `.trama` v1, `def:`, `cita:` y `frase:` se admiten en los contextos que documenta
-  `docs/12-analisis-formato-trama.md`. Para ítems de tipos que no admiten esos campos, guardar
+- En `.trama` v1, `def:`, `cita:` y `frase:` se admiten solo en algunos tipos. Para los demás, guardar
   `details` en el JSON con `trama_save { slug, data }`.
 - `poc/details.js` solo aporta overlays para los datos demo; no es fuente para mapas nuevos.
 - Revisar en el modal que el ítem muestre definición y cita; si no aparece, corregir el dato antes
   de entregar una pieza educativa.
 
-## Reglas duras
+## Buenas prácticas
 
-- No publicar, compartir ni sobrescribir producción sin aprobación de Enrique.
 - No inventar citas, páginas, definiciones ni fuentes.
-- No instalar navegadores, dependencias ni servicios para renderizar.
-- No usar Lightpanda para QA visual.
-- No tocar los JSON canónicos de demo para agregar definiciones: usar `details.js` solo para demos o
-  extender la gramática en una ronda explícita.
-- Registrar en el manifiesto lo que se verificó y lo que no.
+- No editar los JSON de demostración para mapas propios: crear uno nuevo.
+- Anotar qué se verificó y qué no.
 
 ## Arquitectura (`tipo: arquitectura`)
 
