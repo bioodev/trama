@@ -1,0 +1,3 @@
+# Netlify publica solo el visor; mcp/ y scripts/ son de uso local.
+[build]
+  publish = "poc"

@@ -3,6 +3,8 @@
 Organizadores gráficos y diagramas a partir de un archivo de texto. Nació para divulgar teoría social
 y hoy también dibuja la arquitectura de un proyecto.
 
+**Demo:** https://trama-diagramas.netlify.app
+
 ![Diagrama de arquitectura generado con Trama](docs/img/arquitectura.png)
 
 ## Qué dibuja
