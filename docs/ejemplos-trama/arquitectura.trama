@@ -1,74 +1,73 @@
 trama 1
-id: lexico-arquitectura
+id: trama-arquitectura
 tipo: arquitectura
-titulo: lexico
-subtitulo: Un binario, tres formas de consultar sinónimos en español
-fuente: README de lexico v0.1.0
-icono: book-alphabet
+titulo: Trama
+subtitulo: Tres formas de entrada y un mismo modelo para dibujar
+fuente: README de Trama
+icono: map-legend
 autor: bioodev
 fecha: dic 2026
 
-insignia: v0.1.0 | tag-outline
-insignia: hecho en Go | go
-insignia: Linux · macOS · Windows | monitor
+insignia: JavaScript | application-brackets-outline
+insignia: sin dependencias npm | package-variant-closed
+insignia: licencia MIT | license
 
-zona clientes : QUIÉN PREGUNTA
+zona clientes : QUIÉN LO USA
   icono: account-group
   color: 1
-zona binario : BINARIO lexico · un solo ejecutable
+zona motor : TRAMA · tres formas de entrada
   icono: package-variant-closed
   color: 2
   borde: punteado
-zona datos : DATOS
-  icono: database
+zona salida : RESULTADO
+  icono: monitor
   color: 3
 
 nodo persona [clientes] Persona
-  detalle: terminal
+  detalle: escribe un .trama
   icono: account
-nodo agente [clientes] Agente
+nodo agente [clientes] Agente de IA
   detalle: cliente MCP
   icono: robot-outline
-nodo programa [clientes] Programa
-  detalle: cliente HTTP
-  icono: application-brackets-outline
-nodo cli [binario] CLI
-  detalle: lookup · expand · suggest
+nodo lector [clientes] Lector
+  detalle: recibe un enlace
+  icono: account
+nodo cli [motor] Exportador
+  detalle: trama-render
   icono: console
-nodo mcp [binario] Servidor MCP
-  detalle: stdio · POST /mcp
+nodo mcp [motor] Servidor MCP
+  detalle: stdio
   icono: modelcontextprotocol
-nodo http [binario] API HTTP
-  detalle: GET /v1/* · loopback
+nodo enlace [motor] Enlace compartido
+  detalle: viaja en la URL
   icono: api
-nodo servicio [binario] internal/service
-  detalle: normaliza · resuelve · ordena
-  icono: go
+nodo modelo [motor] Modelo JSON
+  detalle: el mismo para todo
+  icono: text-box-outline
   columna: 2
-nodo sqlite [datos] SQLite
-  detalle: solo lectura · 4,3 MB
-  icono: sqlite
+nodo visor [salida] Visor web
+  detalle: SVG · PNG · WebP · HTML
+  icono: chart-box-outline
 
 persona -> cli : 1
   ruta: 1
 agente -> mcp : 2
   ruta: 2
-programa -> http : 3
+lector -> enlace : 3
   ruta: 3
-cli -> servicio
+cli -> modelo
   ruta: 1
-mcp -> servicio
+mcp -> modelo
   ruta: 2
-http -> servicio
+enlace -> modelo
   ruta: 3
-servicio -> sqlite
+modelo -> visor
 
-leyenda: 1 | consulta por CLI
-leyenda: 2 | consulta por MCP
-leyenda: 3 | consulta por HTTP
-cifra: 8.056 | grupos | book-open-variant
-cifra: 21.893 | términos | text-box-outline
-cifra: 5 | tools MCP | tools
-limite: Solo sinónimos en esta versión | book-open-variant
-limite: API HTTP sin autenticación: solo loopback | lock-open-outline
-limite: Licencia del corpus por aclarar | license
+leyenda: 1 | desde un archivo
+leyenda: 2 | desde un agente
+leyenda: 3 | desde un enlace
+cifra: 9 | tipos de diagrama | chart-box-outline
+cifra: 8 | tools MCP | tools
+limite: No es un editor visual | book-open-variant
+limite: Arquitectura: solo probada en 16:9 | monitor
+limite: Sin secuencia ni modelo de datos | database

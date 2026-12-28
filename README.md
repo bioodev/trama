@@ -12,7 +12,7 @@ espina de pescado y arquitectura. Exporta PNG, SVG, WebP y HTML.
 
 ## Usarlo
 
-Necesitas Node 20 o superior y, para exportar imágenes, Chrome o Chromium. No tiene dependencias de npm.
+Necesitas Node 22 o superior y, para exportar imágenes, Chrome o Chromium. No tiene dependencias de npm.
 
 ```bash
 # En el navegador

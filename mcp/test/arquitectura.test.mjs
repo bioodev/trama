@@ -32,7 +32,7 @@ test('flecha a un nodo inexistente nombra el id', () => {
 });
 
 test('flecha hacia atrás o en la misma columna', () => {
-  assert.match(errorsWith((d) => { d.edges.push({ id: 'e8', from: 'sqlite', to: 'cli', route: 1 }); }), /hacia atrás/);
+  assert.match(errorsWith((d) => { d.edges.push({ id: 'e8', from: 'visor', to: 'cli', route: 1 }); }), /hacia atrás/);
   assert.match(errorsWith((d) => { d.edges.push({ id: 'e8', from: 'cli', to: 'mcp', route: 1 }); }), /hacia atrás/);
 });
 

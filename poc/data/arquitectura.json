@@ -1,27 +1,27 @@
 {
-  "id": "lexico-arquitectura",
+  "id": "trama-arquitectura",
   "type": "architecture",
-  "title": "lexico",
+  "title": "Trama",
   "lang": "es",
   "zones": [
     {
       "id": "clientes",
-      "label": "QUIÉN PREGUNTA",
+      "label": "QUIÉN LO USA",
       "color": 1,
       "icon": "account-group"
     },
     {
-      "id": "binario",
-      "label": "BINARIO lexico · un solo ejecutable",
+      "id": "motor",
+      "label": "TRAMA · tres formas de entrada",
       "color": 2,
       "icon": "package-variant-closed",
       "border": "punteado"
     },
     {
-      "id": "datos",
-      "label": "DATOS",
+      "id": "salida",
+      "label": "RESULTADO",
       "color": 3,
-      "icon": "database"
+      "icon": "monitor"
     }
   ],
   "nodes": [
@@ -29,58 +29,58 @@
       "id": "persona",
       "zone": "clientes",
       "label": "Persona",
-      "detail": "terminal",
+      "detail": "escribe un .trama",
       "icon": "account"
     },
     {
       "id": "agente",
       "zone": "clientes",
-      "label": "Agente",
+      "label": "Agente de IA",
       "detail": "cliente MCP",
       "icon": "robot-outline"
     },
     {
-      "id": "programa",
+      "id": "lector",
       "zone": "clientes",
-      "label": "Programa",
-      "detail": "cliente HTTP",
-      "icon": "application-brackets-outline"
+      "label": "Lector",
+      "detail": "recibe un enlace",
+      "icon": "account"
     },
     {
       "id": "cli",
-      "zone": "binario",
-      "label": "CLI",
-      "detail": "lookup · expand · suggest",
+      "zone": "motor",
+      "label": "Exportador",
+      "detail": "trama-render",
       "icon": "console"
     },
     {
       "id": "mcp",
-      "zone": "binario",
+      "zone": "motor",
       "label": "Servidor MCP",
-      "detail": "stdio · POST /mcp",
+      "detail": "stdio",
       "icon": "modelcontextprotocol"
     },
     {
-      "id": "http",
-      "zone": "binario",
-      "label": "API HTTP",
-      "detail": "GET /v1/* · loopback",
+      "id": "enlace",
+      "zone": "motor",
+      "label": "Enlace compartido",
+      "detail": "viaja en la URL",
       "icon": "api"
     },
     {
-      "id": "servicio",
-      "zone": "binario",
-      "label": "internal/service",
-      "detail": "normaliza · resuelve · ordena",
-      "icon": "go",
+      "id": "modelo",
+      "zone": "motor",
+      "label": "Modelo JSON",
+      "detail": "el mismo para todo",
+      "icon": "text-box-outline",
       "column": 2
     },
     {
-      "id": "sqlite",
-      "zone": "datos",
-      "label": "SQLite",
-      "detail": "solo lectura · 4,3 MB",
-      "icon": "sqlite"
+      "id": "visor",
+      "zone": "salida",
+      "label": "Visor web",
+      "detail": "SVG · PNG · WebP · HTML",
+      "icon": "chart-box-outline"
     }
   ],
   "edges": [
@@ -100,99 +100,94 @@
     },
     {
       "id": "e3",
-      "from": "programa",
-      "to": "http",
+      "from": "lector",
+      "to": "enlace",
       "step": "3",
       "route": 3
     },
     {
       "id": "e4",
       "from": "cli",
-      "to": "servicio",
+      "to": "modelo",
       "route": 1
     },
     {
       "id": "e5",
       "from": "mcp",
-      "to": "servicio",
+      "to": "modelo",
       "route": 2
     },
     {
       "id": "e6",
-      "from": "http",
-      "to": "servicio",
+      "from": "enlace",
+      "to": "modelo",
       "route": 3
     },
     {
       "id": "e7",
-      "from": "servicio",
-      "to": "sqlite"
+      "from": "modelo",
+      "to": "visor"
     }
   ],
-  "subtitle": "Un binario, tres formas de consultar sinónimos en español",
+  "subtitle": "Tres formas de entrada y un mismo modelo para dibujar",
   "source": {
-    "citation": "README de lexico v0.1.0"
+    "citation": "README de Trama"
   },
-  "icon": "book-alphabet",
+  "icon": "map-legend",
   "author": "bioodev",
   "date": "dic 2026",
   "badges": [
     {
-      "label": "v0.1.0",
-      "icon": "tag-outline"
+      "label": "JavaScript",
+      "icon": "application-brackets-outline"
     },
     {
-      "label": "hecho en Go",
-      "icon": "go"
+      "label": "sin dependencias npm",
+      "icon": "package-variant-closed"
     },
     {
-      "label": "Linux · macOS · Windows",
-      "icon": "monitor"
+      "label": "licencia MIT",
+      "icon": "license"
     }
   ],
   "legend": [
     {
       "route": 1,
-      "label": "consulta por CLI"
+      "label": "desde un archivo"
     },
     {
       "route": 2,
-      "label": "consulta por MCP"
+      "label": "desde un agente"
     },
     {
       "route": 3,
-      "label": "consulta por HTTP"
+      "label": "desde un enlace"
     }
   ],
   "figures": [
     {
-      "value": "8.056",
-      "label": "grupos",
-      "icon": "book-open-variant"
+      "value": "9",
+      "label": "tipos de diagrama",
+      "icon": "chart-box-outline"
     },
     {
-      "value": "21.893",
-      "label": "términos",
-      "icon": "text-box-outline"
-    },
-    {
-      "value": "5",
+      "value": "8",
       "label": "tools MCP",
       "icon": "tools"
     }
   ],
   "limits": [
     {
-      "label": "Solo sinónimos en esta versión",
+      "label": "No es un editor visual",
       "icon": "book-open-variant"
     },
     {
-      "label": "API HTTP sin autenticación: solo loopback",
-      "icon": "lock-open-outline"
+      "label": "Arquitectura: solo probada en 16:9",
+      "icon": "monitor"
     },
     {
-      "label": "Licencia del corpus por aclarar",
-      "icon": "license"
+      "label": "Sin secuencia ni modelo de datos",
+      "icon": "database"
     }
   ]
 }

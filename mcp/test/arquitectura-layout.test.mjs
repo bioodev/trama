@@ -37,7 +37,7 @@ test('flechas solo horizontales y verticales, con llegadas separadas', () => {
 
 test('un texto largo no sale de su caja', () => {
   const data = load();
-  data.nodes[0].label = 'Persona que consulta sinónimos desde una terminal muy antigua y con poco ancho';
+  data.nodes[0].label = 'Persona que abre diagramas desde una terminal muy antigua y con poco ancho';
   data.nodes[1].detail = 'x'.repeat(120);
   for (const node of layout(data).nodes) {
     for (const line of node.title.lines) assert.ok(estimate(line, node.title.size) <= node.w - 90, line);
@@ -61,7 +61,7 @@ test('seis cajas en una columna es error', () => {
 });
 
 test('una flecha que atraviesa otra caja es error', () => {
-  assert.match(errors((d) => { d.edges.push({ id: 'e8', from: 'persona', to: 'servicio', route: 1 }); }), /atraviesa/);
+  assert.match(errors((d) => { d.edges.push({ id: 'e8', from: 'persona', to: 'modelo', route: 1 }); }), /atraviesa/);
 });
 
 test('el pie admite como máximo 4 límites', () => {
