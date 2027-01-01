@@ -113,3 +113,38 @@ test('cada etiqueta queda a la vista', () => {
     for (const other of labels) if (other !== label) assert.ok(!overlap(label, other), `${label.text}/${other.text}`);
   }
 });
+
+const inside = (out, area) => {
+  const points = [
+    ...out.nodes.flatMap((n) => [[n.x, n.y], [n.x + n.w, n.y + n.h]]),
+    ...out.edges.flatMap((e) => e.points),
+    ...out.edges.filter((e) => e.label).flatMap(({ label: l }) => [[l.x, l.y], [l.x + l.w, l.y + l.h]])
+  ];
+  for (const [x, y] of points) {
+    const px = out.offsetX + x * out.scale;
+    const py = out.offsetY + y * out.scale;
+    assert.ok(px >= -0.5 && px <= area.width + 0.5 && py >= -0.5 && py <= area.height + 0.5, `${px},${py}`);
+  }
+};
+
+test('todo queda dentro del área, sin agrandar', () => {
+  for (const area of [AREA, { width: 888, height: 630 }]) {
+    for (const data of [ejemplo(), pedido(), cadena(14)]) {
+      const out = layoutFlow(data, area);
+      assert.ok(out.scale <= 1);
+      inside(out, area);
+    }
+  }
+});
+
+test('avisa solo cuando la letra queda pequeña', () => {
+  assert.deepEqual(layoutFlow(cadena(5), AREA).warnings, []);
+  assert.match(layoutFlow(cadena(14), AREA).warnings.join(' '), /muy largo/);
+});
+
+test('dibuja igual flujos raros', () => {
+  const data = flow(['a:start', 'b:process', 'suelto:process', 'z:end'], ['a>b', 'b>b', 'b>z', 'b>nada']);
+  const out = layoutFlow(data, AREA);
+  assert.equal(out.nodes.length, 4);
+  assert.equal(out.edges.length, 3);
+});

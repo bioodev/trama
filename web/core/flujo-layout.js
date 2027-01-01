@@ -342,6 +342,22 @@ function placeLabels(edges, paths, nodes, measure, style) {
   return { labels, blocked };
 }
 
+/** Lleva el dibujo al origen y lo reduce (nunca lo agranda) para que quepa en el área. */
+function fitArea(nodes, edges, { width = 1728, height = 710 }) {
+  const labels = edges.map((e) => e.label).filter(Boolean);
+  const boxes = [...nodes, ...labels];
+  const points = edges.flatMap((e) => e.points);
+  const minX = Math.min(...boxes.map((b) => b.x), ...points.map((p) => p[0]));
+  const minY = Math.min(...boxes.map((b) => b.y), ...points.map((p) => p[1]));
+  const maxX = Math.max(...boxes.map((b) => b.x + b.w), ...points.map((p) => p[0]));
+  const maxY = Math.max(...boxes.map((b) => b.y + b.h), ...points.map((p) => p[1]));
+  for (const box of boxes) { box.x -= minX; box.y -= minY; }
+  for (const point of points) { point[0] -= minX; point[1] -= minY; }
+  const natural = { width: maxX - minX, height: maxY - minY };
+  const scale = Math.min(1, width / natural.width, height / natural.height);
+  return { natural, scale, offsetX: (width - natural.width * scale) / 2, offsetY: 0 };
+}
+
 export function layoutFlow(data, options = {}) {
   const { measure = estimate } = options;
   const style = { font: 1, space: 1, ...options.style };
@@ -361,9 +377,11 @@ export function layoutFlow(data, options = {}) {
   const { labels, blocked } = placeLabels(edges, paths, boxes, measure, style);
   const warnings = [];
   if (blocked) warnings.push('Hay etiquetas que se superponen; acorta sus textos.');
-  return {
-    nodes: boxes,
-    edges: edges.map((e, i) => ({ id: e.id, from: e.from, to: e.to, back: back.has(e), points: paths[i], label: labels[i] })),
-    warnings
-  };
+  const drawn = edges.map((e, i) => ({ id: e.id, from: e.from, to: e.to, back: back.has(e), points: paths[i], label: labels[i] }));
+  if (!boxes.length) return { natural: { width: 0, height: 0 }, scale: 1, offsetX: 0, offsetY: 0, nodes: [], edges: [], warnings };
+  const fit = fitArea(boxes, drawn, options);
+  if (Math.min(...boxes.map((b) => b.size)) * fit.scale < 16) {
+    warnings.push('Flujo muy largo: la letra queda pequeña; considera dividirlo.');
+  }
+  return { ...fit, nodes: boxes, edges: drawn, warnings };
 }
