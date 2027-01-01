@@ -202,6 +202,22 @@ export function createEditor({ panel, onDiagram, onClose = () => {}, onStatus = 
     runUpdate();
   }
 
+  // Avisos del texto; null mientras hay errores y el diagrama es el último válido.
+  let parserWarnings = null;
+
+  function statusFor(count) {
+    return count
+      ? `Diagrama actualizado con ${count} ${count === 1 ? 'aviso' : 'avisos'}.`
+      : 'Diagrama actualizado.';
+  }
+
+  function setRenderWarnings(list) {
+    if (!open || !parserWarnings) return;
+    const all = [...parserWarnings, ...list];
+    renderMessages([], all);
+    statusLine.textContent = statusFor(all.length);
+  }
+
   function renderMessages(errors, warnings) {
     messages.replaceChildren();
     for (const error of errors) {
@@ -251,13 +267,13 @@ export function createEditor({ panel, onDiagram, onClose = () => {}, onStatus = 
       renderMessages([], warnings);
       currentType = result.data.type;
       iconField.hidden = currentType !== 'architecture';
-      statusLine.textContent = warnings.length
-        ? `Diagrama actualizado con ${warnings.length} ${warnings.length === 1 ? 'aviso' : 'avisos'}.`
-        : 'Diagrama actualizado.';
+      parserWarnings = warnings;
+      statusLine.textContent = statusFor(warnings.length);
       onDiagram(result.data, TYPE_VIEW[result.data.type] || 'mapa');
       return;
     }
 
+    parserWarnings = null;
     // Con errores: se marcan las líneas y se conserva el último diagrama válido.
     setDiagnostics(toDiagnostics(text, errors));
     renderMessages(errors, warnings);
@@ -342,6 +358,7 @@ export function createEditor({ panel, onDiagram, onClose = () => {}, onStatus = 
       timer = null;
       panel.hidden = true;
     },
+    setRenderWarnings,
     isOpen() {
       return open;
     }

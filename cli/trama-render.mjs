@@ -434,6 +434,7 @@ async function main() {
       };
     })()`);
 
+    const warnings = JSON.parse(await evaluate("document.querySelector('#stage > svg')?.getAttribute('data-avisos') || '[]'"));
     const buffer = Buffer.from(exportInfo.base64, 'base64');
     const viewSlug = actualView === 'tresd' ? 'mapa-3d' : actualView;
     const aspectSlug = aspect.replace(':', 'x');
@@ -477,6 +478,7 @@ async function main() {
         pageErrors,
         failedRequests,
         status: statusText,
+        warnings,
         appFilename: exportInfo.filename
       }
     };

@@ -402,6 +402,9 @@ function createBaseSvg(view, title, subtitle, description, data, margin = sp(MAR
     'text-anchor': 'end',
     fill: COLORS.accent
   });
+  // Zona libre entre el encabezado y la cita, para vistas que ajustan su dibujo.
+  svg.contentTop = (subtitle ? sp(204) : sp(152)) + sp(36);
+  svg.contentBottom = HEIGHT - sp(40) - fs(20) - sp(24);
   return svg;
 }
 
@@ -464,6 +467,8 @@ function createSquareBaseSvg(view, title, subtitle, description, data, margin = 
     x: width - margin, y: footerBase,
     'font-size': brandSize, 'text-anchor': 'end', fill: COLORS.accent
   });
+  svg.contentTop = nextY + sp(36);
+  svg.contentBottom = footerBase - (citationLines.length - 1) * fs(24) - fs(18) - sp(24);
   return svg;
 }
 
@@ -1311,6 +1316,8 @@ async function renderRoute() {
       activeThree = createDepthView(stage, data);
       disposeActiveView = () => activeThree?.dispose();
     }
+    const avisos = stage.querySelector(':scope > svg')?.getAttribute('data-avisos');
+    editorSession?.setRenderWarnings(avisos ? JSON.parse(avisos) : []);
     if (changedView && view !== 'tresd') requestAnimationFrame(showCanvasHint);
     status.textContent = `Vista ${view === 'tresd' ? 'Mapa 3D' : view} cargada.`;
   } catch (error) {
