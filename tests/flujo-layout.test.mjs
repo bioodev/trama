@@ -64,3 +64,16 @@ test('el texto cabe en su forma, también en un área angosta', () => {
     }
   }
 });
+
+const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+test('los nodos no se superponen y dejan hueco para la flecha', () => {
+  for (const data of [ejemplo(), pedido(), cadena(14)]) {
+    const out = layoutFlow(data, AREA);
+    for (const a of out.nodes) for (const b of out.nodes) {
+      if (a === b) continue;
+      assert.ok(!overlap(a, b), `${a.id}/${b.id}`);
+      if (b.y > a.y) assert.ok(b.y - (a.y + a.h) >= 40, `hueco ${a.id}/${b.id}`);
+    }
+  }
+});

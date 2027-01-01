@@ -104,6 +104,87 @@ function rank(nodes, edges, back, reached) {
   return levels;
 }
 
+const mean = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
+
+/** Reparte nodos por nivel; las flechas largas reservan un carril en cada nivel que saltan. */
+function buildLayers(shapes, edges, back, levels) {
+  const layers = [];
+  const add = (level, item) => {
+    (layers[level] ||= []).push(item);
+    return item;
+  };
+  const items = new Map(shapes.map((s) => [s.id, add(levels.get(s.id), { ...s, up: [], down: [] })]));
+  const lanes = new Map();
+  for (const edge of edges) {
+    if (back.has(edge)) continue;
+    const lane = [];
+    let prev = items.get(edge.from);
+    for (let level = levels.get(edge.from) + 1; level <= levels.get(edge.to); level += 1) {
+      const last = level === levels.get(edge.to);
+      const next = last ? items.get(edge.to) : add(level, { dummy: true, w: 24, h: 0, up: [], down: [] });
+      if (!last) lane.push(next);
+      prev.down.push(next);
+      next.up.push(prev);
+      prev = next;
+    }
+    lanes.set(edge, lane);
+  }
+  return { layers: Array.from(layers, (layer) => layer || []), items, lanes };
+}
+
+/** Reduce cruces ordenando cada nivel por el baricentro de sus vecinos. */
+function orderLayers(layers) {
+  const place = (layer) => layer.forEach((item, i) => { item.pos = i - (layer.length - 1) / 2; });
+  layers.forEach(place);
+  for (let pass = 0; pass < 4; pass += 1) {
+    const side = pass % 2 ? 'down' : 'up';
+    for (const layer of pass % 2 ? [...layers].reverse() : layers) {
+      const key = new Map(layer.map((item) => [item, item[side].length ? mean(item[side].map((n) => n.pos)) : item.pos]));
+      layer.sort((a, b) => key.get(a) - key.get(b));
+      place(layer);
+    }
+  }
+}
+
+/** Centra cada nivel y acerca cada nodo a sus vecinos sin solapar. */
+function placeX(layers, space) {
+  const gap = (a, b) => (a.dummy || b.dummy ? 36 : 72) * space;
+  for (const layer of layers) {
+    let x = 0;
+    layer.forEach((item, i) => {
+      if (i) x += gap(layer[i - 1], item);
+      item.x = x;
+      x += item.w;
+    });
+    for (const item of layer) item.x -= x / 2;
+  }
+  const center = (item) => item.x + item.w / 2;
+  for (const side of ['up', 'down', 'up']) {
+    for (const layer of side === 'down' ? [...layers].reverse() : layers) {
+      const wanted = layer.map((item) => (item[side].length ? mean(item[side].map(center)) : center(item)));
+      layer.forEach((item, i) => {
+        const min = i ? layer[i - 1].x + layer[i - 1].w + gap(layer[i - 1], item) : -Infinity;
+        item.x = Math.max(min, wanted[i] - item.w / 2);
+      });
+      const drift = mean(layer.map((item, i) => wanted[i] - center(item)));
+      for (const item of layer) item.x += drift;
+    }
+  }
+}
+
+/** Cada nivel es una banda del alto de su nodo mayor; `gaps[i + 1]` es el hueco bajo el nivel i. */
+function placeY(layers, gaps) {
+  const bands = [];
+  let y = gaps[0];
+  layers.forEach((layer, i) => {
+    const h = Math.max(0, ...layer.map((item) => item.h));
+    for (const item of layer) item.y = item.dummy ? y : y + (h - item.h) / 2;
+    bands.push({ top: y, bottom: y + h });
+    y += h + gaps[i + 1];
+  });
+  return bands;
+}
+
 export function layoutFlow(data, options = {}) {
   const { measure = estimate } = options;
   const style = { font: 1, space: 1, ...options.style };
@@ -112,8 +193,13 @@ export function layoutFlow(data, options = {}) {
   const edges = (data.edges || []).filter((e) => ids.has(e.from) && ids.has(e.to));
   const { back, reached } = findBackEdges(nodes, edges);
   const levels = rank(nodes, edges, back, reached);
+  const shapes = nodes.map((n) => shape(n, measure, style));
+  const { layers, items } = buildLayers(shapes, edges, back, levels);
+  orderLayers(layers);
+  placeX(layers, style.space);
+  placeY(layers, [0, ...layers.map(() => 40 * style.space)]);
   return {
-    nodes: nodes.map((n) => ({ ...shape(n, measure, style), x: 0, y: levels.get(n.id) * 150 })),
+    nodes: nodes.map((n) => { const { up, down, pos, ...box } = items.get(n.id); return box; }),
     edges: edges.map((e) => ({ id: e.id, from: e.from, to: e.to, back: back.has(e) })),
     warnings: []
   };
