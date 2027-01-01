@@ -1,5 +1,6 @@
 // Vistas 2D extra de Trama: sinóptico, flujo, Venn y espina de pescado.
 // Cada función recibe (data, ctx) donde ctx trae los helpers y colores de app.js.
+import { layoutFlow } from '../core/flujo-layout.js';
 
 function wrapLines(ctx, text, size, maxWidth, weight = 400) {
   return ctx.splitText(String(text || ''), size, maxWidth, weight);
@@ -196,86 +197,16 @@ export function renderSynoptic(data, ctx) {
 export function renderFlow(data, ctx) {
   const { svgElement, createBaseSvg, addLines, COLORS, WIDTH, HEIGHT, MARGIN, fs, sp, sw } = ctx;
   const margin = sp(MARGIN);
-  const square = Boolean(ctx.square);
   const svg = createBaseSvg('flujo', data.title, data.subtitle, 'Diagrama de flujo de arriba hacia abajo con decisiones y recorridos.', data, margin);
-  const nodes = data.nodes || [];
-  const edges = data.edges || [];
-  const byId = new Map(nodes.map((node) => [node.id, node]));
-  const start = nodes.find((node) => node.kind === 'start') || nodes[0];
-  const out = new Map(nodes.map((node) => [node.id, []]));
-  for (const edge of edges) out.get(edge.from)?.push(edge.to);
-
-  const levels = new Map();
-  if (start) levels.set(start.id, 0);
-  let frontier = start ? [start.id] : [];
-  while (frontier.length) {
-    const next = [];
-    for (const id of frontier) {
-      for (const target of out.get(id) || []) {
-        if (!levels.has(target)) {
-          levels.set(target, levels.get(id) + 1);
-          next.push(target);
-        }
-      }
-    }
-    frontier = next;
-  }
-  let maxLevel = Math.max(0, ...levels.values());
-  for (const node of nodes) {
-    if (!levels.has(node.id)) {
-      maxLevel += 1;
-      levels.set(node.id, maxLevel);
-    }
-  }
-
-  const levelsCount = maxLevel + 1;
-  const top = ctx.flowTop ?? sp(250);
-  const bottom = ctx.flowBottom ?? HEIGHT - sp(120);
-  const step = levelsCount > 1 ? (bottom - top) / (levelsCount - 1) : 0;
-
-  const gap = sp(square ? 36 : 72);
-  const levelCounts = new Map();
-  for (const node of nodes) {
-    const level = levels.get(node.id) ?? 0;
-    levelCounts.set(level, (levelCounts.get(level) || 0) + 1);
-  }
-  const geometry = new Map();
-  for (const node of nodes) {
-    const isDecision = node.kind === 'decision';
-    const level = levels.get(node.id) ?? 0;
-    const count = levelCounts.get(level) || 1;
-    const available = (WIDTH - 2 * margin - gap * (count - 1)) / count;
-    const fontSize = fs(square ? (isDecision || node.kind === 'end' ? 22 : 24) : (isDecision || node.kind === 'end' ? 24 : 28));
-    const maxWidth = square
-      ? Math.max(sp(150), Math.min(sp(isDecision ? 560 : 420), available - sp(12)))
-      : (isDecision ? sp(300) : sp(560));
-    const lines = wrapLines(ctx, node.label, fontSize, maxWidth, 600);
-    const textWidth = Math.max(...lines.map((line) => ctx.measure(line, fontSize, 600)));
-    const width = square
-      ? Math.min(available, Math.max(sp(170), textWidth + sp(isDecision ? 64 : 44)))
-      : (isDecision ? sp(760) : Math.max(sp(300), Math.min(sp(640), textWidth + sp(72))));
-    const lineH = fs(square ? 28 : (isDecision ? 30 : 32));
-    const height = isDecision
-      ? Math.max(sp(square ? 116 : 140), lines.length * lineH + sp(square ? 50 : 60))
-      : Math.max(sp(square ? 56 : 64), lines.length * lineH + sp(square ? 22 : 26));
-    geometry.set(node.id, { node, lines, fontSize, width, height, lineH });
-  }
-
-  const groups = new Map();
-  for (const node of nodes) {
-    const level = levels.get(node.id) ?? 0;
-    if (!groups.has(level)) groups.set(level, []);
-    groups.get(level).push(geometry.get(node.id));
-  }
-  for (const [level, group] of groups) {
-    const total = group.reduce((sum, item) => sum + item.width, 0) + gap * (group.length - 1);
-    let cursor = (WIDTH - total) / 2;
-    for (const item of group) {
-      item.cx = cursor + item.width / 2;
-      item.cy = top + level * step;
-      cursor += item.width + gap;
-    }
-  }
+  const top = svg.contentTop ?? sp(250);
+  const bottom = svg.contentBottom ?? HEIGHT - sp(120);
+  const out = layoutFlow(data, {
+    width: WIDTH - 2 * margin,
+    height: bottom - top,
+    measure: ctx.measure,
+    style: ctx.activeStyle
+  });
+  const byId = new Map((data.nodes || []).map((node) => [node.id, node]));
 
   const definitions = svgElement('defs');
   const marker = svgElement('marker', {
@@ -286,69 +217,51 @@ export function renderFlow(data, ctx) {
   definitions.append(marker);
   svg.append(definitions);
 
-  const edgeLayer = svgElement('g');
-  const labelLayer = svgElement('g');
-  for (const edge of edges) {
-    const from = geometry.get(edge.from);
-    const to = geometry.get(edge.to);
-    if (!from || !to) continue;
-    const startX = from.cx;
-    const startY = from.cy + from.height / 2;
-    const endX = to.cx;
-    const endY = to.cy - to.height / 2;
-    const midY = (startY + endY) / 2;
-    let d;
-    if (Math.abs(startX - endX) < 2) {
-      d = `M ${startX} ${startY} L ${endX} ${endY}`;
-    } else {
-      d = `M ${startX} ${startY} L ${startX} ${midY} L ${endX} ${midY} L ${endX} ${endY}`;
-    }
-    edgeLayer.append(svgElement('path', {
-      d, fill: 'none', stroke: COLORS.line, 'stroke-width': sw(2.4),
+  const drawing = svgElement('g', {
+    transform: `translate(${margin + out.offsetX} ${top + out.offsetY}) scale(${out.scale})`
+  });
+  for (const edge of out.edges) {
+    drawing.append(svgElement('path', {
+      d: edge.points.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' '),
+      fill: 'none', stroke: COLORS.line, 'stroke-width': sw(2.4),
       'marker-end': 'url(#flow-arrow)'
     }));
-    if (edge.label) {
-      const labelX = Math.abs(startX - endX) < 2 ? startX : (startX + endX) / 2;
-      const labelY = midY + sp(8);
-      labelLayer.append(svgElement('text', {
-        x: labelX, y: labelY,
-        'font-family': ctx.BODY_FONT, 'font-size': fs(21), 'font-weight': 600,
-        'text-anchor': 'middle', fill: COLORS.ink,
-        stroke: COLORS.paper, 'stroke-width': sw(8), 'paint-order': 'stroke'
-      }, edge.label));
-    }
   }
-  svg.append(edgeLayer);
-
-  const nodeLayer = svgElement('g');
-  for (const item of geometry.values()) {
-    const { node, lines, fontSize, width, height, cx, cy, lineH } = item;
-    const left = cx - width / 2;
-    const topY = cy - height / 2;
+  for (const box of out.nodes) {
+    const node = byId.get(box.id);
+    const { x, y, w, h, kind, lines, size, lineH } = box;
+    const cx = x + w / 2;
+    const cy = y + h / 2;
     const group = svgElement('g', ctx.detailAttrs(`flujo-${node.id}`, node.label, node.details, data));
-    if (node.kind === 'decision') {
-      group.append(svgElement('polygon', {
-        points: `${cx},${topY} ${cx + width / 2},${cy} ${cx},${topY + height} ${cx - width / 2},${cy}`,
-        fill: COLORS.paper, stroke: COLORS.ink, 'stroke-width': sw(2.4)
-      }));
+    const paint = { fill: COLORS.paper, stroke: COLORS.ink, 'stroke-width': sw(2.4) };
+    if (kind === 'decision') {
+      group.append(svgElement('polygon', { points: `${cx},${y} ${x + w},${cy} ${cx},${y + h} ${x},${cy}`, ...paint }));
     } else {
       group.append(svgElement('rect', {
-        x: left, y: topY, width, height,
-        rx: node.kind === 'start' || node.kind === 'end' ? height / 2 : 0,
-        fill: COLORS.paper, stroke: COLORS.ink, 'stroke-width': sw(2.4)
+        x, y, width: w, height: h, rx: kind === 'start' || kind === 'end' ? h / 2 : 0, ...paint
       }));
     }
     addLines(group, lines, {
       x: cx,
-      y: cy - ((lines.length - 1) * lineH) / 2 + sp(10),
-      'font-size': fontSize,
+      y: cy - ((lines.length - 1) * lineH) / 2 + size * 0.36,
+      'font-size': size,
       'font-weight': 600,
       'text-anchor': 'middle',
       fill: COLORS.ink
     }, lineH);
-    nodeLayer.append(group);
+    drawing.append(group);
   }
-  svg.append(labelLayer, nodeLayer);
+  for (const { label } of out.edges) {
+    if (!label) continue;
+    drawing.append(svgElement('text', {
+      x: label.x + label.w / 2, y: label.y + label.h / 2 + label.size * 0.36,
+      'font-family': ctx.BODY_FONT, 'font-size': label.size, 'font-weight': 600,
+      'text-anchor': 'middle', fill: COLORS.ink,
+      stroke: COLORS.paper, 'stroke-width': sw(6), 'paint-order': 'stroke'
+    }, label.text));
+  }
+  svg.append(drawing);
+  svg.setAttribute('data-avisos', JSON.stringify(out.warnings));
   return svg;
 }
 

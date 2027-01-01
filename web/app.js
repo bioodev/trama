@@ -473,9 +473,7 @@ function renderSquareFlow(data) {
     WIDTH: SQUARE_WIDTH,
     HEIGHT: SQUARE_HEIGHT,
     createBaseSvg: createSquareBaseSvg,
-    square: true,
-    flowTop: sp(300),
-    flowBottom: sp(930)
+    square: true
   };
   return renderFlow(data, ctx);
 }
