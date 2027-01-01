@@ -292,6 +292,56 @@ function route(plans, items, bands, gaps, used) {
   });
 }
 
+const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** Dos tramos en la misma recta que se pisan. */
+function shares([a, b], [c, d]) {
+  return [0, 1].some((axis) => {
+    const other = 1 - axis;
+    return a[axis] === b[axis] && c[axis] === d[axis] && Math.abs(a[axis] - c[axis]) < 0.5
+      && Math.min(a[other], b[other]) < Math.max(c[other], d[other])
+      && Math.min(c[other], d[other]) < Math.max(a[other], b[other]);
+  });
+}
+
+const segments = (points) => points.slice(1).map((point, i) => [points[i], point]);
+
+/** Pone cada etiqueta sobre un tramo propio, lo más cerca posible del origen. */
+function placeLabels(edges, paths, nodes, measure, style) {
+  const size = Math.round(21 * style.font);
+  const placed = [];
+  let blocked = 0;
+  const labels = edges.map((edge, i) => {
+    if (!edge.label) return null;
+    const w = measure(edge.label, size, 600) + 10;
+    const h = size + 6;
+    const own = segments(paths[i]);
+    const others = paths.flatMap((path, j) => (j === i ? [] : segments(path)));
+    const shared = (seg) => others.some((other) => shares(seg, other));
+    // Primero los tramos que ninguna otra flecha usa: ahí la etiqueta no se confunde.
+    const ordered = [...own.filter((seg) => !shared(seg)), ...own.filter(shared)];
+    let box = null;
+    let last = null;
+    for (const [[x1, y1], [x2, y2]] of ordered) {
+      for (const t of [0.5, 0.25, 0.75, 0.1, 0.9]) {
+        const x = x1 + (x2 - x1) * t;
+        const y = y1 + (y2 - y1) * t;
+        const spots = x1 === x2 ? [x + 6, x - w - 6] : [x - w / 2];
+        for (const left of spots) {
+          last = { text: edge.label, x: left, y: y - h / 2, w, h, size };
+          if (![...nodes, ...placed].some((other) => hits(last, other))) { box = last; break; }
+        }
+        if (box) break;
+      }
+      if (box) break;
+    }
+    if (!box) blocked += 1;
+    placed.push(box || last);
+    return box || last;
+  });
+  return { labels, blocked };
+}
+
 export function layoutFlow(data, options = {}) {
   const { measure = estimate } = options;
   const style = { font: 1, space: 1, ...options.style };
@@ -307,9 +357,13 @@ export function layoutFlow(data, options = {}) {
   const plans = plan(edges, back, items, lanes, layers, levels);
   const { gaps, used } = assignTracks(plans, layers.length, style.space);
   const paths = route(plans, items, placeY(layers, gaps), gaps, used);
+  const boxes = nodes.map((n) => { const { up, down, pos, ...box } = items.get(n.id); return box; });
+  const { labels, blocked } = placeLabels(edges, paths, boxes, measure, style);
+  const warnings = [];
+  if (blocked) warnings.push('Hay etiquetas que se superponen; acorta sus textos.');
   return {
-    nodes: nodes.map((n) => { const { up, down, pos, ...box } = items.get(n.id); return box; }),
-    edges: edges.map((e, i) => ({ id: e.id, from: e.from, to: e.to, back: back.has(e), points: paths[i] })),
-    warnings: []
+    nodes: boxes,
+    edges: edges.map((e, i) => ({ id: e.id, from: e.from, to: e.to, back: back.has(e), points: paths[i], label: labels[i] })),
+    warnings
   };
 }

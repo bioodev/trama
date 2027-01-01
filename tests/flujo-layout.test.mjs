@@ -103,3 +103,13 @@ test('las salidas de una decisión no comparten el mismo trazado', () => {
   const paths = out.edges.filter((e) => e.from === 'c').map((e) => JSON.stringify(e.points));
   assert.equal(new Set(paths).size, paths.length);
 });
+
+test('cada etiqueta queda a la vista', () => {
+  const out = layoutFlow(pedido(), AREA);
+  const labels = out.edges.filter((e) => e.label).map((e) => e.label);
+  assert.equal(labels.length, 7);
+  for (const label of labels) {
+    for (const node of out.nodes) assert.ok(!overlap(label, node), `${label.text} tapada por ${node.id}`);
+    for (const other of labels) if (other !== label) assert.ok(!overlap(label, other), `${label.text}/${other.text}`);
+  }
+});
