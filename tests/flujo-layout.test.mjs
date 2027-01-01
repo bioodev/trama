@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { layoutFlow, estimate } from '../web/core/flujo-layout.js';
+
+const AREA = { width: 1728, height: 710 };
+const ejemplo = () => JSON.parse(fs.readFileSync(new URL('../web/data/flujo.json', import.meta.url), 'utf8'));
+
+// nodes: 'id:kind:texto'; edges: 'a>b:etiqueta'
+const flow = (nodes, edges) => ({
+  type: 'flow',
+  nodes: nodes.map((n) => { const [id, kind, label] = n.split(':'); return { id, kind, label: label || id }; }),
+  edges: edges.map((e, i) => {
+    const [pair, label] = e.split(':');
+    const [from, to] = pair.split('>');
+    return { id: `e${i + 1}`, from, to, ...(label ? { label } : {}) };
+  })
+});
+
+const pedido = () => flow([
+  'a:start:Recibir pedido', 'b:process:Revisar datos del cliente',
+  'c:decision:¿Datos completos y verificados correctamente?', 'd:process:Pedir corrección',
+  'e:decision:¿Hay stock?', 'f:process:Reponer inventario desde la bodega central',
+  'g:process:Cobrar', 'h:process:Despachar', 'i:end:Entregado', 'j:end:Cancelado'
+], ['a>b', 'b>c', 'c>d:no', 'c>e:sí', 'd>b:reintentar', 'd>j:abandona', 'e>f:no', 'e>g:sí',
+  'f>g', 'g>h', 'h>i', 'a>h:urgente']);
+
+const cadena = (n) => flow(
+  Array.from({ length: n }, (_, i) => `n${i}:${i === 0 ? 'start' : i === n - 1 ? 'end' : 'process'}:Paso ${i}`),
+  Array.from({ length: n - 1 }, (_, i) => `n${i}>n${i + 1}`));
+
+const byId = (out) => new Map(out.nodes.map((n) => [n.id, n]));
+
+test('cada flecha de avance baja de nivel', () => {
+  for (const data of [ejemplo(), pedido(), cadena(10)]) {
+    const out = layoutFlow(data, AREA);
+    const nodes = byId(out);
+    for (const edge of out.edges.filter((e) => !e.back)) {
+      assert.ok(nodes.get(edge.to).y > nodes.get(edge.from).y, `${edge.from}>${edge.to}`);
+    }
+  }
+});
+
+test('un atajo no adelanta el destino y el reintento es un retorno', () => {
+  const out = layoutFlow(pedido(), AREA);
+  const nodes = byId(out);
+  assert.ok(nodes.get('h').y > nodes.get('g').y);
+  assert.deepEqual(out.edges.filter((e) => e.back).map((e) => `${e.from}>${e.to}`), ['d>b']);
+});
