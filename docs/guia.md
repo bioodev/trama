@@ -129,3 +129,19 @@ Render: `node cli/trama-render.mjs --trama <archivo.trama> --view arquitectura -
 - Los textos no pueden contener `|` en insignias, leyenda, cifras ni límites.
 - Secuencia y modelo de datos no existen todavía.
 
+
+## Flujo (`tipo: flujo`)
+
+Las posiciones se calculan solas, de arriba hacia abajo (`web/core/flujo-layout.js`).
+
+- El nivel de cada paso sale del camino más largo desde el inicio: un atajo no adelanta su destino.
+- Una flecha que vuelve a un paso anterior (un reintento) rodea el diagrama por la derecha.
+- Si el flujo no cabe, se reduce entero. Nunca se agranda.
+- Avisos: letra menor de 16 px tras reducir, o etiquetas que se superponen. Se ven en el editor y en
+  `checks.warnings` del manifiesto. No impiden exportar ni cambian `ok`.
+
+### Límites
+
+- Solo de arriba hacia abajo.
+- En flujos muy enredados las flechas pueden cruzarse entre sí, aunque no atraviesan cajas.
+- En 9:16 se exporta el diagrama horizontal con bandas.
