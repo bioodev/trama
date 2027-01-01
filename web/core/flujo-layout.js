@@ -172,6 +172,32 @@ function placeX(layers, space) {
   }
 }
 
+/** Endereza las flechas largas y los quiebres de pocos píxeles. */
+function straighten(layers, items, lanes, levels) {
+  const center = (item) => item.x + item.w / 2;
+  const free = (item, layer, x) => layer.every((other) => other === item
+    || other.x + other.w + 12 <= x - item.w / 2 || other.x >= x + item.w / 2 + 12);
+  for (const [edge, lane] of lanes) {
+    if (!lane.length) continue;
+    const layerOf = (i) => layers[levels.get(edge.from) + 1 + i];
+    // Primero la columna del destino; si no, la libre más cercana, junto a cualquier obstáculo.
+    const near = mean(lane.map(center));
+    const sides = lane.flatMap((_, i) => layerOf(i).filter((o) => !lane.includes(o))
+      .flatMap((o) => [o.x - 24, o.x + o.w + 24]));
+    const goals = [center(items.get(edge.to)), ...[...lane.map(center), ...sides]
+      .sort((a, b) => Math.abs(a - near) - Math.abs(b - near))];
+    const x = goals.find((goal) => lane.every((item, i) => free(item, layerOf(i), goal)));
+    if (x !== undefined) for (const item of lane) item.x = x - item.w / 2;
+  }
+  layers.forEach((layer) => {
+    for (const item of layer) {
+      if (item.up.length !== 1) continue;
+      const x = center(item.up[0]);
+      if (Math.abs(x - center(item)) < 16 && free(item, layer, x)) item.x = x - item.w / 2;
+    }
+  });
+}
+
 /** Cada nivel es una banda del alto de su nodo mayor; `gaps[i + 1]` es el hueco bajo el nivel i. */
 function placeY(layers, gaps) {
   const bands = [];
@@ -326,7 +352,8 @@ function placeLabels(edges, paths, nodes, measure, style) {
       for (const t of [0.5, 0.25, 0.75, 0.1, 0.9]) {
         const x = x1 + (x2 - x1) * t;
         const y = y1 + (y2 - y1) * t;
-        const spots = x1 === x2 ? [x + 6, x - w - 6] : [x - w / 2];
+        // En un tramo horizontal corto la etiqueta taparía la esquina.
+        const spots = x1 === x2 ? [x + 6, x - w - 6] : Math.abs(x2 - x1) >= w + 12 ? [x - w / 2] : [];
         for (const left of spots) {
           last = { text: edge.label, x: left, y: y - h / 2, w, h, size };
           if (![...nodes, ...placed].some((other) => hits(last, other))) { box = last; break; }
@@ -335,7 +362,11 @@ function placeLabels(edges, paths, nodes, measure, style) {
       }
       if (box) break;
     }
-    if (!box) blocked += 1;
+    if (!box) {
+      blocked += 1;
+      const [x, y] = paths[i][0];
+      last ||= { text: edge.label, x: x + 6, y, w, h, size };
+    }
     placed.push(box || last);
     return box || last;
   });
@@ -370,6 +401,7 @@ export function layoutFlow(data, options = {}) {
   const { layers, items, lanes } = buildLayers(shapes, edges, back, levels);
   orderLayers(layers);
   placeX(layers, style.space);
+  straighten(layers, items, lanes, levels);
   const plans = plan(edges, back, items, lanes, layers, levels);
   const { gaps, used } = assignTracks(plans, layers.length, style.space);
   const paths = route(plans, items, placeY(layers, gaps), gaps, used);

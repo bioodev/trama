@@ -434,7 +434,13 @@ async function main() {
       };
     })()`);
 
-    const warnings = JSON.parse(await evaluate("document.querySelector('#stage > svg')?.getAttribute('data-avisos') || '[]'"));
+    // Del SVG exportado, no del visor: en 1:1 el diagrama se calcula de nuevo.
+    const warnings = JSON.parse(await evaluate(`(() => {
+      const raw = window.__tramaLastExport && window.__tramaLastExport.svg;
+      const exported = raw && new DOMParser().parseFromString(raw, 'image/svg+xml').querySelector('[data-avisos]');
+      const svg = exported || document.querySelector('#stage > svg');
+      return svg?.getAttribute('data-avisos') || '[]';
+    })()`));
     const buffer = Buffer.from(exportInfo.base64, 'base64');
     const viewSlug = actualView === 'tresd' ? 'mapa-3d' : actualView;
     const aspectSlug = aspect.replace(':', 'x');

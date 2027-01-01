@@ -148,3 +148,32 @@ test('dibuja igual flujos raros', () => {
   assert.equal(out.nodes.length, 4);
   assert.equal(out.edges.length, 3);
 });
+
+test('un atajo largo baja recto, sin compartir tramos con otra flecha', () => {
+  const out = layoutFlow(pedido(), AREA);
+  const vertical = (e) => e.points.slice(1).flatMap(([x, y], i) => {
+    const [px, py] = e.points[i];
+    return x === px ? [[x, Math.min(y, py), Math.max(y, py)]] : [];
+  });
+  const urgent = out.edges.find((e) => e.from === 'a' && e.to === 'h');
+  assert.ok(urgent.points.length <= 6, `${urgent.points.length} puntos`);
+  for (const other of out.edges) {
+    if (other === urgent || other.to === 'h' || other.from === 'a') continue;
+    for (const [x, top, bottom] of vertical(urgent)) {
+      for (const [ox, oTop, oBottom] of vertical(other)) {
+        assert.ok(Math.abs(x - ox) > 1 || Math.min(bottom, oBottom) <= Math.max(top, oTop), `${other.from}>${other.to}`);
+      }
+    }
+  }
+});
+
+test('sin quiebres mínimos entre un nodo y su único antecesor', () => {
+  for (const data of [ejemplo(), pedido()]) {
+    for (const edge of layoutFlow(data, AREA).edges) {
+      edge.points.slice(1).forEach(([x, y], i) => {
+        const [px, py] = edge.points[i];
+        if (y === py) assert.ok(Math.abs(x - px) >= 16, `${edge.from}>${edge.to} quiebre de ${Math.abs(x - px)}`);
+      });
+    }
+  }
+});
