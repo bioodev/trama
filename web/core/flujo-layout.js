@@ -6,6 +6,54 @@ export function estimate(text, size) {
   return String(text).length * size * 0.57;
 }
 
+const SIZES = { start: 28, process: 28, decision: 24, end: 24 };
+const WRAP = { decision: 300, other: 440 };
+
+/** Parte el texto en líneas de hasta `max` px; una palabra más ancha se corta. */
+function wrap(text, max, width) {
+  const lines = [];
+  let current = '';
+  for (const word of String(text || '').split(/\s+/).filter(Boolean)) {
+    const joined = current ? `${current} ${word}` : word;
+    if (width(joined) <= max) { current = joined; continue; }
+    if (current) lines.push(current);
+    let rest = [...word];
+    while (rest.length > 1 && width(rest.join('')) > max) {
+      let cut = rest.length - 1;
+      while (cut > 1 && width(rest.slice(0, cut).join('')) > max) cut -= 1;
+      lines.push(rest.slice(0, cut).join(''));
+      rest = rest.slice(cut);
+    }
+    current = rest.join('');
+  }
+  if (current) lines.push(current);
+  return lines.length ? lines : [''];
+}
+
+/** Tamaño de cada forma para que su texto quede dentro. */
+function shape(node, measure, style) {
+  const size = Math.round((SIZES[node.kind] || 28) * style.font);
+  const lineH = size + 6;
+  const width = (line) => measure(line, size, 600);
+  const decision = node.kind === 'decision';
+  const lines = wrap(node.label, decision ? WRAP.decision : WRAP.other, width);
+  let w;
+  let h;
+  if (decision) {
+    // Alto suficiente para que el rombo aún tenga ancho en la primera y la última línea.
+    h = Math.max(120, Math.ceil(lines.length * lineH * 1.8) + 30);
+    w = Math.max(280, ...lines.map((line, i) => {
+      const dy = (i - (lines.length - 1) / 2) * lineH;
+      return Math.ceil(width(line) / (1 - (Math.abs(dy) + size / 2) / (h / 2))) + 8;
+    }));
+  } else {
+    const pad = node.kind === 'process' ? 44 : 48;
+    w = Math.max(280, Math.ceil(Math.max(...lines.map(width))) + pad + 8);
+    h = Math.max(62, lines.length * lineH + 26);
+  }
+  return { id: node.id, kind: node.kind, w, h, lines, size, lineH };
+}
+
 /** Marca los retornos y anota qué nodos se alcanzan desde el inicio. */
 function findBackEdges(nodes, edges) {
   const start = nodes.find((n) => n.kind === 'start') || nodes[0];
@@ -57,13 +105,15 @@ function rank(nodes, edges, back, reached) {
 }
 
 export function layoutFlow(data, options = {}) {
+  const { measure = estimate } = options;
+  const style = { font: 1, space: 1, ...options.style };
   const nodes = data.nodes || [];
   const ids = new Set(nodes.map((n) => n.id));
   const edges = (data.edges || []).filter((e) => ids.has(e.from) && ids.has(e.to));
   const { back, reached } = findBackEdges(nodes, edges);
   const levels = rank(nodes, edges, back, reached);
   return {
-    nodes: nodes.map((n) => ({ id: n.id, kind: n.kind, x: 0, y: levels.get(n.id) * 150 })),
+    nodes: nodes.map((n) => ({ ...shape(n, measure, style), x: 0, y: levels.get(n.id) * 150 })),
     edges: edges.map((e) => ({ id: e.id, from: e.from, to: e.to, back: back.has(e) })),
     warnings: []
   };

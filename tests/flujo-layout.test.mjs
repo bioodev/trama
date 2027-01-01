@@ -47,3 +47,20 @@ test('un atajo no adelanta el destino y el reintento es un retorno', () => {
   assert.ok(nodes.get('h').y > nodes.get('g').y);
   assert.deepEqual(out.edges.filter((e) => e.back).map((e) => `${e.from}>${e.to}`), ['d>b']);
 });
+
+const usable = (node, i) => {
+  if (node.kind !== 'decision') return node.w - (node.kind === 'process' ? 44 : 48);
+  const dy = (i - (node.lines.length - 1) / 2) * node.lineH;
+  return node.w * (1 - (Math.abs(dy) + node.size / 2) / (node.h / 2));
+};
+
+test('el texto cabe en su forma, también en un área angosta', () => {
+  const data = pedido();
+  data.nodes[1].label = `Revisar ${'x'.repeat(90)}`;
+  for (const area of [AREA, { width: 888, height: 630 }]) {
+    for (const node of layoutFlow(data, area).nodes) {
+      node.lines.forEach((line, i) => assert.ok(estimate(line, node.size) <= usable(node, i) + 0.5, line));
+      assert.ok(node.lines.length * node.lineH <= node.h, node.id);
+    }
+  }
+});
