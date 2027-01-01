@@ -73,7 +73,33 @@ test('los nodos no se superponen y dejan hueco para la flecha', () => {
     for (const a of out.nodes) for (const b of out.nodes) {
       if (a === b) continue;
       assert.ok(!overlap(a, b), `${a.id}/${b.id}`);
-      if (b.y > a.y) assert.ok(b.y - (a.y + a.h) >= 40, `hueco ${a.id}/${b.id}`);
+      if (b.y >= a.y + a.h) assert.ok(b.y - (a.y + a.h) >= 40, `hueco ${a.id}/${b.id}`);
     }
   }
+});
+
+const crosses = ([x1, y1], [x2, y2], box) => Math.min(x1, x2) < box.x + box.w && Math.max(x1, x2) > box.x
+  && Math.min(y1, y2) < box.y + box.h && Math.max(y1, y2) > box.y;
+
+test('flechas en ángulo recto que no cruzan cajas ajenas', () => {
+  for (const data of [ejemplo(), pedido(), cadena(14)]) {
+    const out = layoutFlow(data, AREA);
+    assert.equal(out.edges.length, data.edges.length);
+    for (const edge of out.edges) {
+      edge.points.slice(1).forEach((point, i) => {
+        const prev = edge.points[i];
+        assert.ok(point[0] === prev[0] || point[1] === prev[1], `${edge.id} en diagonal`);
+        for (const node of out.nodes) {
+          if (node.id === edge.from || node.id === edge.to) continue;
+          assert.ok(!crosses(prev, point, node), `${edge.from}>${edge.to} cruza ${node.id}`);
+        }
+      });
+    }
+  }
+});
+
+test('las salidas de una decisión no comparten el mismo trazado', () => {
+  const out = layoutFlow(pedido(), AREA);
+  const paths = out.edges.filter((e) => e.from === 'c').map((e) => JSON.stringify(e.points));
+  assert.equal(new Set(paths).size, paths.length);
 });

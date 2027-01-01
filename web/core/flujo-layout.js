@@ -185,6 +185,113 @@ function placeY(layers, gaps) {
   return bands;
 }
 
+/** Salidas laterales de las decisiones, solo si el camino hasta la columna destino está libre. */
+function sideExits(edges, back, items, lanes, layers, levels) {
+  const exits = new Map();
+  const center = (item) => item.x + item.w / 2;
+  for (const [id, from] of items) {
+    if (from.kind !== 'decision') continue;
+    const out = edges.filter((e) => e.from === id && !back.has(e));
+    const target = (e) => center(lanes.get(e)[0] || items.get(e.to));
+    // La salida más recta baja por el vértice inferior; las demás buscan un costado.
+    out.sort((a, b) => Math.abs(target(a) - center(from)) - Math.abs(target(b) - center(from)));
+    const taken = new Set();
+    for (const edge of out.slice(1)) {
+      const x = target(edge);
+      const side = x < from.x ? 'left' : x > from.x + from.w ? 'right' : null;
+      if (!side || taken.has(side)) continue;
+      const vertex = side === 'left' ? from.x : from.x + from.w;
+      const clear = layers[levels.get(id)].every((other) => other === from
+        || other.x > Math.max(vertex, x) || other.x + other.w < Math.min(vertex, x));
+      if (!clear) continue;
+      taken.add(side);
+      exits.set(edge, vertex);
+    }
+  }
+  return exits;
+}
+
+/**
+ * Plan de cada flecha: x de salida, columnas por las que pasa y huecos donde cambia de columna.
+ * El hueco -1 está sobre el primer nivel; el hueco i, bajo el nivel i.
+ */
+function plan(edges, back, items, lanes, layers, levels) {
+  const exits = sideExits(edges, back, items, lanes, layers, levels);
+  const right = Math.max(0, ...[...items.values()].map((n) => n.x + n.w));
+  let returns = 0;
+  return edges.map((edge) => {
+    const from = items.get(edge.from);
+    const to = items.get(edge.to);
+    const center = from.x + from.w / 2;
+    if (back.has(edge)) {
+      const channel = right + 40 + 28 * returns;
+      returns += 1;
+      const startX = from.kind === 'decision' ? center : center + from.w / 4;
+      return {
+        edge,
+        startX,
+        moves: [
+          { gap: levels.get(edge.from), x: channel },
+          { gap: levels.get(edge.to) - 1, x: to.x + to.w * 0.75 }
+        ]
+      };
+    }
+    const columns = [...lanes.get(edge), to].map((item) => item.x + item.w / 2);
+    const side = exits.get(edge);
+    let x = side === undefined ? center : columns[0];
+    const moves = [];
+    columns.forEach((column, i) => {
+      if (Math.abs(column - x) < 0.5) return;
+      moves.push({ gap: levels.get(edge.from) + i, x: column });
+      x = column;
+    });
+    return { edge, startX: center, side, sideX: columns[0], moves };
+  });
+}
+
+/** Da una pista a cada tramo horizontal y devuelve el alto de cada hueco. */
+function assignTracks(plans, count, space) {
+  const used = Array(count + 1).fill(0);
+  for (const item of plans) {
+    for (const move of item.moves) {
+      move.track = used[move.gap + 1];
+      used[move.gap + 1] += 1;
+    }
+  }
+  const gaps = used.map((tracks, i) => (i === 0 && !tracks ? 0 : (40 + 18 * tracks) * space));
+  return { gaps, used };
+}
+
+/** Convierte cada plan en puntos, ya con las alturas definitivas. */
+function route(plans, items, bands, gaps, used) {
+  const trackY = ({ gap, track }) => {
+    const top = gap < 0 ? 0 : bands[gap].bottom;
+    return top + (gaps[gap + 1] * (track + 1)) / (used[gap + 1] + 1);
+  };
+  return plans.map(({ edge, startX, side, sideX, moves }) => {
+    const from = items.get(edge.from);
+    const to = items.get(edge.to);
+    const middle = from.y + from.h / 2;
+    let points;
+    let x = startX;
+    if (side !== undefined) {
+      points = [[side, middle], [sideX, middle]];
+      x = sideX;
+    } else {
+      points = [[startX, from.y + from.h]];
+    }
+    for (const move of moves) {
+      const y = trackY(move);
+      points.push([x, y], [move.x, y]);
+      x = move.x;
+    }
+    // En un rombo, llegar fuera del centro es llegar a su lado inclinado.
+    const slope = to.kind === 'decision' ? (to.h * Math.abs(x - (to.x + to.w / 2))) / to.w : 0;
+    points.push([x, to.y + slope]);
+    return points;
+  });
+}
+
 export function layoutFlow(data, options = {}) {
   const { measure = estimate } = options;
   const style = { font: 1, space: 1, ...options.style };
@@ -194,13 +301,15 @@ export function layoutFlow(data, options = {}) {
   const { back, reached } = findBackEdges(nodes, edges);
   const levels = rank(nodes, edges, back, reached);
   const shapes = nodes.map((n) => shape(n, measure, style));
-  const { layers, items } = buildLayers(shapes, edges, back, levels);
+  const { layers, items, lanes } = buildLayers(shapes, edges, back, levels);
   orderLayers(layers);
   placeX(layers, style.space);
-  placeY(layers, [0, ...layers.map(() => 40 * style.space)]);
+  const plans = plan(edges, back, items, lanes, layers, levels);
+  const { gaps, used } = assignTracks(plans, layers.length, style.space);
+  const paths = route(plans, items, placeY(layers, gaps), gaps, used);
   return {
     nodes: nodes.map((n) => { const { up, down, pos, ...box } = items.get(n.id); return box; }),
-    edges: edges.map((e) => ({ id: e.id, from: e.from, to: e.to, back: back.has(e) })),
+    edges: edges.map((e, i) => ({ id: e.id, from: e.from, to: e.to, back: back.has(e), points: paths[i] })),
     warnings: []
   };
 }
