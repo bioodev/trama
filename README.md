@@ -137,5 +137,6 @@ Enrique Fernández Mora ([@bioodev](https://github.com/bioodev)). Construido con
 
 MIT. Las dependencias incluidas en `web/vendor/` conservan sus licencias: Three.js (MIT, cabecera del
 propio archivo), pako, CodeMirror y qrcode-generator (MIT, con sus archivos `.LICENSE` o `.README.md`),
-y los íconos, que son Material Design Icons con licencia Apache 2.0 (`web/vendor/icons.LICENSE`). Los
+las fuentes Source Serif 4, Source Sans 3 y JetBrains Mono (SIL Open Font License, en
+`web/vendor/fonts/`), y los íconos, que son Material Design Icons con licencia Apache 2.0 (`web/vendor/icons.LICENSE`). Los
 logotipos son marcas de sus dueños.

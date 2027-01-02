@@ -101,6 +101,14 @@ hay que revisar; no es un render aprobado.
 - No editar los JSON de demostración para mapas propios: crear uno nuevo.
 - Anotar qué se verificó y qué no.
 
+## Tipografía
+
+- Tamaños: la escala de `web/core/type.js` (título, idea central, nodo, detalle y fuente). Arquitectura
+  es más densa y tiene los suyos.
+- Fuentes: Source Serif 4 en títulos, Source Sans 3 en el resto y JetBrains Mono en los detalles de
+  arquitectura. Están en `web/vendor/fonts/` (subconjunto latino) y van embebidas en SVG y HTML.
+- Otros alfabetos usan la fuente del equipo.
+
 ## Arquitectura (`tipo: arquitectura`)
 
 Ejemplo completo: `docs/ejemplos-trama/arquitectura.trama`. Las posiciones se calculan solas.
