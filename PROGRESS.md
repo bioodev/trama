@@ -1,4 +1,4 @@
-# Progreso — 2027-01-01
+# Progreso — 2027-01-02
 
 ## Objetivo
 Mejorar el diagrama de flujo, la tipografía de todos los diagramas y la interfaz del visor.
@@ -15,20 +15,21 @@ En la rama `flujo-layout`, local (sin push ni merge a `main`):
 - Etiquetas y firma de arquitectura se miden con la fuente real (se salían con una monoespaciada).
 - Arquitectura usa las mismas fuentes que las demás vistas (título y texto, sin monoespaciada).
 - `--theme-file` en el exportador: colores, fuentes woff2 y logo desde JSON (`cli/theme-file.mjs`).
-  Sin commit.
 
 ## Verificación
-- `npm test`: 160 pruebas pasan.
-- `gitleaks` (historial y archivos): sin hallazgos.
+- `npm test`: 170 pruebas pasan.
+- `gitleaks` sobre los cambios antes de cada commit: sin hallazgos (historial revisado el 2027-01-01).
 - Exportación por línea de comandos: las diez vistas en 16:9 dieron `ok` tras el cambio de barra.
 
 ## Pendiente
 1. En celular (390 px) el diagrama abre en una zona vacía y no se puede alejar bajo 100 %.
 2. Decidir el merge de `flujo-layout` a `main`, que publica la demo.
-3. 9:16 con diseño vertical, color por tipo de nodo en flujo y funciones nuevas (dirección horizontal,
+3. 9:16 con diseño vertical, color por tipo de nodo en los temas de serie y funciones nuevas (dirección horizontal,
    más formas, carriles).
 4. En 1:1 la letra de espina y de las palabras de enlace del mapa queda chica.
 5. En flujos con retornos y atajos las flechas todavía pueden cruzarse entre sí.
+6. El tema propio no llega al visor web ni a los enlaces compartidos; la arquitectura no tiene 1:1.
+7. La captura `docs/img/editor-y-diagrama.png` puede mostrar el diagrama anterior.
 
 ## Callejones sin salida
 - Probar cambios de JavaScript en un puerto ya usado: el navegador entrega la versión en caché.
