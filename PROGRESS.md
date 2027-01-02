@@ -43,4 +43,6 @@ En `main` y en Gitea (rama `flujo-layout` integrada). La demo seguía con la ver
 - Las pruebas de geometría no detectan todo: revisar las imágenes exportadas.
 
 ## Siguiente acción
-Publicar la demo (el push a Gitea no la actualizó) y comprobar que sirve `logo.svg`.
+Publicar la demo cuando la cuenta de Netlify dueña del sitio tenga créditos (producción pausada). El
+sitio no está conectado al repo, así que un push no lo actualiza: `netlify deploy --prod --dir=web` con
+esa cuenta, y comprobar que sirve `logo.svg`.
