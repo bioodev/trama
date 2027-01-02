@@ -1,6 +1,7 @@
 // Vistas 2D extra de Trama: sinóptico, flujo, Venn y espina de pescado.
 // Cada función recibe (data, ctx) donde ctx trae los helpers y colores de app.js.
 import { layoutFlow } from '../core/flujo-layout.js';
+import { TYPE, SQUARE_TYPE } from '../core/type.js';
 
 function wrapLines(ctx, text, size, maxWidth, weight = 400) {
   return ctx.splitText(String(text || ''), size, maxWidth, weight);
@@ -74,7 +75,7 @@ export function renderSynoptic(data, ctx) {
   const startX = (WIDTH - totalWidth) / 2;
   const top = sp(square ? 288 : 336);
   const headerHeight = sp(square ? 76 : 88);
-  const rootSize = fs(square ? 30 : 38);
+  const rootSize = fs(square ? SQUARE_TYPE.lead : TYPE.lead);
   const rootTop = square ? sp(232) : sp(286);
   const headerLineH = fs(square ? 28 : 34);
   const childLineH = fs(square ? 30 : 34);
@@ -95,7 +96,7 @@ export function renderSynoptic(data, ctx) {
   const columns = levelOne.map((node, index) => {
     const xs = startX + index * (colWidth + gap);
     const children = childrenOf(node.id);
-    const childSize = fs(square ? 24 : 28);
+    const childSize = fs(square ? SQUARE_TYPE.node : TYPE.detail);
     const wrappedChildren = children.map((child) => ({
       child,
       lines: (square ? wrapMore : wrapLines)(ctx, child.label, childSize, colWidth - sp(square ? 28 : 44), 400),
@@ -126,7 +127,7 @@ export function renderSynoptic(data, ctx) {
 
   for (const column of columns) {
     const { xs, node, children } = column;
-    const headerSize = fs(square ? 26 : 30);
+    const headerSize = fs(square ? SQUARE_TYPE.node : TYPE.node);
     const headerLines = (square ? wrapMore : wrapLines)(ctx, node.label, headerSize, colWidth - sp(square ? 20 : 32), 700);
     const header = svgElement('g', ctx.detailAttrs(
       `sinoptico-${node.id}`,
@@ -158,7 +159,7 @@ export function renderSynoptic(data, ctx) {
       addLines(svg, ['—'], {
         x: xs + sp(18),
         y: top + headerHeight + rowHeight / 2 + sp(9),
-        'font-size': fs(square ? 24 : 28),
+        'font-size': fs(square ? SQUARE_TYPE.node : TYPE.detail),
         fill: COLORS.grey
       }, childLineH);
       continue;
@@ -320,10 +321,10 @@ export function renderVenn(data, ctx) {
       stroke: color, 'stroke-width': sw(2)
     }));
     const [x, y] = setLabelPositions[index];
-    const size = fs(30);
+    const size = fs(square ? SQUARE_TYPE.node : TYPE.node);
     const lineHeight = fs(34);
     const lines = (square ? wrapMore : wrapLines)(ctx, set.label, size, sp(square ? 170 : 240), 700);
-    const noteSize = fs(22);
+    const noteSize = fs(square ? SQUARE_TYPE.detail : TYPE.detail);
     const cardTextWidth = Math.max(
       ...lines.map((line) => ctx.measure(line, size, 700)),
       set.note ? ctx.measure(set.note, noteSize, 400) : 0
@@ -362,8 +363,8 @@ export function renderVenn(data, ctx) {
   for (const intersection of intersections) {
     const anchor = anchors[intersection.region];
     if (!anchor) continue;
-    const size = fs(23);
-    const lineHeight = fs(29);
+    const size = fs(square ? SQUARE_TYPE.detail : TYPE.detail);
+    const lineHeight = fs(30);
     const lines = (square ? wrapMore : wrapLines)(ctx, intersection.label, size, sp(square ? 120 : 150), 500);
     const textWidth = Math.max(...lines.map((line) => ctx.measure(line, size, 500)));
     const chipWidth = textWidth + sp(24);
@@ -416,7 +417,7 @@ export function renderFishbone(data, ctx) {
   }));
 
   const headWidth = sp(square ? 230 : 394);
-  const headSize = fitWordSize(ctx, data.problem || '', fs(square ? 23 : 28), headWidth - sp(square ? 40 : 64), 700);
+  const headSize = fitWordSize(ctx, data.problem || '', fs(square ? SQUARE_TYPE.node : TYPE.node), headWidth - sp(square ? 40 : 64), 700);
   const headLineH = fs(square ? 30 : 38);
   const headLines = (square ? wrapMore : wrapLines)(ctx, data.problem || '', headSize, headWidth - sp(square ? 40 : 64), 700);
   const headHeight = Math.max(sp(square ? 100 : 130), headLines.length * headLineH + sp(square ? 36 : 44));
@@ -448,8 +449,8 @@ export function renderFishbone(data, ctx) {
     categories.forEach((category, index) => {
       const cxBand = start + band * (index + 0.5);
       const above = index % 2 === 0;
-      const labelSize = fitWordSize(ctx, category.name, fs(22), band - sp(24), 700);
-      const labelLineH = Math.max(fs(20), Math.round(labelSize * 1.2));
+      const labelSize = fitWordSize(ctx, category.name, fs(SQUARE_TYPE.node), band - sp(24), 700);
+      const labelLineH = Math.max(fs(SQUARE_TYPE.detail), Math.round(labelSize * 1.2));
       const labelLines = wrapMore(ctx, category.name, labelSize, band - sp(24), 700);
       const labelWidth = Math.max(...labelLines.map((line) => ctx.measure(line, labelSize, 700))) + sp(20);
       const labelHeight = labelLines.length * labelLineH + sp(14);
@@ -486,7 +487,7 @@ export function renderFishbone(data, ctx) {
         const height = lines.length * lineHBase + sp(8);
         return { causeLabel, causeDetails, lines, width, height, fontSize: fittedSize, lineH: lineHBase };
       });
-      let fontSize = fs(18);
+      let fontSize = fs(SQUARE_TYPE.detail);
       let lineH = fs(22);
       const maxWidth = band - sp(26);
       let causeBoxes = buildBoxes(fontSize, lineH, maxWidth);
@@ -496,7 +497,7 @@ export function renderFishbone(data, ctx) {
         : (catY - labelHeight / 2 - sp(16)) - (spineY + sp(26));
       let total = causeBoxes.reduce((sum, b) => sum + b.height, 0) + gap * Math.max(0, causeBoxes.length - 1);
       if (total > available) {
-        fontSize = fs(16);
+        fontSize = fs(SQUARE_TYPE.source);
         lineH = fs(20);
         causeBoxes = buildBoxes(fontSize, lineH, maxWidth);
         total = causeBoxes.reduce((sum, b) => sum + b.height, 0) + gap * Math.max(0, causeBoxes.length - 1);
@@ -550,7 +551,7 @@ export function renderFishbone(data, ctx) {
       fill: 'none', stroke: COLORS.line, 'stroke-width': sw(2.2)
     }));
 
-    const labelSize = fs(square ? 22 : 27);
+    const labelSize = fs(square ? SQUARE_TYPE.node : TYPE.node);
     const labelLineH = fs(square ? 26 : 30);
     const labelLines = (square ? wrapMore : wrapLines)(ctx, category.name, labelSize, sp(square ? 150 : 230), 700);
     const labelWidth = Math.max(...labelLines.map((line) => ctx.measure(line, labelSize, 700))) + sp(square ? 22 : 30);
@@ -582,14 +583,14 @@ export function renderFishbone(data, ctx) {
       const py = point.y;
       const causeLabel = typeof cause === 'string' ? cause : cause.label;
       const causeDetails = typeof cause === 'string' ? null : cause.details;
-      const causeSize = fs(square ? 18 : 22);
-      const causeLineH = fs(square ? 24 : 26);
+      const causeSize = fs(square ? SQUARE_TYPE.source : TYPE.detail);
+      const causeLineH = fs(square ? 24 : 30);
       const causeLines = square
         ? wrapMore(ctx, causeLabel, causeSize, sp(130), 400)
         : [causeLabel];
       const causeTextWidth = Math.max(...causeLines.map((line) => ctx.measure(line, causeSize, 400)));
       const boxWidth = causeTextWidth + sp(22);
-      const boxHeight = square ? causeLines.length * causeLineH + sp(8) : sp(34);
+      const boxHeight = square ? causeLines.length * causeLineH + sp(8) : sp(40);
       let boxRight = px - sp(square ? 60 : 144);
       const edge = square ? sp(22) : margin;
       if (boxRight - boxWidth < edge) boxRight = edge + boxWidth;
@@ -694,9 +695,9 @@ function renderSquareMindMap(data, ctx) {
     mixHex(COLORS.accent, COLORS.grey, 0.55)
   ];
 
-  const rootLines = wrapMore(ctx, data.root || '', fitWordSize(ctx, data.root || '', fs(24), sp(190), 700), sp(190), 700);
-  const rootSize = fitWordSize(ctx, data.root || '', fs(24), sp(190), 700);
-  const rootLineHeight = Math.max(fs(24), Math.round(rootSize * 1.25));
+  const rootLines = wrapMore(ctx, data.root || '', fitWordSize(ctx, data.root || '', fs(SQUARE_TYPE.lead), sp(190), 700), sp(190), 700);
+  const rootSize = fitWordSize(ctx, data.root || '', fs(SQUARE_TYPE.lead), sp(190), 700);
+  const rootLineHeight = Math.round(rootSize * 1.25);
   const rootTextWidth = Math.max(...rootLines.map((line) => ctx.measure(line, rootSize, 700)));
   const rootRx = Math.min(sp(190), Math.max(sp(120), rootTextWidth / 2 + sp(44)));
   const rootTextHeight = (rootLines.length - 1) * rootLineHeight + rootSize;
@@ -715,8 +716,8 @@ function renderSquareMindMap(data, ctx) {
   branches.forEach((branch, index) => {
     const angle = -Math.PI / 2 + Math.PI / count + index * (2 * Math.PI / count);
     const color = branch.color || palette[index % palette.length];
-    const size = fitWordSize(ctx, branch.label, fs(21), sp(150), 700);
-    const lineHeight = Math.max(fs(21), Math.round(size * 1.24));
+    const size = fitWordSize(ctx, branch.label, fs(SQUARE_TYPE.node), sp(150), 700);
+    const lineHeight = Math.round(size * 1.24);
     const lines = wrapMore(ctx, branch.label, size, sp(150), 700);
     const textWidth = Math.max(...lines.map((line) => ctx.measure(line, size, 700)));
     const width = Math.max(sp(140), textWidth + sp(32));
@@ -735,8 +736,8 @@ function renderSquareMindMap(data, ctx) {
       const childAngle = angle + offset;
       const childLabel = typeof child === 'string' ? child : child.label;
       const childDetails = typeof child === 'string' ? null : child.details;
-      const childSize = fitWordSize(ctx, childLabel, fs(18), sp(150), 500);
-      const childLineHeight = Math.max(fs(18), Math.round(childSize * 1.24));
+      const childSize = fitWordSize(ctx, childLabel, fs(SQUARE_TYPE.detail), sp(150), 500);
+      const childLineHeight = Math.round(childSize * 1.24);
       const childLines = wrapMore(ctx, childLabel, childSize, sp(150), 500);
       const cText = Math.max(...childLines.map((line) => ctx.measure(line, childSize, 500)));
       const cWidth = Math.max(sp(100), cText + sp(24));
@@ -886,8 +887,8 @@ export function renderMindMap(data, ctx) {
   svg.append(edgeLayer);
 
   for (const item of items) {
-    const size = fs(square ? 22 : 26);
-    const lineHeight = fs(square ? 28 : 32);
+    const size = fs(square ? SQUARE_TYPE.node : TYPE.node);
+    const lineHeight = fs(square ? 30 : 34);
     const lines = (square ? wrapMore : wrapLines)(ctx, item.branch.label, size, sp(square ? 150 : 200), 700);
     const textWidth = Math.max(...lines.map((line) => ctx.measure(line, size, 700)));
     const width = Math.max(sp(square ? 150 : 200), textWidth + sp(square ? 32 : 44));
@@ -911,7 +912,7 @@ export function renderMindMap(data, ctx) {
     svg.append(branch);
 
     item.childItems.forEach((child, childIndex) => {
-      const childSize = fs(square ? 20 : 24);
+      const childSize = fs(square ? SQUARE_TYPE.detail : TYPE.detail);
       const childLineHeight = fs(square ? 26 : 30);
       const childLines = (square ? wrapMore : wrapLines)(ctx, child.label, childSize, sp(square ? 150 : 210), 500);
       const group = svgElement('g', ctx.detailAttrs(
@@ -937,7 +938,7 @@ export function renderMindMap(data, ctx) {
   }
 
   if (data.root) {
-    const rootSize = fs(square ? 32 : 40);
+    const rootSize = fs(square ? SQUARE_TYPE.lead : TYPE.lead);
     const rootLineHeight = fs(square ? 38 : 44);
     const rootLines = (square ? wrapMore : wrapLines)(ctx, data.root, rootSize, sp(square ? 230 : 300), 700);
     const rootWidth = Math.max(...rootLines.map((line) => ctx.measure(line, rootSize, 700)));

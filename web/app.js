@@ -1,5 +1,6 @@
 import { THEMES, applyTheme } from './core/themes.js';
 import { STYLES, resolveStyle } from './core/styles.js';
+import { TYPE, SQUARE_TYPE } from './core/type.js';
 import { DETAIL_OVERLAYS } from './views/details.js';
 import { encodeSharePayload, decodeSharePayload } from './editor/share.js';
 import { buildQrSvg } from './editor/share-qr.js';
@@ -338,7 +339,7 @@ function splitTextMore(text, size, maxWidth = 300, weight = 400, style = 'normal
 function addText(parent, text, attributes = {}) {
   const element = svgElement('text', {
     'font-family': BODY_FONT,
-    'font-size': fs(30),
+    'font-size': fs(TYPE.node),
     fill: COLORS.ink,
     ...attributes
   }, text);
@@ -373,7 +374,7 @@ function createBaseSvg(view, title, subtitle, description, data, margin = sp(MAR
       x: margin,
       y: sp(152),
       'font-family': TITLE_FONT,
-      'font-size': fs(64),
+      'font-size': fs(TYPE.title),
       'font-weight': 400,
       fill: COLORS.ink
     }, title)
@@ -384,7 +385,7 @@ function createBaseSvg(view, title, subtitle, description, data, margin = sp(MAR
       x: margin,
       y: sp(204),
       'font-family': BODY_FONT,
-      'font-size': fs(32),
+      'font-size': fs(TYPE.node),
       fill: COLORS.grey
     }, subtitle));
   }
@@ -392,19 +393,19 @@ function createBaseSvg(view, title, subtitle, description, data, margin = sp(MAR
   addText(svg, data.source.citation, {
     x: margin,
     y: HEIGHT - sp(40),
-    'font-size': fs(20),
+    'font-size': fs(TYPE.source),
     fill: COLORS.grey
   });
   addText(svg, footerText(data), {
     x: WIDTH - margin,
     y: HEIGHT - sp(40),
-    'font-size': fs(20),
+    'font-size': fs(TYPE.source),
     'text-anchor': 'end',
     fill: COLORS.accent
   });
   // Zona libre entre el encabezado y la cita, para vistas que ajustan su dibujo.
   svg.contentTop = (subtitle ? sp(204) : sp(152)) + sp(80);
-  svg.contentBottom = HEIGHT - sp(40) - fs(20) - sp(24);
+  svg.contentBottom = HEIGHT - sp(40) - fs(TYPE.source) - sp(24);
   return svg;
 }
 
@@ -432,7 +433,7 @@ function createSquareBaseSvg(view, title, subtitle, description, data, margin = 
     svgElement('desc', { id: `${view}-description` }, description),
     svgElement('rect', { width, height, fill: COLORS.paper })
   );
-  const titleSize = fs(48);
+  const titleSize = fs(SQUARE_TYPE.title);
   const titleLineHeight = fs(54);
   const titleLines = splitText(title, titleSize, width - 2 * margin, 400);
   const titleY = sp(112);
@@ -442,7 +443,7 @@ function createSquareBaseSvg(view, title, subtitle, description, data, margin = 
   }, titleLineHeight);
   let nextY = titleY + (titleLines.length - 1) * titleLineHeight;
   if (subtitle) {
-    const subtitleSize = fs(28);
+    const subtitleSize = fs(SQUARE_TYPE.node);
     const subtitleLineHeight = fs(34);
     const subtitleLines = splitText(subtitle, subtitleSize, width - 2 * margin, 400);
     const subtitleY = nextY + sp(46);
@@ -452,8 +453,8 @@ function createSquareBaseSvg(view, title, subtitle, description, data, margin = 
     }, subtitleLineHeight);
     nextY = subtitleY + (subtitleLines.length - 1) * subtitleLineHeight;
   }
-  const citeSize = fs(18);
-  const brandSize = fs(18);
+  const citeSize = fs(SQUARE_TYPE.source);
+  const brandSize = fs(SQUARE_TYPE.source);
   const brand = footerText(data);
   const brandWidth = measure(brand, brandSize, 500);
   const footerMax = width - 2 * margin - brandWidth - sp(28);
@@ -468,7 +469,7 @@ function createSquareBaseSvg(view, title, subtitle, description, data, margin = 
     'font-size': brandSize, 'text-anchor': 'end', fill: COLORS.accent
   });
   svg.contentTop = nextY + sp(72);
-  svg.contentBottom = footerBase - (citationLines.length - 1) * fs(24) - fs(18) - sp(24);
+  svg.contentBottom = footerBase - (citationLines.length - 1) * fs(24) - citeSize - sp(24);
   return svg;
 }
 
@@ -554,9 +555,8 @@ function prepareMapNodes(data, margin, layout = null) {
     margin + (WIDTH - 2 * margin) * (17 / 24)
   ];
   const nodes = data.nodes.map((node) => {
-    const size = layout
-      ? fs(node.level === 2 ? layout.leafSize : node.level === 0 ? layout.rootSize : layout.branchSize)
-      : fs(node.level === 2 ? 30 : node.level === 0 ? 36 : 34);
+    const level = node.level === 2 ? 'detail' : node.level === 0 ? 'lead' : 'node';
+    const size = fs((layout ? SQUARE_TYPE : TYPE)[level]);
     const weight = node.level < 2 ? 600 : 400;
     const textMax = layout
       ? (node.level === 2 ? layout.leafTextWidth : node.level === 0 ? layout.rootTextWidth : layout.branchTextWidth)
@@ -701,10 +701,10 @@ function drawMapEdges(svg, data, byId, margin, options = {}) {
 
     if (edge.label) {
       if (options.square) {
-        const size = fs(13);
+        const size = fs(SQUARE_TYPE.source);
         const maxWidth = Math.max(sp(30), gapWidth - sp(22));
         const lines = splitTextMore(edge.label, size, maxWidth, 500);
-        const labelLineH = fs(16);
+        const labelLineH = fs(20);
         const width = Math.max(...lines.map((line) => measure(line, size, 500))) + sp(8);
         const labelHeight = lines.length * labelLineH + sp(6);
         const x = labelPoint.x;
@@ -728,7 +728,7 @@ function drawMapEdges(svg, data, byId, margin, options = {}) {
           }, line));
         });
       } else {
-        const size = fs(22);
+        const size = fs(TYPE.source);
         const width = measure(edge.label, size) + sp(22);
         const labelHeight = sp(36);
         labelLayer.append(
@@ -835,8 +835,8 @@ function prepareTimelineLabels(events, range, margin, square = false) {
   const lanes = { above: [], below: [] };
   const yearLanes = [];
   return events.map((event, index) => {
-    const authorSize = fs(square ? 23 : 26);
-    const workSize = fs(square ? 21 : 24);
+    const authorSize = fs(square ? SQUARE_TYPE.node : TYPE.node);
+    const workSize = fs(square ? SQUARE_TYPE.detail : TYPE.detail);
     const workLineHeight = fs(square ? 28 : 32);
     const workLines = event.work
       ? (square ? splitTextMore : splitText)(event.work, workSize, sp(square ? 210 : 280), 400, 'italic')
@@ -863,7 +863,7 @@ function prepareTimelineLabels(events, range, margin, square = false) {
     );
     while (lanes[side][lane]?.some(overlaps)) lane += 1;
 
-    const yearSize = fs(24);
+    const yearSize = fs(TYPE.detail);
     const yearWidth = measure(String(event.year), yearSize, 600);
     let yearLane = 0;
     const yearOverlaps = (other) => (
@@ -917,7 +917,7 @@ function drawTimelineAxis(svg, range, margin) {
 
 // Se dibujan después de los hitos para que las líneas no atraviesen los años.
 function drawTimelineYears(svg, range, margin) {
-  const size = fs(20);
+  const size = fs(TYPE.source);
   for (let year = range.start; year < range.end; year += range.step) {
     const x = timelineX(year, range, margin);
     const label = String(year);
@@ -1009,7 +1009,7 @@ function drawTimelineEvent(svg, event, range, margin, data, index, options = {})
       'stroke-width': sw(1.2)
     })
   );
-  const eventYearSize = fs(24);
+  const eventYearSize = fs(TYPE.detail);
   const eventYearWidth = measure(String(event.year), eventYearSize, 600);
   const eventYearY = axisY + sp(44) + event.yearLane * sp(38);
   group.append(svgElement('rect', {
@@ -1094,8 +1094,8 @@ function renderComparison(data, options = {}) {
   const headerBottom = sp(square ? 392 : 390);
   const footerTop = HEIGHT - sp(square ? 140 : 80);
   const rowHeight = Math.min(sp(square ? 120 : 130), (footerTop - headerBottom) / data.rows.length);
-  const headingSize = fs(square ? 25 : 30);
-  const cellSize = fs(square ? 22 : 30);
+  const headingSize = fs(square ? SQUARE_TYPE.node : TYPE.node);
+  const cellSize = fs(square ? SQUARE_TYPE.detail : TYPE.node);
   const cellLineH = fs(square ? 28 : 38);
   const cellPad = sp(square ? 16 : 24);
 
@@ -1113,12 +1113,12 @@ function renderComparison(data, options = {}) {
     if (square) {
       const maxWidth = (index === 0 ? firstColumn : authorColumn) - sp(index === 0 ? 8 : 18);
       const headingLines = splitTextMore(heading, headingSize, maxWidth, 600);
-      const lineHeight = fs(26);
+      const lineHeight = Math.round(headingSize * 1.15);
       const blockHeight = headingLines.length * lineHeight;
       addLines(svg, headingLines, {
         x: headingX,
         y: tableTop + (headerBottom - tableTop - blockHeight) / 2 + headingSize * 0.8,
-        'font-size': fs(index === 0 ? headingSize : headingSize),
+        'font-size': headingSize,
         'font-weight': 600,
         role: 'columnheader'
       }, lineHeight);
@@ -1126,7 +1126,7 @@ function renderComparison(data, options = {}) {
       addText(svg, heading, {
         x: headingX,
         y: tableTop + sp(54),
-        'font-size': fs(index === 0 ? headingSize : headingSize + 2),
+        'font-size': headingSize,
         'font-weight': 600,
         role: 'columnheader'
       });
@@ -1241,12 +1241,12 @@ function showMessage(title, detail) {
     x: margin,
     y: sp(180),
     'font-family': TITLE_FONT,
-    'font-size': fs(64)
+    'font-size': fs(TYPE.title)
   });
   addText(svg, detail, {
     x: margin,
     y: sp(244),
-    'font-size': fs(28),
+    'font-size': fs(TYPE.node),
     fill: COLORS.grey
   });
   stage.replaceChildren(svg);

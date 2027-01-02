@@ -334,7 +334,7 @@ const segments = (points) => points.slice(1).map((point, i) => [points[i], point
 
 /** Pone cada etiqueta sobre un tramo propio, lo más cerca posible del origen. */
 function placeLabels(edges, paths, nodes, measure, style) {
-  const size = Math.round(21 * style.font);
+  const size = Math.round(20 * style.font);
   const placed = [];
   let blocked = 0;
   const labels = edges.map((edge, i) => {
