@@ -121,6 +121,8 @@ Render: `node cli/trama-render.mjs --trama <archivo.trama> --view arquitectura -
 
 ### Límites
 
+- En los temas p1 a p4, el título va en dos colores solo si tiene espacio, guion o mayúscula interna
+  (`mermaid-pele`, `OneDrop`); si no, va en uno.
 - Las flechas van solo de izquierda a derecha, y no pueden atravesar otra caja.
 - Solo 16:9 está comprobado.
 - Máximo 5 cajas por columna, 3 rutas, 4 insignias, 4 entradas de leyenda, 3 cifras y 4 límites.

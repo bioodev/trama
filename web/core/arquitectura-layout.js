@@ -38,6 +38,19 @@ function fit(text, width, size, minSize, mono = false, maxLines = 2) {
   }
 }
 
+/**
+ * Dos partes para el título en dos tonos, cortando solo en un espacio, guion o mayúscula interna
+ * (la separación más cercana al centro). Sin separación, una sola parte.
+ */
+export function splitTitle(title) {
+  const cuts = [...title.matchAll(/[\s_-]+|(?<=\p{Ll})(?=\p{Lu})/gu)]
+    .map((match) => match.index + match[0].length)
+    .filter((cut) => cut >= 2 && title.length - cut >= 2);
+  if (!cuts.length) return [title];
+  const cut = cuts.reduce((a, b) => (Math.abs(b - title.length / 2) < Math.abs(a - title.length / 2) ? b : a));
+  return [title.slice(0, cut), title.slice(cut)];
+}
+
 function crosses([x1, y1], [x2, y2], box) {
   return Math.min(x1, x2) < box.x + box.w && Math.max(x1, x2) > box.x
     && Math.min(y1, y2) < box.y + box.h && Math.max(y1, y2) > box.y;

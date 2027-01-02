@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { layout, estimate } from '../web/core/arquitectura-layout.js';
+import { layout, estimate, splitTitle } from '../web/core/arquitectura-layout.js';
 import { validateData } from '../web/core/trama.mjs';
 
 const load = () => JSON.parse(fs.readFileSync(new URL('../web/data/arquitectura.json', import.meta.url), 'utf8'));
@@ -88,4 +88,12 @@ test('un ícono llamado como una propiedad de objeto es desconocido', () => {
   const data = load();
   data.nodes[0].icon = 'constructor';
   assert.match(validateData(data).warnings.join(), /ícono desconocido/i);
+});
+
+test('el título va en dos tonos solo si tiene una separación visible', () => {
+  assert.deepEqual(splitTitle('mermaid-pele'), ['mermaid-', 'pele']);
+  assert.deepEqual(splitTitle('One Drop'), ['One ', 'Drop']);
+  assert.deepEqual(splitTitle('OneDrop'), ['One', 'Drop']);
+  assert.deepEqual(splitTitle('Mapa de ideas'), ['Mapa ', 'de ideas']);
+  for (const title of ['Trama', 'onedrop', 'iOS', 'Plan B', '']) assert.deepEqual(splitTitle(title), [title]);
 });

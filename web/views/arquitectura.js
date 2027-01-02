@@ -1,6 +1,6 @@
 // Dibujo SVG del diagrama de arquitectura. Todos los colores salen del tema.
 
-import { layout } from '../core/arquitectura-layout.js';
+import { layout, splitTitle } from '../core/arquitectura-layout.js';
 import { ICONS } from '../core/icons.js';
 
 const SANS = 'Ubuntu, system-ui, "Helvetica Neue", Arial, sans-serif';
@@ -69,9 +69,10 @@ export function renderArchitecture(data, ctx) {
     const line = title.lines[0] || '';
     const heading = text(titleX, 94, header ? '' : line, title.size, theme.accent, { mono: true, weight: 700 });
     if (header) {
-      // Dos tonos, como el logotipo de las paletas.
-      const half = Math.ceil(line.length / 2);
-      heading.append(el('tspan', {}, line.slice(0, half)), el('tspan', { fill: theme.routes[0] }, line.slice(half)));
+      // Dos tonos, como el logotipo de las paletas, sin partir palabras.
+      const [first, second] = splitTitle(line);
+      heading.append(el('tspan', {}, first));
+      if (second) heading.append(el('tspan', { fill: theme.routes[0] }, second));
     }
     text(titleX, 134, subtitle.lines[0] || '', subtitle.size, theme.grey);
     const colors = [theme.accent, theme.routes[0], theme.routes[2]];
