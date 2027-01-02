@@ -1,3 +1,4 @@
+import { SERIF, SANS } from '../core/fonts.js';
 import * as THREE from '../vendor/three.module.js';
 
 const COLORS = {
@@ -24,8 +25,6 @@ export function setDepthTheme(theme) {
   SIDE = theme.side;
 }
 
-const SERIF = 'Georgia, "Times New Roman", serif';
-const SANS = 'system-ui, "Helvetica Neue", Arial, sans-serif';
 const LEVEL_X = [0, 660, 1320];
 const LEVEL_Z = [0, -160, -320];
 const GAP = 112;

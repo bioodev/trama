@@ -1,3 +1,8 @@
+@font-face { font-family: 'Trama Serif'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(./vendor/fonts/source-serif-4-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Trama Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(./vendor/fonts/source-sans-3-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Trama Sans'; font-style: italic; font-weight: 200 800; font-display: swap; src: url(./vendor/fonts/source-sans-3-latin-wght-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Trama Mono'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(./vendor/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); }
+
 :root {
   color-scheme: light;
   --paper: #F7F4EE;
@@ -11,8 +16,8 @@
   --z-header: 40;
   --z-menu: 50;
   --z-dialog: 100;
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-body: system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-display: 'Trama Serif', Georgia, serif;
+  --font-body: 'Trama Sans', system-ui, sans-serif;
   font-family: var(--font-body);
   background: var(--paper);
   color: var(--ink);

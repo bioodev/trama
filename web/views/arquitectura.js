@@ -2,9 +2,8 @@
 
 import { layout, splitTitle } from '../core/arquitectura-layout.js';
 import { ICONS } from '../core/icons.js';
+import { SANS, MONO } from '../core/fonts.js';
 
-const SANS = 'Ubuntu, system-ui, "Helvetica Neue", Arial, sans-serif';
-const MONO = '"JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace';
 
 /**
  * Devuelve el SVG del diagrama.

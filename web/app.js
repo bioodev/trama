@@ -1,6 +1,7 @@
 import { THEMES, applyTheme } from './core/themes.js';
 import { STYLES, resolveStyle } from './core/styles.js';
 import { TYPE, SQUARE_TYPE } from './core/type.js';
+import { SERIF, SANS, fontCss, loadFonts } from './core/fonts.js';
 import { DETAIL_OVERLAYS } from './views/details.js';
 import { encodeSharePayload, decodeSharePayload } from './editor/share.js';
 import { buildQrSvg } from './editor/share-qr.js';
@@ -18,8 +19,8 @@ const COLORS = {
   grey: '#5C554B',
   line: '#8C8377'
 };
-const TITLE_FONT = 'Georgia, "Times New Roman", serif';
-const BODY_FONT = 'system-ui, "Helvetica Neue", Arial, sans-serif';
+const TITLE_FONT = SERIF;
+const BODY_FONT = SANS;
 const ROUTES = new Set(['mapa', 'mental', 'tiempo', 'comparar', 'tresd', 'sinoptico', 'flujo', 'venn', 'espina', 'arquitectura']);
 const EXPORT_ASPECTS = {
   '16:9': { width: 1920, height: 1080 },
@@ -103,6 +104,7 @@ let zoomView = null;
 let hintTimer = null;
 let panState = null;
 const detailRegistry = new Map();
+const fontsReady = loadFonts();
 
 function makeDetail(title, details, data) {
   const safeTitle = String(title || data?.title || 'Detalle');
@@ -1278,6 +1280,7 @@ async function renderRoute() {
 
   try {
     const data = editorOverride ? editorOverride.data : await loadRouteData(view);
+    await fontsReady;
     if (sequence !== renderSequence) return;
     currentData = data;
     detailRegistry.clear();
@@ -1592,9 +1595,12 @@ async function exportCurrentView() {
         : stage.querySelector(`svg[data-export-view="${activeView}"]`);
       if (!svg) throw new Error('La vista actual todavía no está disponible.');
       window.__tramaLastExport = { view: activeView, aspect, svg: svg.outerHTML };
-      if (format === 'svg') exportVector(svg, activeView, aspect);
-      else if (format === 'html') exportHtml(svg, activeView, aspect);
-      else await exportRaster(svg, activeView, aspect, format);
+      // Las fuentes van dentro del archivo: sin esto cada equipo usaría las suyas.
+      const embedded = svg.cloneNode(true);
+      embedded.prepend(svgElement('style', {}, await fontCss(svg.outerHTML)));
+      if (format === 'svg') exportVector(embedded, activeView, aspect);
+      else if (format === 'html') exportHtml(embedded, activeView, aspect);
+      else await exportRaster(embedded, activeView, aspect, format);
     }
     status.textContent = `Descarga ${filename} iniciada.`;
   } catch (error) {
