@@ -4,7 +4,8 @@
 Mejorar el diagrama de flujo, la tipografía de todos los diagramas y la interfaz del visor.
 
 ## Hecho
-En la rama `flujo-layout`, local (sin push ni merge a `main`):
+En `main` y publicado (rama `flujo-layout` integrada):
+- README con logo en tarjeta y ejemplo renderizado; capturas al día.
 - Flujo con motor propio (`web/core/flujo-layout.js`): orden por camino más largo, retornos, flechas que
   rodean las cajas, etiquetas visibles y reducción con avisos.
 - Escala tipográfica común y fuentes incluidas, embebidas al exportar.
@@ -23,13 +24,13 @@ En la rama `flujo-layout`, local (sin push ni merge a `main`):
 
 ## Pendiente
 1. En celular (390 px) el diagrama abre en una zona vacía y no se puede alejar bajo 100 %.
-2. Decidir el merge de `flujo-layout` a `main`, que publica la demo.
-3. 9:16 con diseño vertical, color por tipo de nodo en los temas de serie y funciones nuevas (dirección horizontal,
+2. 9:16 con diseño vertical, color por tipo de nodo en los temas de serie y funciones nuevas (dirección horizontal,
    más formas, carriles).
-4. En 1:1 la letra de espina y de las palabras de enlace del mapa queda chica.
-5. En flujos con retornos y atajos las flechas todavía pueden cruzarse entre sí.
-6. El tema propio no llega al visor web ni a los enlaces compartidos; la arquitectura no tiene 1:1.
-7. La captura `docs/img/editor-y-diagrama.png` puede mostrar el diagrama anterior.
+3. En 1:1 la letra de espina y de las palabras de enlace del mapa queda chica.
+4. En flujos con retornos y atajos las flechas todavía pueden cruzarse entre sí.
+5. El tema propio no llega al visor web ni a los enlaces compartidos; la arquitectura no tiene 1:1.
+6. En el flujo, la caja final puede salir con letra más chica que las demás (visto en
+   `docs/img/ejemplo-flujo.png`).
 
 ## Callejones sin salida
 - Probar cambios de JavaScript en un puerto ya usado: el navegador entrega la versión en caché.

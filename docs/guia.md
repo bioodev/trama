@@ -2,6 +2,11 @@
 
 Cómo escribir, validar y exportar un diagrama, a mano o con un agente de IA.
 
+## Tipos
+
+Mapa conceptual (con vista en 3D), mapa mental, cuadro sinóptico, cuadro comparativo, línea de tiempo,
+diagrama de flujo, diagrama de Venn, espina de pescado y diagrama de arquitectura.
+
 ## Ciclo de trabajo
 
 1. **Escribir** un `.trama` (autoría humana) o un JSON con `details` cuando el tipo lo necesite.
@@ -13,10 +18,10 @@ Cómo escribir, validar y exportar un diagrama, a mano o con un agente de IA.
 
 ## MCP
 
-Servidor `trama` (stdio, 8 tools, sin dependencias):
+Servidor `trama` (stdio, 8 tools, sin dependencias). Lo arranca el cliente con:
 
 ```bash
-npm test
+node mcp/server.mjs
 ```
 
 Herramientas: `trama_to_json`, `trama_from_json`, `trama_validate`, `trama_save`, `trama_list`,
@@ -112,8 +117,7 @@ hay que revisar; no es un render aprobado.
 
 - Tamaños: la escala de `web/core/type.js` (título, idea central, nodo, detalle y fuente). Arquitectura
   es más densa y tiene los suyos.
-- Fuentes: Source Serif 4 en títulos, Source Sans 3 en el resto y JetBrains Mono en los detalles de
-  arquitectura. Están en `web/vendor/fonts/` (subconjunto latino) y van embebidas en SVG y HTML.
+- Fuentes: Source Serif 4 en títulos y Source Sans 3 en el resto. Están en `web/vendor/fonts/` (subconjunto latino) y van embebidas en SVG y HTML.
 - Otros alfabetos usan la fuente del equipo.
 
 ## Arquitectura (`tipo: arquitectura`)

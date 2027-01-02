@@ -1,0 +1,11 @@
+trama 1
+id: publicar-cambio
+tipo: flujo
+titulo: Publicar un cambio
+fuente: Ejemplo de uso del README.
+
+nodo inicio [inicio] Escribir el .trama
+nodo paso [proceso] Validar con parseTrama
+nodo fin [fin] Publicar
+inicio -> paso
+paso -> fin
