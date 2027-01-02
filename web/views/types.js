@@ -273,7 +273,7 @@ export function renderVenn(data, ctx) {
   const sets = data.sets || [];
   const intersections = data.intersections || [];
   const three = sets.length >= 3;
-  const radius = square ? (three ? 250 : 260) : (three ? 320 : 350);
+  const radius = square ? (three ? 250 : 260) : (three ? 290 : 340);
   const circles = square
     ? (three
       ? [
@@ -287,13 +287,13 @@ export function renderVenn(data, ctx) {
         ])
     : (three
       ? [
-          { cx: 670, cy: 490, r: radius },
-          { cx: 1250, cy: 490, r: radius },
-          { cx: 960, cy: 680, r: radius }
+          { cx: 700, cy: 530, r: radius },
+          { cx: 1220, cy: 530, r: radius },
+          { cx: 960, cy: 700, r: radius }
         ]
       : [
-          { cx: 670, cy: 560, r: radius },
-          { cx: 1250, cy: 560, r: radius }
+          { cx: 670, cy: 590, r: radius },
+          { cx: 1250, cy: 590, r: radius }
         ]);
 
   // Un color por conjunto, tomado del tema activo (routes); el relleno es translúcido
@@ -304,7 +304,7 @@ export function renderVenn(data, ctx) {
   const fills = ['0.2', '0.2', '0.2'];
   const setLabelPositions = square
     ? (three ? [[300, 300], [780, 300], [540, 800]] : [[300, 320], [780, 320]])
-    : (three ? [[670, 265], [1250, 265], [960, 882]] : [[670, 300], [1250, 300]]);
+    : (three ? [[690, 335], [1230, 335], [960, 895]] : [[670, 345], [1250, 345]]);
   sets.slice(0, circles.length).forEach((set, index) => {
     const circle = circles[index];
     const group = svgElement('g', ctx.detailAttrs(
@@ -329,7 +329,7 @@ export function renderVenn(data, ctx) {
       set.note ? ctx.measure(set.note, noteSize, 400) : 0
     );
     const cardWidth = cardTextWidth + sp(28);
-    const cardHeight = lines.length * lineHeight + (set.note ? noteSize + sp(8) : 0) + sp(18);
+    const cardHeight = lines.length * lineHeight + (set.note ? noteSize + sp(20) : 0) + sp(18);
     group.append(svgElement('rect', {
       x: x - cardWidth / 2, y: y - size - sp(8),
       width: cardWidth, height: cardHeight, rx: sp(4),
@@ -357,8 +357,8 @@ export function renderVenn(data, ctx) {
       ? { ab: [540, 300], ac: [400, 600], bc: [680, 600], abc: [540, 480] }
       : { ab: [540, 520] })
     : (three
-      ? { ab: [960, 440], ac: [850, 665], bc: [1070, 665], abc: [960, 560] }
-      : { ab: [960, 560] });
+      ? { ab: [960, 478], ac: [855, 695], bc: [1065, 695], abc: [960, 595] }
+      : { ab: [960, 590] });
   for (const intersection of intersections) {
     const anchor = anchors[intersection.region];
     if (!anchor) continue;
@@ -529,7 +529,7 @@ export function renderFishbone(data, ctx) {
 
   const count = categories.length;
   const spacing = square ? sp(Math.min(250, 600 / Math.max(1, count - 0.4))) : sp(280);
-  const firstX = square ? sp(170) : 360;
+  const firstX = square ? sp(170) : 420;
   categories.forEach((category, index) => {
     const x = firstX + index * spacing;
     const above = index % 2 === 0;
@@ -591,7 +591,8 @@ export function renderFishbone(data, ctx) {
       const boxWidth = causeTextWidth + sp(22);
       const boxHeight = square ? causeLines.length * causeLineH + sp(8) : sp(34);
       let boxRight = px - sp(square ? 60 : 144);
-      if (square && boxRight - boxWidth < sp(22)) boxRight = sp(22) + boxWidth;
+      const edge = square ? sp(22) : margin;
+      if (boxRight - boxWidth < edge) boxRight = edge + boxWidth;
       const boxLeft = boxRight - boxWidth;
       const group = svgElement('g', ctx.detailAttrs(
         `espina-causa-${index}-${causeIndex}`,

@@ -1143,11 +1143,16 @@ function renderComparison(data, options = {}) {
 
   data.rows.forEach(({ criterion, cells }, rowIndex) => {
     const rowTop = headerBottom + rowIndex * rowHeight;
+    const wrapped = [criterion, ...cells].map((value, columnIndex) => {
+      const weight = columnIndex === 0 ? 600 : 400;
+      const maxWidth = columnIndex === 0 ? firstColumn - sp(square ? 16 : 24) : authorColumn - sp(square ? 28 : 48);
+      return (square ? splitTextMore : splitText)(value, cellSize, maxWidth, weight);
+    });
+    const firstLine = rowTop + (rowHeight - (Math.max(...wrapped.map((l) => l.length)) - 1) * cellLineH) / 2 + cellSize * 0.3;
     [criterion, ...cells].forEach((value, columnIndex) => {
       const size = cellSize;
       const weight = columnIndex === 0 ? 600 : 400;
-      const maxWidth = columnIndex === 0 ? firstColumn - sp(square ? 16 : 24) : authorColumn - sp(square ? 28 : 48);
-      const lines = square ? splitTextMore(value, size, maxWidth, weight) : splitText(value, size, maxWidth, weight);
+      const lines = wrapped[columnIndex];
       const title = columnIndex === 0
         ? criterion
         : `${data.columns[columnIndex - 1]} · ${criterion}`;
@@ -1166,9 +1171,7 @@ function renderComparison(data, options = {}) {
       }));
       addLines(cell, lines, {
         x: columns[columnIndex] + (columnIndex === 0 ? 0 : cellPad),
-        y: square
-          ? rowTop + (rowHeight - (lines.length - 1) * cellLineH) / 2 + size * 0.3
-          : rowTop + sp(61) - ((lines.length - 1) * cellLineH),
+        y: firstLine,
         'font-size': size,
         'font-weight': weight,
       }, cellLineH);
