@@ -284,7 +284,7 @@ function assignTracks(plans, count, space) {
       used[move.gap + 1] += 1;
     }
   }
-  const gaps = used.map((tracks, i) => (i === 0 && !tracks ? 0 : (40 + 18 * tracks) * space));
+  const gaps = used.map((tracks, i) => (i === 0 && !tracks ? 0 : (56 + 18 * tracks) * space));
   return { gaps, used };
 }
 

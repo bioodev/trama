@@ -63,7 +63,7 @@ coordenadas naturales; en pantalla se aplica `translate(offsetX, offsetY) scale(
    (separación 72 px).
 7. **Flechas:** solo tramos horizontales y verticales.
    - Los tramos horizontales van **solo en los huecos entre bandas**, cada arista en su propia pista;
-     el hueco mide `40 + 18 * pistas`.
+     el hueco mide `56 + 18 * pistas`.
    - Los tramos verticales van solo en la columna del propio nodo, en un punto ficticio o en el canal
      lateral. Por construcción ninguna flecha cruza una caja.
    - Decisión: la primera salida baja por el vértice inferior; las demás salen por un vértice lateral
