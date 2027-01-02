@@ -1,6 +1,7 @@
 import { THEMES, applyTheme } from './core/themes.js';
 import { STYLES, resolveStyle } from './core/styles.js';
 import { TYPE, SQUARE_TYPE } from './core/type.js';
+import { splitWords } from './core/words.js';
 import { SERIF, SANS, fontCss, loadFonts } from './core/fonts.js';
 import { DETAIL_OVERLAYS } from './views/details.js';
 import { encodeSharePayload, decodeSharePayload } from './editor/share.js';
@@ -285,7 +286,7 @@ function measure(text, size, weight = 400, style = 'normal') {
 
 function splitText(text, size, maxWidth = 300, weight = 400, style = 'normal') {
   if (measure(text, size, weight, style) <= maxWidth) return [text];
-  const words = text.split(/\s+/);
+  const words = splitWords(text);
   if (words.length < 2) return [text];
 
   let best = null;
@@ -303,7 +304,7 @@ function linesWidth(lines, size, weight = 400, style = 'normal') {
 }
 
 function splitTextMore(text, size, maxWidth = 300, weight = 400, style = 'normal') {
-  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const words = splitWords(text);
   if (!words.length) return [''];
   const lines = [];
   let current = '';
@@ -918,9 +919,10 @@ function drawTimelineAxis(svg, range, margin) {
 }
 
 // Se dibujan después de los hitos para que las líneas no atraviesen los años.
-function drawTimelineYears(svg, range, margin) {
+function drawTimelineYears(svg, range, margin, eventYears) {
   const size = fs(TYPE.source);
   for (let year = range.start; year < range.end; year += range.step) {
+    if (eventYears.has(year)) continue;
     const x = timelineX(year, range, margin);
     const label = String(year);
     const width = measure(label, size, 400);
@@ -941,6 +943,7 @@ function drawTimelineYears(svg, range, margin) {
       fill: COLORS.grey
     });
   }
+  if (eventYears.has(range.end)) return;
   const finalYear = String(range.end);
   const width = measure(finalYear, size, 400);
   svg.append(svgElement('rect', {
@@ -1069,7 +1072,7 @@ function renderTimeline(data, options = {}) {
     drawTimelineEvent(labelsLayer, event, range, margin, data, index, { square });
   });
   svg.append(labelsLayer);
-  drawTimelineYears(svg, range, margin);
+  drawTimelineYears(svg, range, margin, new Set(years));
   return svg;
 }
 
@@ -1496,6 +1499,19 @@ function createAspectSvg(svg, aspect) {
   return wrapper;
 }
 
+// El lienzo 3D solo tiene las cajas: título y cita se escriben encima al exportar.
+function drawExportCredits(canvas, data) {
+  const context = canvas.getContext('2d');
+  const margin = Math.round(canvas.width * 0.05);
+  context.textBaseline = 'alphabetic';
+  context.fillStyle = COLORS.ink;
+  context.font = `400 ${TYPE.title}px ${SERIF}`;
+  context.fillText(String(data?.title || ''), margin, margin + TYPE.title * 0.6, canvas.width - 2 * margin);
+  context.fillStyle = COLORS.grey;
+  context.font = `400 ${TYPE.source}px ${SANS}`;
+  context.fillText(String(data?.source?.citation || ''), margin, canvas.height - Math.round(margin * 0.4), canvas.width - 2 * margin);
+}
+
 function exportFileView(view) {
   return view === 'tresd' ? 'mapa-3d' : view;
 }
@@ -1581,6 +1597,7 @@ async function exportCurrentView() {
       if (format === 'svg') throw new Error('SVG no está disponible para la vista 3D; usa PNG, WebP o HTML.');
       if (!activeThree) throw new Error('La vista 3D no está disponible.');
       const out = createExportCanvas(activeThree.canvas, aspect);
+      drawExportCredits(out, currentData);
       if (format === 'html') {
         exportHtmlRaster(out.toDataURL('image/png'), activeView, aspect);
       } else {

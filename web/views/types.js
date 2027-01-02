@@ -2,6 +2,7 @@
 // Cada función recibe (data, ctx) donde ctx trae los helpers y colores de app.js.
 import { layoutFlow } from '../core/flujo-layout.js';
 import { TYPE, SQUARE_TYPE } from '../core/type.js';
+import { splitWords } from '../core/words.js';
 
 function wrapLines(ctx, text, size, maxWidth, weight = 400) {
   return ctx.splitText(String(text || ''), size, maxWidth, weight);
@@ -9,7 +10,7 @@ function wrapLines(ctx, text, size, maxWidth, weight = 400) {
 
 // Baja el tamaño justo para que la palabra más larga quepa sin partirla.
 function fitWordSize(ctx, text, size, maxWidth, weight = 400, minSize = 12) {
-  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const words = splitWords(text);
   if (!words.length) return size;
   let current = size;
   while (current > minSize && Math.max(...words.map((word) => ctx.measure(word, current, weight))) > maxWidth) {
@@ -20,7 +21,7 @@ function fitWordSize(ctx, text, size, maxWidth, weight = 400, minSize = 12) {
 
 // Reparte en tantas líneas haga falta para layouts 1:1 con columnas angostas.
 function wrapMore(ctx, text, size, maxWidth, weight = 400) {
-  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const words = splitWords(text);
   if (!words.length) return [''];
   const lines = [];
   let current = '';
@@ -80,6 +81,7 @@ export function renderSynoptic(data, ctx) {
   const headerLineH = fs(square ? 28 : 34);
   const childLineH = fs(square ? 30 : 34);
 
+  const headerNodes = svg.childNodes.length;
   if (root) {
     const group = svgElement('g', ctx.detailAttrs('sinoptico-root', root.label, root.details, data));
     addLines(group, (square ? wrapMore : wrapLines)(ctx, root.label, rootSize, sp(square ? 760 : 900), 700), {
@@ -99,8 +101,8 @@ export function renderSynoptic(data, ctx) {
     const childSize = fs(square ? SQUARE_TYPE.node : TYPE.detail);
     const wrappedChildren = children.map((child) => ({
       child,
-      lines: (square ? wrapMore : wrapLines)(ctx, child.label, childSize, colWidth - sp(square ? 28 : 44), 400),
-      size: childSize
+      lines: (square ? wrapMore : wrapLines)(ctx, child.label, fitWordSize(ctx, child.label, childSize, colWidth - sp(square ? 28 : 44)), colWidth - sp(square ? 28 : 44), 400),
+      size: fitWordSize(ctx, child.label, childSize, colWidth - sp(square ? 28 : 44))
     }));
     const maxLines = Math.max(1, ...wrappedChildren.map((item) => item.lines.length));
     return { node, xs, children, wrappedChildren, maxLines };
@@ -191,6 +193,13 @@ export function renderSynoptic(data, ctx) {
       }, childLineH);
       svg.append(row);
     });
+  }
+  const bottom = top + headerHeight + Math.max(...columns.map((c) => Math.max(1, c.children.length))) * rowHeight;
+  const spare = (svg.contentBottom ?? bottom) - bottom;
+  if (spare > 0) {
+    const table = svgElement('g', { transform: `translate(0 ${Math.round(spare / 2)})` });
+    table.append(...[...svg.childNodes].slice(headerNodes));
+    svg.append(table);
   }
   return svg;
 }
@@ -363,9 +372,10 @@ export function renderVenn(data, ctx) {
   for (const intersection of intersections) {
     const anchor = anchors[intersection.region];
     if (!anchor) continue;
-    const size = fs(square ? SQUARE_TYPE.detail : TYPE.detail);
-    const lineHeight = fs(30);
-    const lines = (square ? wrapMore : wrapLines)(ctx, intersection.label, size, sp(square ? 120 : 150), 500);
+    const maxWidth = sp(square ? 130 : 150);
+    const size = fitWordSize(ctx, intersection.label, fs(square ? SQUARE_TYPE.detail : TYPE.detail), maxWidth, 500);
+    const lineHeight = Math.round(size * 1.25);
+    const lines = (square ? wrapMore : wrapLines)(ctx, intersection.label, size, maxWidth, 500);
     const textWidth = Math.max(...lines.map((line) => ctx.measure(line, size, 500)));
     const chipWidth = textWidth + sp(24);
     const chipHeight = lines.length * lineHeight + sp(16);

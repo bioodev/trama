@@ -1,6 +1,6 @@
 // Dibujo SVG del diagrama de arquitectura. Todos los colores salen del tema.
 
-import { layout, splitTitle } from '../core/arquitectura-layout.js';
+import { layout, splitTitle, sizeToFit } from '../core/arquitectura-layout.js';
 import { ICONS } from '../core/icons.js';
 import { SANS, MONO } from '../core/fonts.js';
 
@@ -97,7 +97,7 @@ export function renderArchitecture(data, ctx) {
     }
     const titleColor = header ? theme.paper : color;
     if (zone.icon) icon(zone.icon, box.x + 22, box.y + 20, 30, titleColor);
-    text(box.x + (zone.icon ? 62 : 24), box.y + 41, zone.label, 17, titleColor, { mono: true, weight: 700 });
+    text(box.x + (zone.icon ? 62 : 24), box.y + 41, zone.label, sizeToFit(zone.label, box.w - 80, 20, 17, true), titleColor, { mono: true, weight: 700 });
   }
 
   function drawEdges() {
@@ -170,7 +170,7 @@ export function renderArchitecture(data, ctx) {
       data.legend.forEach((item, i) => {
         const y = top + 62 + i * 26;
         add('path', { d: `M${legendX} ${y}h38`, stroke: theme.routes[item.route - 1], 'stroke-width': 4 });
-        text(legendX + 52, y + 6, item.label, 16, theme.ink);
+        text(legendX + 52, y + 6, item.label, sizeToFit(item.label, 440, 18, 16), theme.ink);
       });
     }
     if (data.figures) {
@@ -179,7 +179,7 @@ export function renderArchitecture(data, ctx) {
         const x = figuresX + i * 195;
         if (item.icon) icon(item.icon, x, top + 58, 28, theme.zones[2]);
         text(x + 40, top + 80, item.value, 24, theme.zones[2], { mono: true, weight: 700 });
-        text(x + 40, top + 104, item.label, 15, theme.grey);
+        text(x + 40, top + 104, item.label, sizeToFit(item.label, 150, 18, 15), theme.grey);
       });
     }
     if (data.limits) {
@@ -187,7 +187,7 @@ export function renderArchitecture(data, ctx) {
       data.limits.forEach((item, i) => {
         const y = top + 62 + i * 26;
         if (item.icon) icon(item.icon, limitsX, y - 14, 18, theme.accent);
-        text(limitsX + 30, y, item.label, 16, theme.ink);
+        text(limitsX + 30, y, item.label, sizeToFit(item.label, geo.footer.right - 1240, 18, 16), theme.ink);
       });
     }
     const signature = [['github', data.author && `@${data.author}`], ['calendar-month-outline', data.date]]

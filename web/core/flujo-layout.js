@@ -1,5 +1,6 @@
 // Geometría del diagrama de flujo: función pura, sin DOM.
 // A diferencia de arquitectura, nunca falla por falta de espacio: devuelve avisos.
+import { splitWords } from './words.js';
 
 /** Ancho aproximado de un texto, para cuando no hay DOM que lo mida. */
 export function estimate(text, size) {
@@ -13,7 +14,7 @@ const WRAP = { decision: 300, other: 440 };
 function wrap(text, max, width) {
   const lines = [];
   let current = '';
-  for (const word of String(text || '').split(/\s+/).filter(Boolean)) {
+  for (const word of splitWords(text)) {
     const joined = current ? `${current} ${word}` : word;
     if (width(joined) <= max) { current = joined; continue; }
     if (current) lines.push(current);

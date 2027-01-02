@@ -51,6 +51,11 @@ export function splitTitle(title) {
   return [title.slice(0, cut), title.slice(cut)];
 }
 
+/** El tamaño grande si el texto cabe en una línea; si no, el de siempre. */
+export function sizeToFit(text, room, big, small, mono = false) {
+  return estimate(String(text), big, mono) <= room ? big : small;
+}
+
 function crosses([x1, y1], [x2, y2], box) {
   return Math.min(x1, x2) < box.x + box.w && Math.max(x1, x2) > box.x
     && Math.min(y1, y2) < box.y + box.h && Math.max(y1, y2) > box.y;
@@ -124,7 +129,7 @@ function placeNodes(data, zones, cardW) {
           w: cardW,
           h,
           title: fit(node.label, textW, 24, 17),
-          detail: fit(node.detail, textW, 16, 12, true)
+          detail: fit(node.detail, textW, sizeToFit(node.detail || '', textW, 18, 16, true), 12, true)
         });
       });
     }
