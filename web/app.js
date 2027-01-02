@@ -61,6 +61,7 @@ const shareButton = document.querySelector('#share-button');
 const shareModal = document.querySelector('#share-modal');
 const shareLink = document.querySelector('#share-link');
 const shareCopy = document.querySelector('#share-copy');
+const shareCopyLabel = document.querySelector('#share-copy-label');
 const shareQr = document.querySelector('#share-qr');
 const shareNote = document.querySelector('#share-note');
 const viewSelect = document.querySelector('#view-select');
@@ -1665,7 +1666,7 @@ async function openShareDialog(url) {
   shareNote.hidden = true;
   shareQr.hidden = false;
   shareQr.textContent = 'Generando código QR…';
-  shareCopy.textContent = 'Copiar';
+  shareCopyLabel.textContent = 'Copiar';
   if (!shareModal.open) shareModal.showModal();
 
   try {
@@ -1691,7 +1692,7 @@ async function openShareDialog(url) {
 async function copyShareLink() {
   try {
     await navigator.clipboard.writeText(shareLink.value);
-    shareCopy.textContent = 'Copiado';
+    shareCopyLabel.textContent = 'Copiado';
   } catch (error) {
     shareLink.select();
     shareNote.textContent = 'Selecciona el enlace y cópialo con Ctrl+C.';

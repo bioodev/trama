@@ -1096,3 +1096,23 @@ html.faq-page body {
   font-family: var(--font-display);
   font-size: 22px;
 }
+
+/* Íconos de línea de los botones, con el color del texto. */
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.primary-button,
+.share-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
