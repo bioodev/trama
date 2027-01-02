@@ -3,14 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Trama: organizadores gráficos editoriales generados a partir de conceptos.">
-  <link rel="icon" href="data:,">
-  <title>Trama · Organizadores editoriales</title>
+  <meta name="description" content="Trama: escribe tus apuntes y conviértelos en mapas y diagramas.">
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <meta property="og:title" content="Trama">
+  <meta property="og:description" content="Escribe tus apuntes y conviértelos en mapas y diagramas.">
+  <title>Trama: mapas y diagramas desde tus apuntes</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="app-header">
-    <a class="brand" href="#mapa" aria-label="Trama, ir al mapa conceptual">Trama</a>
+    <a class="brand" href="#mapa" aria-label="Trama, ir al mapa conceptual">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d="M18 22H82M50 22V80" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="18" cy="22" r="13" fill="var(--accent)"/><circle cx="82" cy="22" r="13" fill="#4fa29e"/><circle cx="50" cy="80" r="13" fill="currentColor"/>
+      </svg>
+      <span>Trama</span>
+    </a>
     <nav class="view-nav" aria-label="Vistas del organizador">
       <label class="view-picker">
         <span>Vista</span>
@@ -27,10 +35,24 @@
           <option value="arquitectura">Arquitectura</option>
         </select>
       </label>
-      <button type="button" id="editor-button" class="editor-button" aria-expanded="false" aria-controls="editor-panel">Editor</button>
-      <a class="faq-link" href="./faq.html">FAQ</a>
     </nav>
-    <div class="export-actions">
+    <div class="header-actions">
+      <div class="header-secondary" id="header-secondary">
+        <button type="button" id="editor-button" class="quiet-button editor-button" aria-expanded="false" aria-controls="editor-panel">Editor</button>
+        <button type="button" id="share-button" class="quiet-button share-button" aria-label="Copiar enlace del mapa" title="Copiar enlace del mapa">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <span class="share-label">Compartir</span>
+      </button>
+      </div>
+      <button type="button" class="primary-button" popovertarget="export-panel">Exportar</button>
+      <button type="button" class="quiet-button menu-button" popovertarget="menu-panel" aria-label="Menú" title="Menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div id="export-panel" class="header-panel" popover>
       <label class="export-picker">
         <span>Relación</span>
         <select id="export-aspect" aria-label="Relación de aspecto">
@@ -50,14 +72,10 @@
           <option value="html">HTML</option>
         </select>
       </label>
-      <button type="button" id="share-button" class="share-button" aria-label="Copiar enlace del mapa" title="Copiar enlace del mapa">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-        </svg>
-        <span class="share-label">Compartir</span>
-      </button>
-      <button type="button" id="export-button" class="export-button"><span class="export-verb">Exportar</span> <span id="export-format-label">PNG</span></button>
+      <button type="button" id="export-button" class="primary-button"><span class="export-verb">Descargar</span> <span id="export-format-label">PNG</span></button>
+    </div>
+    <div id="menu-panel" class="header-panel" popover>
+      <div class="menu-slot" id="menu-slot"></div>
       <div class="theme-control" id="theme-control">
         <button type="button" class="theme-button" id="theme-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-menu">
           <span class="theme-dots" id="theme-dots" aria-hidden="true"></span>
@@ -65,6 +83,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="listbox" aria-label="Plantilla de colores" hidden></div>
       </div>
+      <a class="faq-link" href="./faq.html">Preguntas frecuentes</a>
     </div>
   </header>
 

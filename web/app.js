@@ -1791,6 +1791,21 @@ detailModal.addEventListener('click', (event) => {
   if (!inside) detailModal.close();
 });
 exportButton.addEventListener('click', exportCurrentView);
+
+// En pantallas angostas, Editor y Compartir pasan al menú.
+const menuPanel = document.querySelector('#menu-panel');
+const headerSecondary = document.querySelector('#header-secondary');
+const narrowScreen = window.matchMedia('(max-width: 760px)');
+function placeSecondaryActions() {
+  if (narrowScreen.matches) document.querySelector('#menu-slot').append(headerSecondary);
+  else document.querySelector('.header-actions').prepend(headerSecondary);
+}
+narrowScreen.addEventListener('change', placeSecondaryActions);
+placeSecondaryActions();
+
+const closePanel = (panel) => { if (panel.matches(':popover-open')) panel.hidePopover(); };
+headerSecondary.addEventListener('click', () => closePanel(menuPanel));
+exportButton.addEventListener('click', () => closePanel(document.querySelector('#export-panel')));
 exportFormat.addEventListener('change', updateExportFormatUI);
 shareButton.addEventListener('click', shareCurrentView);
 shareCopy.addEventListener('click', copyShareLink);

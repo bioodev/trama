@@ -71,44 +71,7 @@ a:focus-visible,
   cursor: pointer;
 }
 
-.app-header {
-  position: relative;
-  z-index: var(--z-header);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  min-width: 0;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
-}
-
-.brand {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.view-nav,
-.export-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.view-nav {
-  margin-left: auto;
-}
-
-.view-picker,
-.export-picker,
-.format-picker {
+.view-picker {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -118,9 +81,7 @@ a:focus-visible,
   white-space: nowrap;
 }
 
-.view-picker select,
-.export-picker select,
-.format-picker select {
+.view-picker select {
   min-width: 0;
   min-height: 40px;
   padding: 8px 30px 8px 12px;
@@ -132,99 +93,6 @@ a:focus-visible,
   font-size: 14px;
   line-height: 1.2;
 }
-
-.export-button,
-.share-button,
-.rotation-button {
-  min-height: 40px;
-  padding: 8px 16px;
-  border: 1px solid var(--ink);
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.export-button {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.share-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 12px;
-}
-
-.share-button svg {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.share-button:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.share-button:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.export-button:hover,
-.rotation-button:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.export-button:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.theme-control { position: relative; }
-
-.theme-scrim {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-scrim);
-  background: rgba(0, 0, 0, 0.28);
-}
-
-.theme-scrim[hidden] { display: none; }
-
-.theme-button[aria-expanded="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.theme-button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  padding: 7px 10px;
-  cursor: pointer;
-}
-
-.theme-button:hover { border-color: var(--accent); }
 
 .theme-dots {
   display: inline-flex;
@@ -239,22 +107,6 @@ a:focus-visible,
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
 }
-
-.theme-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  z-index: var(--z-menu);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  min-width: 330px;
-  padding: 8px;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-}
-
-.theme-menu[hidden] { display: none; }
 
 .theme-option {
   display: flex;
@@ -285,15 +137,8 @@ a:focus-visible,
 }
 
 body,
-.app-header,
 #stage,
-.view-picker select,
-.export-picker select,
-.format-picker select,
-.export-button,
-.share-button,
-.theme-button,
-.theme-menu {
+.view-picker select {
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -639,19 +484,6 @@ dialog::backdrop {
   line-height: 1.2;
 }
 
-.rotation-button {
-  position: absolute;
-  top: 96px;
-  right: 96px;
-  min-width: 132px;
-  font-size: 20px;
-}
-
-.rotation-button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 .three-footer {
   position: absolute;
   right: 96px;
@@ -673,8 +505,8 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   *,
-  *::before,
-  *::after {
+*::before,
+*::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
@@ -699,35 +531,15 @@ dialog::backdrop {
     grid-template-rows: auto minmax(0, 1fr);
   }
 
-  .app-header {
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 10px 12px;
-  }
-
-  .brand {
-    flex: 0 0 auto;
-    font-size: 24px;
-  }
-
-  .view-nav {
-    flex: 1 1 0;
-    margin-left: 0;
-  }
-
   .view-picker {
     width: 100%;
   }
 
-  .view-picker > span,
-  .export-picker > span,
-  .format-picker > span {
+  .view-picker > span {
     display: none;
   }
 
-  .view-picker select,
-  .export-picker select {
+  .view-picker select {
     min-height: 40px;
     padding: 7px 26px 7px 9px;
     font-size: 13px;
@@ -737,70 +549,7 @@ dialog::backdrop {
     width: 100%;
   }
 
-  .export-actions {
-    flex: 1 0 100%;
-    gap: 6px;
-  }
-
-  .export-picker,
-  .format-picker {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .export-picker select,
-  .format-picker select {
-    width: 100%;
-  }
-
-  .export-button {
-    flex: 0 1 auto;
-    min-width: 0;
-    min-height: 40px;
-    padding: 7px 6px;
-    font-size: 12px;
-    white-space: nowrap;
-  }
-
-  .share-button {
-    flex: 0 0 auto;
-    width: 40px;
-    padding: 0;
-  }
-
-  .share-label,
-  .export-button #export-format-label,
-  .theme-button #theme-label {
-    display: none;
-  }
-
-  .theme-button {
-    width: 40px;
-    justify-content: center;
-    font-size: 12px;
-    padding: 6px;
-    min-height: 40px;
-  }
-
-  .theme-control {
-    flex: 0 0 auto;
-  }
-
   .theme-dots i { width: 8px; height: 8px; }
-
-  .theme-menu {
-    position: fixed;
-    right: 10px;
-    left: 10px;
-    top: auto;
-    bottom: 12px;
-    min-width: 0;
-    grid-template-columns: 1fr 1fr;
-    max-height: 70dvh;
-    overflow: auto;
-  }
-
-  .theme-scrim:not([hidden]) { display: block; }
 
   #stage-viewport {
     padding: 0;
@@ -830,25 +579,6 @@ dialog::backdrop {
 }
 
 /* Enlace a la FAQ en la cabecera, con el mismo aspecto que los botones. */
-.faq-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid var(--ink);
-  border-radius: 4px;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.faq-link:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
 
 /* Diálogo de compartir: enlace, copia y código QR. */
 .share-modal {
@@ -1037,24 +767,6 @@ html.faq-page body {
 }
 
 /* Editor en vivo (.trama). Cerrado no ocupa espacio: el visor queda como antes. */
-.editor-button {
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid var(--ink);
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.editor-button[aria-expanded="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
 
 .editor-panel {
   display: flex;
@@ -1215,4 +927,172 @@ html.faq-page body {
     flex: 0 0 auto;
     min-height: 100%;
   }
+}
+
+/* Barra: marca y vista a la izquierda; acciones por peso a la derecha. */
+.app-header {
+  position: relative;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand-mark { width: 30px; height: 30px; }
+
+.view-nav { display: flex; min-width: 0; margin-left: 8px; }
+
+.header-actions,
+.header-secondary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-actions { margin-left: auto; gap: 8px; }
+
+.quiet-button,
+.faq-link,
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.quiet-button:hover,
+.faq-link:hover,
+.theme-button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+
+.quiet-button[aria-expanded="true"],
+.theme-button[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+
+.quiet-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-button { width: 40px; justify-content: center; padding: 0; }
+.menu-button svg { width: 22px; height: 22px; }
+
+.primary-button {
+  min-height: 40px;
+  padding: 8px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.primary-button:hover { border-color: var(--accent); background: var(--accent); }
+
+.primary-button:disabled,
+.share-button:disabled { cursor: wait; opacity: 0.65; }
+
+.header-panel {
+  position: fixed;
+  inset: 64px 12px auto auto;
+  width: min(320px, calc(100% - 24px));
+  max-height: calc(100dvh - 80px);
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.header-panel:popover-open { display: flex; flex-direction: column; gap: 10px; }
+
+.header-panel .export-picker,
+.header-panel .format-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header-panel .export-picker select,
+.header-panel .format-picker select {
+  width: 160px;
+  min-height: 40px;
+  padding: 8px 28px 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.menu-slot { display: none; }
+.header-panel .quiet-button,
+.header-panel .theme-button,
+.header-panel .faq-link { justify-content: flex-start; width: 100%; }
+
+.theme-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.theme-menu[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .app-header { gap: 8px; padding: 10px 12px; }
+  .brand { font-size: 22px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .view-nav { flex: 1 1 0; margin-left: 0; }
+  .header-actions { gap: 4px; }
+  .header-actions .header-secondary { display: none; }
+  .menu-slot { display: block; }
+  .menu-slot .header-secondary { flex-direction: column; align-items: stretch; }
+  .primary-button { padding: 8px 12px; }
+}
+
+.faq-slogan {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 22px;
 }

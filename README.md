@@ -1,4 +1,8 @@
+<img src="web/logo.svg" alt="" width="72">
+
 # Trama
+
+**Escribe tus apuntes y conviértelos en mapas y diagramas.**
 
 Trama dibuja organizadores gráficos y diagramas a partir de un archivo de texto. Nació para divulgar
 teoría social y hoy también dibuja la arquitectura de un proyecto.
