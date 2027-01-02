@@ -1,8 +1,8 @@
-import { THEMES, applyTheme } from './core/themes.js';
+import { THEMES, applyTheme, customTheme } from './core/themes.js';
 import { STYLES, resolveStyle } from './core/styles.js';
 import { TYPE, SQUARE_TYPE } from './core/type.js';
 import { splitWords } from './core/words.js';
-import { SERIF, SANS, fontCss, loadFonts } from './core/fonts.js';
+import { SERIF, SANS, fontCss, loadFonts, useFonts } from './core/fonts.js';
 import { DETAIL_OVERLAYS } from './views/details.js';
 import { encodeSharePayload, decodeSharePayload } from './editor/share.js';
 import { buildQrSvg } from './editor/share-qr.js';
@@ -106,6 +106,11 @@ let zoomView = null;
 let hintTimer = null;
 let panState = null;
 const detailRegistry = new Map();
+// Fuentes del tema propio que deja el exportador; van antes de cargar y medir.
+try {
+  const faces = localStorage.getItem('trama-theme-fonts');
+  if (faces) useFonts(JSON.parse(faces));
+} catch (error) { /* sin almacenamiento o fuentes inválidas */ }
 const fontsReady = loadFonts();
 
 function makeDetail(title, details, data) {
@@ -259,6 +264,7 @@ function renderContext() {
     activeStyle,
     COLORS,
     routes: THEMES[themeName]?.routes,
+    brand: themeName === 'custom',
     WIDTH,
     HEIGHT,
     MARGIN,
@@ -400,21 +406,40 @@ function createBaseSvg(view, title, subtitle, description, data, margin = sp(MAR
     'font-size': fs(TYPE.source),
     fill: COLORS.grey
   });
-  addText(svg, footerText(data), {
-    x: WIDTH - margin,
-    y: HEIGHT - sp(40),
-    'font-size': fs(TYPE.source),
-    'text-anchor': 'end',
-    fill: COLORS.accent
-  });
+  const logo = brandLogo(data);
+  if (logo) {
+    addLogo(svg, logo, WIDTH - margin, HEIGHT - sp(40) + sp(10));
+  } else {
+    addText(svg, footerText(data), {
+      x: WIDTH - margin,
+      y: HEIGHT - sp(40),
+      'font-size': fs(TYPE.source),
+      'text-anchor': 'end',
+      fill: COLORS.accent
+    });
+  }
   // Zona libre entre el encabezado y la cita, para vistas que ajustan su dibujo.
   svg.contentTop = (subtitle ? sp(204) : sp(152)) + sp(80);
-  svg.contentBottom = HEIGHT - sp(40) - fs(TYPE.source) - sp(24);
+  svg.contentBottom = HEIGHT - sp(40) - Math.max(fs(TYPE.source), logo ? logo.height - sp(10) : 0) - sp(24);
   return svg;
 }
 
 function footerText(data) {
   return String(data?.footer || 'Trama').trim() || 'Trama';
+}
+
+/** Logo del tema propio para la esquina de la firma; un pie escrito en el archivo manda. */
+function brandLogo(data) {
+  const image = THEMES[themeName]?.logo || THEMES[themeName]?.mark;
+  if (!image || data?.footer) return null;
+  const scale = Math.min(sp(48) / image.height, sp(240) / image.width);
+  return { href: image.href, width: image.width * scale, height: image.height * scale };
+}
+
+function addLogo(svg, logo, right, bottom) {
+  svg.append(svgElement('image', {
+    href: logo.href, x: right - logo.width, y: bottom - logo.height, width: logo.width, height: logo.height
+  }));
 }
 
 const SQUARE_WIDTH = 1080;
@@ -460,7 +485,8 @@ function createSquareBaseSvg(view, title, subtitle, description, data, margin = 
   const citeSize = fs(SQUARE_TYPE.source);
   const brandSize = fs(SQUARE_TYPE.source);
   const brand = footerText(data);
-  const brandWidth = measure(brand, brandSize, 500);
+  const logo = brandLogo(data);
+  const brandWidth = logo ? logo.width : measure(brand, brandSize, 500);
   const footerMax = width - 2 * margin - brandWidth - sp(28);
   const citationLines = splitTextMore(data.source.citation, citeSize, footerMax, 400);
   const footerBase = height - sp(40);
@@ -468,12 +494,16 @@ function createSquareBaseSvg(view, title, subtitle, description, data, margin = 
     x: margin, y: footerBase - (citationLines.length - 1) * fs(24),
     'font-size': citeSize, fill: COLORS.grey
   }, fs(24));
-  addText(svg, brand, {
-    x: width - margin, y: footerBase,
-    'font-size': brandSize, 'text-anchor': 'end', fill: COLORS.accent
-  });
+  if (logo) addLogo(svg, logo, width - margin, footerBase + sp(10));
+  else {
+    addText(svg, brand, {
+      x: width - margin, y: footerBase,
+      'font-size': brandSize, 'text-anchor': 'end', fill: COLORS.accent
+    });
+  }
   svg.contentTop = nextY + sp(72);
-  svg.contentBottom = footerBase - (citationLines.length - 1) * fs(24) - citeSize - sp(24);
+  svg.contentBottom = Math.min(footerBase - (citationLines.length - 1) * fs(24) - citeSize,
+    logo ? footerBase + sp(10) - logo.height : Infinity) - sp(24);
   return svg;
 }
 
@@ -1828,6 +1858,11 @@ new ResizeObserver(fitStage).observe(viewport);
 if (!ROUTES.has(location.hash.slice(1).split('?')[0])) {
   history.replaceState(null, '', '#mapa');
 }
+// Tema propio que deja el exportador (--theme-file) antes de recargar la página.
+try {
+  const custom = localStorage.getItem('trama-theme-custom');
+  if (custom) THEMES.custom = customTheme(JSON.parse(custom));
+} catch (error) { /* sin almacenamiento o tema inválido */ }
 buildThemeMenu();
 let storedTheme = 'p3';
 try { storedTheme = localStorage.getItem('trama-theme') || 'p3'; } catch (error) { storedTheme = 'p3'; }

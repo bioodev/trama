@@ -16,6 +16,11 @@ export function estimate(text, size, mono = false) {
   return text.length * size * (mono ? 0.61 : 0.57);
 }
 
+/** Ancho de una etiqueta corta en la fuente de texto, que es más estrecha que `estimate`. */
+export function labelWidth(text, size) {
+  return [...text].reduce((sum, char) => sum + (/[A-ZÁÉÍÓÚÑmw]/.test(char) ? 0.68 : 0.5), 0) * size;
+}
+
 /** Parte en hasta `maxLines`; reduce la letra y, como último recurso, recorta con «…». */
 function fit(text, width, size, minSize, mono = false, maxLines = 2) {
   if (!text) return { lines: [], size };
@@ -169,7 +174,7 @@ function placeHeader(data, width) {
   const titleX = data.icon ? MARGIN + 124 : MARGIN;
   let right = width - MARGIN;
   const badges = [...(data.badges || [])].reverse().map((badge) => {
-    const w = Math.ceil(estimate(badge.label, 15, true)) + (badge.icon ? 60 : 36);
+    const w = Math.ceil(labelWidth(badge.label, 15)) + (badge.icon ? 60 : 36);
     right -= w;
     const placed = { ...badge, x: right, y: 78, w, h: 40 };
     right -= 14;

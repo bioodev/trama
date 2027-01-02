@@ -13,6 +13,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseTrama } from '../web/core/trama.mjs';
 import { TYPE_VIEW } from '../web/editor/logic.js';
+import { loadThemeFile } from './theme-file.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = path.join(ROOT, 'web');
@@ -67,6 +68,9 @@ Opciones:
   --format <formato>  png|svg|webp|html (por defecto png)
   --aspect <aspecto>  16:9|4:3|3:2|1:1|9:16 (por defecto 16:9)
   --theme <tema>      papel|archivo|pizarra|dracula|noche|carbon|vino|plano|terracota|bosque|dracula-claro|p1|p2|p3|p4
+  --theme-file <json> Tema propio: paper, ink y accent (#RRGGBB); opcionales grey, line, side,
+                      routes[3], zones[3], dark, label, fonts {title, body, mono} (woff2),
+                      logo y mark (SVG o PNG). No se combina con --theme
   --style <estilo>    compacta|normal|amplia (por defecto normal)
   --out <dir>         Directorio de salida (por defecto ./renders)
   --chromium <ruta>   Binario Chromium/Chrome; si falta, busca TRAMA_CHROMIUM y el sistema
@@ -106,13 +110,18 @@ async function freePort() {
   });
 }
 
-function startStaticServer(overrides = new Map()) {
+function startStaticServer(overrides = new Map(), fonts = new Map()) {
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
       try {
         const url = new URL(req.url, 'http://127.0.0.1');
         let rel = decodeURIComponent(url.pathname);
         if (rel === '/' || rel === '') rel = '/index.html';
+        if (fonts.has(rel)) {
+          res.writeHead(200, { 'Content-Type': 'font/woff2', 'Cache-Control': 'no-store' });
+          res.end(fonts.get(rel));
+          return;
+        }
         const overrideMatch = rel.match(/^\/data\/([a-z0-9-]+)\.json$/);
         if (overrideMatch && overrides.has(`${overrideMatch[1]}.json`)) {
           res.writeHead(200, {
@@ -260,7 +269,18 @@ async function main() {
   const aspect = opts.aspect || '16:9';
   if (!ASPECTS[aspect]) throw new Error(`Aspecto inválido: ${aspect}.`);
   // Los diagramas de arquitectura usan P3 si ni la orden ni el archivo piden otro.
-  const theme = opts.theme || (data.type === 'architecture' ? data.theme || 'p3' : 'papel');
+  let custom = null;
+  let customFaces = [];
+  let customFiles = new Map();
+  if (opts['theme-file']) {
+    if (opts.theme) throw new Error('Usa --theme o --theme-file, no ambos.');
+    const loaded = loadThemeFile(String(opts['theme-file']));
+    custom = loaded.theme;
+    customFaces = loaded.faces;
+    customFiles = loaded.files;
+    THEMES.custom = custom;
+  }
+  const theme = custom ? 'custom' : opts.theme || (data.type === 'architecture' ? data.theme || 'p3' : 'papel');
   if (!THEMES[theme]) throw new Error(`Tema desconocido: ${theme}.`);
   const style = opts.style || 'normal';
   if (!STYLES[style]) throw new Error(`Estilo desconocido: ${style}.`);
@@ -281,7 +301,7 @@ async function main() {
   try {
     const overrides = new Map();
     if (sourceKind !== 'slug') overrides.set(`${slug}.json`, Buffer.from(JSON.stringify(data)));
-    const staticServer = await startStaticServer(overrides);
+    const staticServer = await startStaticServer(overrides, customFiles);
     server = staticServer.server;
     const httpPort = staticServer.port;
     profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trama-render-'));
@@ -350,6 +370,8 @@ async function main() {
     const finalUrl = `${baseUrl}?${query}#${actualView}`;
     await cdp.send('Page.navigate', { url: finalUrl });
     await waitUntil(async () => evaluate("location.origin === 'http://127.0.0.1:" + httpPort + "' && typeof localStorage !== 'undefined'"), 'origen');
+    if (custom) await evaluate(`localStorage.setItem('trama-theme-custom', ${JSON.stringify(JSON.stringify(custom))})`);
+    if (customFaces.length) await evaluate(`localStorage.setItem('trama-theme-fonts', ${JSON.stringify(JSON.stringify(customFaces))})`);
     await evaluate(`localStorage.setItem('trama-theme', ${JSON.stringify(theme)})`);
     consoleErrors.length = 0; pageErrors.length = 0; failedRequests.length = 0;
     await cdp.send('Page.reload', { ignoreCache: true });

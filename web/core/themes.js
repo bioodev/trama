@@ -146,6 +146,55 @@ export const THEMES = {
   }
 };
 
+const HEX = /^#[0-9a-f]{6}$/i;
+const CUSTOM_KEYS = ['label', 'dark', 'paper', 'ink', 'accent', 'grey', 'line', 'side', 'routes', 'zones', 'logo', 'mark'];
+const IMAGE = /^data:image\/(svg\+xml|png);base64,[A-Za-z0-9+/=]+$/;
+
+function picture(key, value) {
+  const size = (n) => Number.isFinite(n) && n > 0;
+  if (!value || !IMAGE.test(value.href) || !size(value.width) || !size(value.height)) {
+    throw new Error(`Tema: ${key} debe ser una imagen SVG o PNG con tamaño.`);
+  }
+  return { href: value.href, width: value.width, height: value.height };
+}
+
+/** Tema propio desde un objeto: paper, ink y accent obligatorios; el resto se deriva. */
+export function customTheme(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('El tema debe ser un objeto JSON.');
+  const unknown = Object.keys(input).filter((key) => !CUSTOM_KEYS.includes(key));
+  if (unknown.length) throw new Error(`Claves de tema desconocidas: ${unknown.join(', ')}.`);
+  const color = (key, fallback) => {
+    const value = input[key] ?? fallback;
+    if (typeof value !== 'string' || !HEX.test(value)) throw new Error(`Tema: ${key} debe ser un color #RRGGBB.`);
+    return value;
+  };
+  const three = (key, fallback) => {
+    const value = input[key] ?? fallback;
+    if (!Array.isArray(value) || value.length !== 3 || !value.every((item) => typeof item === 'string' && HEX.test(item))) {
+      throw new Error(`Tema: ${key} debe tener tres colores #RRGGBB.`);
+    }
+    return [...value];
+  };
+  const paper = color('paper');
+  const ink = color('ink');
+  const accent = color('accent');
+  const grey = color('grey', ink);
+  return {
+    label: typeof input.label === 'string' ? input.label.slice(0, 40) : 'Propio',
+    dark: input.dark === true,
+    paper,
+    ink,
+    accent,
+    grey,
+    line: color('line', grey),
+    side: color('side', paper),
+    routes: three('routes', [accent, grey, ink]),
+    zones: three('zones', [grey, accent, ink]),
+    ...(input.logo === undefined ? {} : { logo: picture('logo', input.logo) }),
+    ...(input.mark === undefined ? {} : { mark: picture('mark', input.mark) })
+  };
+}
+
 export function applyTheme(theme) {
   const root = document.documentElement;
   root.style.setProperty('--paper', theme.paper);

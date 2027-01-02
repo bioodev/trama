@@ -244,6 +244,10 @@ export function renderFlow(data, ctx) {
     const cy = y + h / 2;
     const group = svgElement('g', ctx.detailAttrs(`flujo-${node.id}`, node.label, node.details, data));
     const paint = { fill: COLORS.paper, stroke: COLORS.ink, 'stroke-width': sw(2.4) };
+    // Con marca propia, el tipo de nodo se ve: inicio y fin sólidos, decisiones en el acento.
+    const terminal = kind === 'start' || kind === 'end';
+    if (ctx.brand && terminal) paint.fill = COLORS.ink;
+    if (ctx.brand && kind === 'decision') Object.assign(paint, { fill: COLORS.accent, 'fill-opacity': 0.12, stroke: COLORS.accent });
     if (kind === 'decision') {
       group.append(svgElement('polygon', { points: `${cx},${y} ${x + w},${cy} ${cx},${y + h} ${x},${cy}`, ...paint }));
     } else {
@@ -257,7 +261,7 @@ export function renderFlow(data, ctx) {
       'font-size': size,
       'font-weight': 600,
       'text-anchor': 'middle',
-      fill: COLORS.ink
+      fill: ctx.brand && terminal ? COLORS.paper : COLORS.ink
     }, lineH);
     drawing.append(group);
   }

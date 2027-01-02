@@ -98,7 +98,7 @@ node cli/trama-render.mjs --trama docs/ejemplos-trama/arquitectura.trama \
 ```
 
 Opciones principales: `--trama` (o `--slug`/`--json`), `--view`, `--format` (`png`, `svg`, `webp` o
-`html`), `--aspect`, `--theme`, `--out` y `--chromium` para indicar el binario. `--help` muestra la
+`html`), `--aspect`, `--theme`, `--theme-file` (colores propios), `--out` y `--chromium` para indicar el binario. `--help` muestra la
 lista completa.
 
 ## Servidor MCP para agentes

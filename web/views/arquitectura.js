@@ -1,8 +1,8 @@
 // Dibujo SVG del diagrama de arquitectura. Todos los colores salen del tema.
 
-import { layout, splitTitle, sizeToFit } from '../core/arquitectura-layout.js';
+import { layout, splitTitle, sizeToFit, labelWidth } from '../core/arquitectura-layout.js';
 import { ICONS } from '../core/icons.js';
-import { SANS, MONO } from '../core/fonts.js';
+import { SERIF, SANS } from '../core/fonts.js';
 
 
 /**
@@ -25,10 +25,10 @@ export function renderArchitecture(data, ctx) {
     return element;
   };
   const rect = (x, y, width, height, rx, attributes) => add('rect', { x, y, width, height, rx, ...attributes });
-  const text = (x, y, content, size, fill, { mono = false, weight = 400, anchor = 'start' } = {}) =>
+  const text = (x, y, content, size, fill, { title = false, weight = 400, anchor = 'start' } = {}) =>
     add('text', {
       x, y, fill, 'font-size': size, 'font-weight': weight, 'text-anchor': anchor,
-      'font-family': mono ? MONO : SANS
+      'font-family': title ? SERIF : SANS
     }, content);
   const icon = (name, x, y, size, color) => {
     if (!Object.hasOwn(ICONS, name)) return;
@@ -59,14 +59,20 @@ export function renderArchitecture(data, ctx) {
 
   function drawHeader() {
     const { iconBox, titleX, title, subtitle, badges } = geo.header;
-    if (iconBox) {
+    const brand = theme.mark || theme.logo;
+    if (iconBox && brand) {
+      add('image', {
+        href: brand.href, x: iconBox.x, y: iconBox.y, width: iconBox.s, height: iconBox.s,
+        preserveAspectRatio: 'xMidYMid meet'
+      });
+    } else if (iconBox) {
       rect(iconBox.x, iconBox.y, iconBox.s, iconBox.s, 24, header
         ? { fill: theme.ink }
         : { fill: theme.accent, 'fill-opacity': 0.14, stroke: theme.accent, 'stroke-opacity': 0.65 });
       icon(data.icon, iconBox.x + 22, iconBox.y + 22, iconBox.s - 44, header ? theme.paper : theme.accent);
     }
     const line = title.lines[0] || '';
-    const heading = text(titleX, 94, header ? '' : line, title.size, theme.accent, { mono: true, weight: 700 });
+    const heading = text(titleX, 94, header ? '' : line, title.size, theme.accent, { title: true });
     if (header) {
       // Dos tonos, como el logotipo de las paletas, sin partir palabras.
       const [first, second] = splitTitle(line);
@@ -79,7 +85,7 @@ export function renderArchitecture(data, ctx) {
       const color = colors[i % colors.length];
       rect(badge.x, badge.y, badge.w, badge.h, badge.h / 2, { fill: theme.side, stroke: color, 'stroke-opacity': 0.7 });
       if (badge.icon) mark(badge.icon, badge.x + 18, badge.y + 11, 18, color);
-      text(badge.x + (badge.icon ? 46 : 18), badge.y + 25, badge.label, 15, theme.ink, { mono: true });
+      text(badge.x + (badge.icon ? 46 : 18), badge.y + 25, badge.label, 15, theme.ink);
     });
   }
 
@@ -97,7 +103,7 @@ export function renderArchitecture(data, ctx) {
     }
     const titleColor = header ? theme.paper : color;
     if (zone.icon) icon(zone.icon, box.x + 22, box.y + 20, 30, titleColor);
-    text(box.x + (zone.icon ? 62 : 24), box.y + 41, zone.label, sizeToFit(zone.label, box.w - 80, 20, 17, true), titleColor, { mono: true, weight: 700 });
+    text(box.x + (zone.icon ? 62 : 24), box.y + 41, zone.label, sizeToFit(zone.label, box.w - 80, 20, 17, true), titleColor, { weight: 700 });
   }
 
   function drawEdges() {
@@ -124,7 +130,7 @@ export function renderArchitecture(data, ctx) {
       });
       if (stepAt) {
         add('circle', { cx: stepAt[0], cy: stepAt[1], r: 18, fill: theme.paper, stroke: color, 'stroke-width': 2 });
-        text(stepAt[0], stepAt[1] + 6, edge.step, 16, color, { mono: true, weight: 700, anchor: 'middle' });
+        text(stepAt[0], stepAt[1] + 6, edge.step, 16, color, { weight: 700, anchor: 'middle' });
       }
     }
   }
@@ -153,7 +159,7 @@ export function renderArchitecture(data, ctx) {
     }
     y += 6;
     for (const line of box.detail.lines) {
-      text(x, y, line, box.detail.size, theme.grey, { mono: true });
+      text(x, y, line, box.detail.size, theme.grey);
       y += detailStep;
     }
   }
@@ -163,7 +169,7 @@ export function renderArchitecture(data, ctx) {
     add('path', { d: `M${legendX} ${top}H${right}`, stroke: theme.line, 'stroke-opacity': 0.5 });
     const heading = (x, label, name) => {
       icon(name, x, top + 17, 20, theme.grey);
-      text(x + 30, top + 33, label, 15, theme.grey, { mono: true, weight: 700 });
+      text(x + 30, top + 33, label, 15, theme.grey, { weight: 700 });
     };
     if (data.legend) {
       heading(legendX, 'CÓMO LEERLO', 'map-legend');
@@ -178,7 +184,7 @@ export function renderArchitecture(data, ctx) {
       data.figures.forEach((item, i) => {
         const x = figuresX + i * 195;
         if (item.icon) icon(item.icon, x, top + 58, 28, theme.zones[2]);
-        text(x + 40, top + 80, item.value, 24, theme.zones[2], { mono: true, weight: 700 });
+        text(x + 40, top + 80, item.value, 24, theme.zones[2], { weight: 700 });
         text(x + 40, top + 104, item.label, sizeToFit(item.label, 150, 18, 15), theme.grey);
       });
     }
@@ -194,8 +200,8 @@ export function renderArchitecture(data, ctx) {
       .filter(([, value]) => value);
     let x = right;
     for (const [name, value] of signature.reverse()) {
-      text(x, top + 154, value, 14, theme.grey, { mono: true, anchor: 'end' });
-      x -= value.length * 8.6 + 28;
+      text(x, top + 154, value, 14, theme.grey, { anchor: 'end' });
+      x -= labelWidth(value, 14) + 28;
       icon(name, x + 2, top + 139, 19, theme.grey);
       x -= 36;
     }

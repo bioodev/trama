@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/trama.test.mjs tests/server.test.mjs tests/arquitectura.test.mjs tests/arquitectura-layout.test.mjs tests/themes.test.mjs tests/editor.test.mjs tests/share.test.mjs tests/flujo-layout.test.mjs tests/type.test.mjs tests/fonts.test.mjs tests/words.test.mjs"
+    "test": "node --test tests/trama.test.mjs tests/server.test.mjs tests/arquitectura.test.mjs tests/arquitectura-layout.test.mjs tests/themes.test.mjs tests/editor.test.mjs tests/share.test.mjs tests/flujo-layout.test.mjs tests/type.test.mjs tests/fonts.test.mjs tests/words.test.mjs tests/theme-file.test.mjs"
   },
   "engines": {
     "node": ">=20"

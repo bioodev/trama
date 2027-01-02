@@ -11,8 +11,33 @@ export const FACES = [
   { family: 'Trama Mono', style: 'normal', file: 'jetbrains-mono-latin-wght-normal.woff2' }
 ];
 
-const rule = ({ family, style }, url) =>
-  `@font-face{font-family:'${family}';font-style:${style};font-weight:200 800;src:url(${url}) format('woff2')}`;
+const rule = ({ family, style, weight = '200 800' }, url) =>
+  `@font-face{font-family:'${family}';font-style:${style};font-weight:${weight};src:url(${url}) format('woff2')}`;
+
+const THEME_FILE = /^\/theme-fonts\/\d+\.woff2$/;
+
+/** Sustituye familias por las de un tema propio (--theme-file). Llamar antes de loadFonts. */
+export function useFonts(faces) {
+  const families = new Set(FACES.map((face) => face.family));
+  for (const { family, style, weight, file } of faces) {
+    if (!families.has(family) || !['normal', 'italic'].includes(style)
+      || !/^\d{3}( \d{3})?$/.test(weight) || !THEME_FILE.test(file)) throw new Error('Fuente de tema inválida.');
+  }
+  const replaced = new Set(faces.map((face) => face.family));
+  FACES.splice(0, FACES.length, ...FACES.filter((face) => !replaced.has(face.family)),
+    ...faces.map(({ family, style, weight, file }) => ({ family, style, weight, file })));
+  if (typeof document === 'undefined') return;
+  // Las reglas de styles.css se quitan para que no compitan con las del tema.
+  for (const sheet of document.styleSheets) {
+    for (let i = sheet.cssRules.length - 1; i >= 0; i -= 1) {
+      const css = sheet.cssRules[i];
+      if (css instanceof CSSFontFaceRule && replaced.has(css.style.fontFamily.replace(/["']/g, ''))) sheet.deleteRule(i);
+    }
+  }
+  const style = document.createElement('style');
+  style.textContent = faces.map((face) => rule(face, face.file)).join('');
+  document.head.append(style);
+}
 
 /** Caras que un SVG ya serializado necesita llevar dentro. */
 export function facesFor(markup) {
@@ -24,7 +49,7 @@ const cache = new Map();
 
 function dataUrl(file) {
   if (!cache.has(file)) {
-    cache.set(file, fetch(new URL(`../vendor/fonts/${file}`, import.meta.url))
+    cache.set(file, fetch(new URL(file.startsWith('/') ? file : `../vendor/fonts/${file}`, import.meta.url))
       .then((response) => {
         if (!response.ok) throw new Error(`No se pudo leer la fuente ${file}.`);
         return response.blob();
@@ -47,5 +72,6 @@ export async function fontCss(markup) {
 
 /** Carga las fuentes antes de medir texto. Si alguna falla, se dibuja con la de respaldo. */
 export function loadFonts() {
-  return Promise.allSettled(FACES.map(({ family, style }) => document.fonts.load(`${style} 16px '${family}'`)));
+  return Promise.allSettled(FACES.map(({ family, style, weight }) =>
+    document.fonts.load(`${style} ${weight ? weight.split(' ')[0] : ''} 16px '${family}'`)));
 }

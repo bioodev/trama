@@ -55,6 +55,13 @@ Opciones:
 - `--aspect`: `16:9`, `4:3`, `3:2`, `1:1`, `9:16`.
 - `--theme`: `papel`, `archivo`, `pizarra`, `dracula`, `noche`, `carbon`, `vino`, `plano`,
   `terracota`, `bosque`, `dracula-claro`, `p1`, `p2`, `p3`, `p4`.
+- `--theme-file`: JSON con un tema propio, en vez de `--theme`. Obligatorios `paper`, `ink` y `accent`
+  (`#RRGGBB`); opcionales `grey`, `line`, `side`, `routes` y `zones` (tres colores), `dark` y `label`.
+  Para la marca: `fonts` con `title`, `body` y `mono` (un woff2, o una lista de `{file, weight}`), y
+  `logo` y `mark` (SVG o PNG, hasta 1 MB). Las rutas son relativas al JSON. En arquitectura, `mark` (o
+  `logo`) ocupa el lugar del ícono de cabecera, así que necesita `icono`; en las vistas con pie, `logo`
+  reemplaza la firma «Trama» salvo que el archivo declare `pie`. Los enlaces compartidos no llevan el
+  tema propio. Con él, el flujo colorea por tipo: inicio y fin sólidos y decisiones en el acento.
 - `--style`: `compacta`, `normal`, `amplia`.
 - `--out`: directorio de salida; por defecto `./renders`.
 - `--chromium`: ruta al binario si el sistema no lo encuentra.
