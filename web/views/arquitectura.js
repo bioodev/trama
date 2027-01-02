@@ -11,7 +11,9 @@ import { SERIF, SANS } from '../core/fonts.js';
  */
 export function renderArchitecture(data, ctx) {
   const { svgElement: el, theme } = ctx;
-  const geo = layout(data, { width: ctx.WIDTH, height: ctx.HEIGHT });
+  // Con la fuente real: una monoespaciada de un tema propio es mucho más ancha que la de serie.
+  const measure = ctx.measure || labelWidth;
+  const geo = layout(data, { width: ctx.WIDTH, height: ctx.HEIGHT, measure });
   const header = theme.zoneStyle === 'header';
   const svg = el('svg', {
     xmlns: 'http://www.w3.org/2000/svg', width: geo.width, height: geo.height,
@@ -201,7 +203,7 @@ export function renderArchitecture(data, ctx) {
     let x = right;
     for (const [name, value] of signature.reverse()) {
       text(x, top + 154, value, 14, theme.grey, { anchor: 'end' });
-      x -= labelWidth(value, 14) + 28;
+      x -= measure(value, 14) + 28;
       icon(name, x + 2, top + 139, 19, theme.grey);
       x -= 36;
     }

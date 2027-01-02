@@ -97,3 +97,11 @@ test('el título va en dos tonos solo si tiene una separación visible', () => {
   assert.deepEqual(splitTitle('Mapa de ideas'), ['Mapa ', 'de ideas']);
   for (const title of ['Trama', 'onedrop', 'iOS', 'Plan B', '']) assert.deepEqual(splitTitle(title), [title]);
 });
+
+test('las insignias usan la medida real del texto cuando se la dan', () => {
+  const data = load();
+  data.badges = [{ label: 'hecho en Go', icon: 'go' }];
+  const wide = layout(data, { measure: (text, size) => text.length * size * 0.6 });
+  const [badge] = wide.header.badges;
+  assert.equal(badge.w, Math.ceil('hecho en Go'.length * 15 * 0.6) + 60);
+});

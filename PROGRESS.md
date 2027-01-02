@@ -12,6 +12,7 @@ En la rama `flujo-layout`, local (sin push ni merge a `main`):
 - Barra jerarquizada con menú, íconos, logo y eslogan.
 - El título de arquitectura ya no parte palabras.
 - Con tema propio, el flujo colorea los nodos por tipo.
+- Etiquetas y firma de arquitectura se miden con la fuente real (se salían con una monoespaciada).
 - Arquitectura usa las mismas fuentes que las demás vistas (título y texto, sin monoespaciada).
 - `--theme-file` en el exportador: colores, fuentes woff2 y logo desde JSON (`cli/theme-file.mjs`).
   Sin commit.

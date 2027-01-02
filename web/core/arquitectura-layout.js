@@ -170,11 +170,11 @@ function placeEdges(data, nodes) {
   });
 }
 
-function placeHeader(data, width) {
+function placeHeader(data, width, measure) {
   const titleX = data.icon ? MARGIN + 124 : MARGIN;
   let right = width - MARGIN;
   const badges = [...(data.badges || [])].reverse().map((badge) => {
-    const w = Math.ceil(labelWidth(badge.label, 15)) + (badge.icon ? 60 : 36);
+    const w = Math.ceil(measure(badge.label, 15)) + (badge.icon ? 60 : 36);
     right -= w;
     const placed = { ...badge, x: right, y: 78, w, h: 40 };
     right -= 14;
@@ -195,7 +195,7 @@ function placeHeader(data, width) {
  * Calcula todas las posiciones del diagrama.
  * Lanza un error si algo no cabe o si una flecha atravesaría una caja.
  */
-export function layout(data, { width = 1920, height = 1080 } = {}) {
+export function layout(data, { width = 1920, height = 1080, measure = labelWidth } = {}) {
   for (const [key, max] of Object.entries(LIMITS)) {
     if ((data[key]?.length || 0) > max) throw new Error(`«${key}»: máximo ${max} elementos.`);
   }
@@ -207,7 +207,7 @@ export function layout(data, { width = 1920, height = 1080 } = {}) {
   return {
     width,
     height,
-    header: placeHeader(data, width),
+    header: placeHeader(data, width, measure),
     zones,
     nodes,
     edges: placeEdges(data, nodes),
