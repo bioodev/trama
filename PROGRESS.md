@@ -4,7 +4,7 @@
 Mejorar el diagrama de flujo, la tipografía de todos los diagramas y la interfaz del visor.
 
 ## Hecho
-En `main` y publicado (rama `flujo-layout` integrada):
+En `main` y en Gitea (rama `flujo-layout` integrada). La demo seguía con la versión anterior tras el push:
 - README con logo en tarjeta y ejemplo renderizado; capturas al día.
 - Flujo con motor propio (`web/core/flujo-layout.js`): orden por camino más largo, retornos, flechas que
   rodean las cajas, etiquetas visibles y reducción con avisos.
@@ -43,5 +43,4 @@ En `main` y publicado (rama `flujo-layout` integrada):
 - Las pruebas de geometría no detectan todo: revisar las imágenes exportadas.
 
 ## Siguiente acción
-Reproducir el celular con `cd web && python3 -m http.server 8099 --bind 127.0.0.1`, abrir
-`http://127.0.0.1:8099/#flujo` a 390 px y diseñar «ajustar a pantalla».
+Publicar la demo (el push a Gitea no la actualizó) y comprobar que sirve `logo.svg`.
